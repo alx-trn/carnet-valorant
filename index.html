@@ -284,6 +284,44 @@ nav.tabs a svg,.side svg,.qtile .ic svg{stroke-linejoin:miter;stroke-linecap:squ
 @media(max-width:560px){.set dl>div{grid-template-columns:1fr}}
 .xh{display:flex;align-items:center;gap:12px;margin:6px 0 8px}
 .xh svg{width:60px;height:60px;background:#5a6b70;flex:none}
+.weaps{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.weap{padding:14px 16px}
+.wtop{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
+.wtop h3{margin:0;font-family:var(--head);font-size:22px;line-height:1}
+.price{font-weight:700;color:var(--redink);font-size:15px}
+.wimg{flex:1;max-width:170px;height:52px;display:flex;align-items:center;justify-content:flex-end}
+.wimg img{max-width:100%;max-height:52px;object-fit:contain;filter:brightness(0) invert(var(--inv,0))}
+@media(prefers-color-scheme:dark){.wimg img{--inv:1;filter:none}}
+.dmg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 8px}
+.dmg span{background:var(--s2);padding:6px 8px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center}
+.dmg b{font-family:var(--head);font-size:20px;color:var(--ink);line-height:1.1}
+.wst{gap:6px;margin-bottom:8px}
+.weap p{margin:0}
+.buys{display:grid;gap:14px}
+.buys h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px;font-size:17px}
+.tgl{cursor:pointer;border:1px solid var(--line);padding:6px 12px;font-size:13.5px}
+.tgl[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.plan{position:relative;aspect-ratio:1;max-width:620px;margin:0 auto;background:#121a22;overflow:hidden}
+.plan>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.9}
+.pt{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:0;height:0}
+.pt::before{content:"";position:absolute;width:6px;height:6px;background:#ff4655;transform:rotate(45deg)}
+.pt span{position:absolute;top:4px;white-space:nowrap;font-size:clamp(8.5px,1.9vw,12px);font-weight:700;color:#fff;background:rgba(15,25,35,.78);padding:1px 4px;line-height:1.3;pointer-events:none}
+.pt.sp::before{background:#3ad6c0}
+.plan.hide .pt span{display:none}
+.plan.hide .pt::after{content:"";position:absolute;width:30px;height:30px}
+.plan.hide .pt.on span{display:block;background:#ff4655}
+.comp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
+.cm{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.cm b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cm .tiny{font-size:11px}
+@media(max-width:420px){.cm .av,.cm>svg{--s:48px!important;width:48px;height:48px}}
+.lu{margin-top:14px}
+.lu h3{display:flex;align-items:center;gap:8px;margin:0}
+.lu h3 .i{color:var(--red)}
+.lus{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.lurow{display:flex;gap:14px;align-items:flex-start}
+.lurow b{font-family:var(--head);font-size:19px}
+.where{display:flex;align-items:center;gap:6px;color:var(--redink);font-weight:600;margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -381,47 +419,96 @@ const RANKRULES=[
 ['Saison','La saison 2026 est découpée en 6 actes. Au début de chaque acte, ton rang est un peu recalculé.']];
 const PARTY=[['Fer ou Bronze','Argent'],['Argent','Or'],['Or','Platine'],['Platine et plus','1 rang au-dessus (ex. Platine 2 avec Diamant 2 max)']];
 const SETS=[
-['Souris','mouse',[
-['Sensibilité','eDPI 200 à 400',"eDPI = DPI × sensibilité. Exemple : 800 DPI × 0,35 = 280. Une sensibilité basse rend la visée plus stable."],
-['Multiplicateur en visée','1',"Même ressenti avec ou sans lunette."],
-['Raw input buffer','Activé',"La souris est lue directement, sans passer par Windows."],
-['Précision du pointeur (Windows)','Désactivée',"L'accélération de Windows rend tes gestes imprévisibles. À couper dans les paramètres de la souris."]]],
-['Réticule','cross',[
-['Couleur','Cyan, vert ou jaune',"Ces couleurs ressortent sur presque toutes les maps."],
-['Contours','Activés, opacité 0,5',"Le réticule reste visible sur les fonds clairs."],
-['Point central','Désactivé ou très petit',"Un réticule simple cache moins la tête de l'ennemi."],
-['Lignes intérieures','Longueur 4, épaisseur 2, écart 2',"Une croix petite et fine, idéale pour débuter."],
-['Lignes extérieures','Désactivées',"Elles encombrent l'écran."],
-['Erreur de mouvement et de tir','Désactivées',"Un réticule qui s'écarte ne t'aide pas : tu dois apprendre le recul toi-même."]]],
-['Minimap','maps',[
-['Rotation','Fixe',"La map garde toujours le même sens : plus facile à lire et à mémoriser."],
-['Garder le joueur au centre','Désactivé',"Tu vois toute la map, pas seulement autour de toi."],
-['Taille et zoom','Taille 1,1 · Zoom 0,9',"Assez grand pour voir les deux sites d'un coup d'œil."],
-['Afficher les noms des zones','Toujours',"Le meilleur moyen d'apprendre les callouts en jouant."]]],
-['Graphismes','gear',[
-['Mode d\'affichage','Plein écran',"Moins de latence qu'en fenêtré."],
-['NVIDIA Reflex','Activé + Boost',"Réduit le délai entre ton clic et l'image (cartes NVIDIA)."],
-['Rendu multithread','Activé',"Plus d'images par seconde sur la plupart des PC."],
-['Qualité matériaux, textures, détails','Basse',"Plus d'IPS et une image plus lisible, sans effets inutiles."],
-['Vignette, Bloom, Distorsion, Ombres','Désactivés',"Moins d'effets à l'écran, ennemis plus visibles."],
-['Anticrénelage','MSAA 2x',"Bords plus nets pour un coût léger."],
-['Synchronisation verticale','Désactivée',"Elle ajoute du délai."],
-['Améliorer la netteté','Activé',"Les silhouettes ressortent mieux au loin."]]],
-['Son','sound',[
-['HRTF','Activé avec un casque',"Tu entends mieux si un ennemi est derrière, au-dessus ou en dessous."],
-['Musique','Très basse ou coupée',"Les bruits de pas sont prioritaires."],
-['Chat vocal','Appuyer pour parler',"Tu parles quand tu veux, sans bruit de fond pour l'équipe."]]],
-['Jeu et accessibilité','eye',[
-['Couleur de surbrillance ennemie','Jaune (Deutéranopie)',"Le contour des ennemis devient jaune : il ressort mieux que le rouge sur la plupart des maps."],
-['Viser (ADS)','Maintenir',"Tu relâches pour sortir de la lunette, plus rapide en duel."],
-['Sang et cadavres','Désactivés',"Moins de choses à l'écran, moins de distractions."],
-['Statistiques affichées','IPS, latence, perte de paquets : texte',"Tu vois tout de suite si un lag vient de ton PC ou de ta connexion."]]],
-['Touches','keys',[
-['Capacités','Garder C, Q, E, X',"Tout le monde parle de ces touches : garde-les pour apprendre plus vite."],
-['Marcher','Maj',"Tu avances sans bruit de pas."],
-['S\'accroupir','Ctrl',"Stabilise ton tir en rafale à longue distance."],
+['Souris','mouse',"La vitesse à laquelle ton viseur bouge quand tu bouges la souris.","Paramètres › Général › Souris",[
+['Sensibilité','Entre 0,25 et 0,5 (avec une souris à 800 DPI)',"Plus c'est bas, plus ton viseur bouge lentement : c'est plus précis. Tu dois faire un grand geste de bras pour te retourner. Les DPI se règlent dans le logiciel de ta souris."],
+['Multiplicateur de sensibilité en visée','1',"Le viseur garde la même vitesse quand tu regardes dans une lunette."],
+['Raw input buffer','Activé',"Le jeu lit ta souris directement, sans que Windows modifie tes mouvements."],
+['Précision du pointeur (dans Windows)','Désactivée',"À décocher dans Windows (Paramètres › Souris). Sinon, la vitesse change selon la rapidité de ton geste et tu ne peux pas prendre d'habitudes."]]],
+['Réticule','cross',"La petite croix au centre de l'écran qui montre où tu vises.","Paramètres › Réticule",[
+['Couleur','Cyan, vert ou jaune',"Ces couleurs se voient bien sur toutes les maps."],
+['Contours','Activés, opacité 0,5',"Un fin contour noir garde la croix visible sur les murs clairs."],
+['Point central','Désactivé',"Une croix simple cache moins la tête de l'ennemi."],
+['Lignes intérieures','Longueur 4, épaisseur 2, écart 2',"Une petite croix fine : facile à placer sur une tête."],
+['Lignes extérieures','Désactivées',"Elles encombrent l'écran sans t'aider."],
+['Erreur de mouvement et de tir','Désactivées',"Sinon la croix s'écarte quand tu bouges ou tires, ce qui ne montre pas vraiment où vont les balles."]]],
+['Minimap','maps',"La petite carte en haut à gauche, où tu vois tes coéquipiers et les ennemis repérés.","Paramètres › Général › Minimap",[
+['Rotation','Fixe',"La carte reste toujours dans le même sens, au lieu de tourner avec toi : tu la mémorises plus vite."],
+['Garder le joueur au centre','Désactivé',"Tu vois toute la carte, pas seulement la zone autour de toi."],
+['Taille','1,1',"Assez grande pour bien voir, sans cacher le jeu."],
+['Zoom','0,9',"Toute la map tient dans le cadre."],
+['Afficher les noms des zones','Toujours',"Les callouts s'affichent sur la minimap : le meilleur moyen de les apprendre en jouant."]]],
+['Graphismes','gear',"La qualité de l'image. Moins d'effets = jeu plus fluide et ennemis plus visibles.","Paramètres › Vidéo",[
+['Mode d\'affichage','Plein écran',"Le jeu réagit plus vite qu'en fenêtre."],
+['NVIDIA Reflex (si carte NVIDIA)','Activé + Boost',"Réduit le petit délai entre ton clic et ce que tu vois à l'écran."],
+['Rendu multithread','Activé',"Utilise mieux ton processeur : plus d'images par seconde."],
+['Qualité des matériaux, textures et détails','Basse',"Le jeu tourne mieux et l'image est plus nette, sans détails inutiles."],
+['Vignette, Bloom, Distorsion, Ombres','Désactivés',"Ce sont des effets visuels décoratifs qui cachent parfois les ennemis."],
+['Anticrénelage','MSAA 2x',"Lisse les bords en escalier sans trop ralentir."],
+['Synchronisation verticale (VSync)','Désactivée',"Elle ajoute du retard à l'image."],
+['Améliorer la netteté','Activé',"Les ennemis au loin ressortent mieux."]]],
+['Son','sound',"Ce que tu entends. Dans Valorant, le son te dit où sont les ennemis.","Paramètres › Audio",[
+['HRTF','Activé (avec un casque)',"Son en 3D : tu entends si un pas vient de derrière, de dessus ou de dessous."],
+['Volume de la musique','Très bas ou coupé',"Les bruits de pas restent bien audibles."],
+['Chat vocal','Appuyer pour parler',"Ton micro ne s'active que quand tu appuies sur une touche : pas de bruit de fond pour l'équipe."]]],
+['Accessibilité et jeu','eye',"Des options qui rendent les ennemis plus faciles à voir.","Paramètres › Général › Accessibilité",[
+['Couleur de surbrillance des ennemis','Jaune (Deutéranopie)',"Le contour des ennemis devient jaune au lieu de rouge : il se voit mieux sur les murs rouges ou orange."],
+['Viser (clic droit)','Maintenir',"Tu restes en visée tant que tu tiens le clic droit."],
+['Afficher le sang et les cadavres','Désactivé',"Moins de choses à l'écran, moins de distractions."],
+['Statistiques (Vidéo › Statistiques)','IPS et latence en texte',"Tu vois si un lag vient de ton PC (IPS bas) ou de ta connexion (latence haute)."]]],
+['Touches','keys',"Les touches de ton clavier pour chaque action.","Paramètres › Contrôles",[
+['Capacités','Garder C, Q, E, X',"Ce sont les touches dont tout le monde parle : garde-les pour apprendre plus vite."],
+['Marcher','Maj',"Tu avances sans faire de bruit de pas."],
+['S\'accroupir','Ctrl',"Ton tir est plus précis quand tu es accroupi."],
 ['Sauter','Espace + molette vers le bas',"Plus facile de sauter au bon moment."],
-['Ping','Garder la touche par défaut',"Pinger une position est plus rapide que de la décrire."]]]];
+['Ping','Touche par défaut',"Montre un endroit à ton équipe en un clic, plus rapide que de le décrire."]]]];
+const PLAN={"ascent":[["A Tree",39.8,29.5],["A Lobby",60.3,25.9],["A Main",48.4,20.1],["A Window",24.1,29.2],["A Site",35.0,14.2],["Spawn attaque",81.7,56.9],["B Lobby",71.7,67.8],["B Main",40.5,71.2],["B Boat House",27.0,88.7],["Mid Bottom",39.7,49.5],["B Site",28.5,73.7],["Mid Catwalk",52.5,41.1],["Mid Cubby",45.5,33.6],["Spawn défense",13.2,43.4],["A Garden",28.5,30.9],["Mid Market",29.8,49.7],["Mid Courtyard",49.3,48.8],["Mid Link",51.4,61.7],["Mid Pizza",30.6,44.7],["A Rafters",23.9,14.4],["Mid Top",66.5,38.0],["A Wine",48.6,5.8]],"split":[["A Back",22.9,12.5],["A Lobby",65.0,16.6],["A Main",49.2,20.8],["A Rafters",35.4,27.4],["A Ramps",47.2,36.0],["A Screens",15.0,25.7],["A Sewer",65.8,31.8],["A Site",31.5,18.4],["A Tower",31.6,33.6],["Spawn attaque",84.7,54.9],["B Alley",21.3,78.8],["B Back",26.4,94.0],["B Link",65.7,70.0],["B Garage",54.2,86.8],["B Rafters",36.9,74.7],["B Site",35.4,86.7],["B Stairs",31.5,61.5],["B Tower",43.0,68.4],["B Lobby",68.7,79.7],["Spawn défense",14.3,53.0],["Mid Bottom",61.6,54.8],["Mid Mail",46.7,60.7],["Mid Top",48.4,54.0],["Mid Vent",42.6,45.1]],"fracture":[["Bridge",49.8,12.6],["B Bench",33.1,26.1],["B Arcade",23.1,36.2],["B Tower",12.0,44.2],["B Site",9.3,51.8],["B Generator",29.3,50.4],["B Link",34.3,43.8],["B Canteen",31.2,60.1],["A Link",65.9,48.7],["Spawn défense",50.4,44.2],["B Main",14.0,69.0],["B Tree",23.6,76.9],["B Tunnel",24.0,57.9],["A Hall",71.7,76.1],["A Door",70.8,70.3],["A Rope",63.9,63.8],["A Main",82.6,69.7],["A Site",82.0,52.2],["A Drop",77.7,43.0],["A Dish",66.6,27.5],["A Gate",67.9,14.5],["Spawn attaque",48.3,81.7]],"bind":[["A Exit",92.4,52.2],["A Link",51.8,59.2],["A Lobby",76.3,60.7],["A Short",62.4,49.7],["A Site",73.4,33.3],["A Teleporter",60.6,41.1],["Spawn attaque",58.2,95.8],["B Exit",47.3,44.1],["B Hall",28.5,20.2],["B Link",42.2,59.2],["B Fountain",25.9,62.9],["B Long",19.3,51.5],["B Short",39.7,53.0],["B Site",29.2,31.2],["B Teleporter",15.1,43.5],["B Window",32.3,44.7],["A Bath",83.9,43.0],["Cave",59.2,73.6],["A Cubby",58.7,46.0],["Spawn défense",51.7,10.4],["B Elbow",15.8,30.6],["B Garden",24.7,42.8],["A Lamps",58.2,33.9],["A Tower",72.8,20.8]],"breeze":[["Mid Hall",63.9,53.5],["A Bridge",71.2,24.5],["Spawn défense",71.2,21.0],["Arches",37.4,17.5],["Mid Wood Doors",64.4,49.5],["Mid Pillar",49.8,54.1],["Mid Top",50.2,40.1],["Mid Nest",48.4,22.8],["B Window",17.3,67.7],["B Main",15.4,58.5],["B Elbow",26.2,50.6],["B Site",7.0,38.2],["B Tunnel",36.4,38.2],["A Ramp",65.6,32.2],["B Back",6.8,30.5],["B Wall",25.5,23.5],["Mid Cannon",33.6,63.0],["Mid Bottom",49.8,72.3],["A Lobby",70.3,92.1],["A Shop",76.3,68.3],["A Site",90.8,49.5],["A Pyramids",84.7,46.9],["Spawn attaque",43.4,87.3]],"abyss":[["A Bridge",47.0,3.8],["A Link",30.2,27.3],["A Lobby",77.5,23.7],["A Main",63.4,19.2],["A Site",48.4,15.2],["Spawn attaque",90.1,42.3],["A Tower",49.0,25.5],["Mid Bend",58.7,63.8],["B Link",31.0,66.2],["B Lobby",82.6,79.6],["B Main",62.4,86.0],["B Nest",67.4,90.3],["Mid Bottom",54.7,53.2],["B Site",40.5,85.8],["Mid Catwalk",54.3,45.1],["B Danger",55.7,97.4],["Spawn défense",7.3,42.3],["Mid Library",45.1,52.6],["A Secret",18.8,19.4],["A Security",25.9,10.3],["Mid Top",30.8,43.7],["B Tower",29.8,81.8],["A Vent",47.4,36.2]],"lotus":[["A Top",81.8,25.1],["A Drop",89.3,23.3],["A Site",85.5,36.1],["A Hut",85.5,34.8],["A Tree",85.5,47.5],["A Door",82.9,51.4],["A Main",75.4,53.7],["A Rubble",80.9,60.1],["A Root",69.2,60.1],["A Lobby",66.6,72.4],["C Lobby",34.1,81.7],["B Pillars",50.3,66.1],["B Main",45.1,56.7],["C Door",32.9,57.1],["B Site",50.3,45.9],["A Link",60.5,48.5],["B Upper",56.4,36.5],["C Waterfall",31.1,43.4],["C Link",35.6,37.7],["A Stairs",73.3,32.3],["C Mound",34.1,64.0],["C Main",22.8,53.5],["C Bend",7.5,51.0],["C Site",14.8,43.7],["C Hall",14.8,34.9],["C Gravel",32.9,27.4],["Spawn défense",57.7,22.0],["Spawn attaque",51.1,81.7]],"sunset":[["B Boba",12.6,34.4],["Mid Tiles",53.1,65.6],["B Market",23.5,53.1],["B Site",4.4,56.2],["B Main",5.9,67.2],["B Lobby",29.7,78.1],["Mid Bottom",34.2,65.6],["Mid Courtyard",40.6,56.2],["A Lobby",65.6,65.6],["A Main",67.2,54.7],["A Link",73.4,34.4],["A Site",75.0,43.8],["A Elbow",82.8,50.0],["A Alley",78.1,25.0],["Spawn défense",34.5,21.9],["Mid Top",34.4,36.0],["Spawn attaque",46.9,98.6]],"pearl":[["B Hall",9.4,33.1],["Mid Doors",52.7,54.9],["Mid Connector",62.1,44.4],["Water",62.1,30.7],["Spawn défense",51.0,5.1],["A Flowers",67.6,19.3],["A Secret",77.9,10.0],["A Dugout",93.7,31.8],["A Site",91.5,40.0],["Records",36.6,21.6],["Mid Top",53.7,75.4],["B Tunnel",31.2,21.6],["B Tower",25.8,25.0],["A Main",77.9,41.9],["A Restaurant",70.0,57.0],["B Link",43.4,56.5],["A Art",74.6,56.0],["A Link",77.6,44.4],["Mid Plaza",45.5,70.2],["Mid Shops",36.7,85.4],["B Club",36.7,85.4],["B Ramp",18.4,78.0],["B Main",13.9,60.0],["B Site",25.8,46.4],["B Screen",9.0,42.8],["Spawn attaque",43.4,95.9]],"summit":[["Mid Bottom",48.4,41.6],["Mid Top",53.7,67.7],["A Lobby",69.4,74.1],["A Main",69.4,56.6],["A Garden",79.2,40.3],["A Site",91.7,40.3],["A Art",79.2,26.5],["A Cave",95.7,26.5],["A Hall",69.2,26.5],["A Link",65.1,36.0],["B Lobby",28.9,59.5],["Spawn défense",51.1,7.3],["Mid Window",48.4,32.6],["B Gym",28.0,19.0],["B Trophy",32.3,29.8],["B Tower",15.6,21.6],["B Drop",5.3,24.0],["B Site",15.1,33.8],["B Link",33.1,41.6],["Mid Fountain",51.1,55.3],["Mid Bend",63.6,49.3],["Mid Tiles",36.5,60.7],["B Main",18.6,49.1],["Spawn attaque",4.0,89.6]],"icebox":[["B Garage",35.8,39.5],["A Belt",39.9,82.3],["A Nest",52.5,78.3],["A Pipes",49.3,74.7],["A Rafters",76.6,76.9],["A Screen",70.0,67.2],["A Site",69.1,76.5],["Spawn attaque",14.0,58.7],["B Yellow",45.8,15.7],["B Back",76.8,28.7],["B Cubby",39.0,22.9],["B Green",41.0,33.7],["B Hall",68.0,28.3],["B Hut",77.7,40.7],["B Kitchen",70.5,46.5],["B Orange",58.3,35.0],["B Site",64.6,18.0],["B Snowman",74.5,14.3],["B Snow Pile",64.0,43.2],["B Tube",55.2,47.0],["Spawn défense",97.0,57.5],["Mid Blue",53.0,50.8],["Mid Boiler",67.1,54.8],["Mid Pallet",58.8,62.5],["B Fence",71.9,27.9]],"corrode":[["A Crane",24.3,20.3],["A Elbow",38.1,10.9],["A Link",45.3,37.5],["A Lobby",70.8,19.7],["A Main",61.2,8.5],["A Pocket",47.0,10.9],["A Site",39.8,25.8],["Spawn attaque",92.3,50.2],["A Yard",47.0,19.7],["B Arch",21.8,71.7],["B Elbow",32.1,89.1],["B Link",39.8,59.0],["B Lobby",72.0,61.7],["B Main",57.9,69.0],["Mid Bottom",53.8,49.1],["B Site",44.4,69.0],["B Tower",32.1,74.6],["Spawn défense",12.4,49.9],["Mid Stairs",42.3,49.1],["Mid Window",30.9,49.1],["Mid Top",39.8,49.1]],"haven":[["A Garden",74.2,41.0],["A Link",29.0,32.4],["A Lobby",62.4,38.5],["A Long",57.6,17.7],["A Sewer",50.0,38.4],["A Site",40.2,17.0],["Spawn attaque",89.5,51.2],["B Back",29.4,49.5],["B Site",40.1,50.1],["C Link",34.3,64.9],["C Lobby",66.4,76.6],["C Long",64.4,89.4],["C Garage",49.3,62.9],["C Window",41.9,64.3],["C Site",41.8,82.1],["C Cubby",60.1,80.2],["Spawn défense",14.0,42.2],["Mid Doors",62.4,63.1],["Mid Courtyard",59.0,50.6],["Mid Window",67.6,49.6],["A Tower",30.8,13.9]]};
+const WEAP=[["Classic","29a0cfab-485b-f5d5-779a-b59f85e204a8",0,"Pistolets",78,26,22,6.8,12,"Faible","Arme gratuite. Bon au clic droit (rafale) de très près."],["Shorty","42da8ccc-40d5-affc-beec-15aa47b42eda",300,"Pistolets",22,11,9,3,2,"Faible","Fusil à pompe de poche : pour tenir un angle très proche en éco."],["Frenzy","44d4e95c-4157-0037-81b2-17841bf2e8e3",450,"Pistolets",78,26,22,10,15,"Faible","Tir automatique : dangereux de près, au round pistolet ou en éco."],["Ghost","1baa85b4-4c70-1284-64bb-6481dfc3bb4e",500,"Pistolets",105,30,26,6.8,13,"Moyenne","Le meilleur pistolet polyvalent : précis, silencieux, tue d'une balle dans la tête un ennemi sans armure."],["Bandit","410b2e0b-4ceb-1321-1727-20858f7f3477",600,"Pistolets",152,39,33,5.1,8,"Moyenne","Pistolet précis au coup par coup : tue en une balle dans la tête de près."],["Sheriff","e336c6b8-418d-9340-d77f-7a9e4cfe0702",800,"Pistolets",160,55,47,4,6,"Forte","Revolver puissant : tue en une balle dans la tête. À réserver aux bons viseurs."],["Stinger","f7e1b454-4ad4-1063-ec0a-159e56b58941",1100,"Pistolets-mitrailleurs",68,27,23,16,20,"Faible","PM pas cher qui tire très vite : bon en force buy à courte distance."],["Spectre","462080d1-4035-2937-7c09-27aa2a5c27a7",1600,"Pistolets-mitrailleurs",78,26,22,13.3,30,"Faible","Le meilleur PM : très bon de près et à moyenne distance, avec un silencieux."],["Bucky","910be174-449b-c412-ab22-d0873436b21b",850,"Fusils à pompe",34,17,14,1.1,5,"Faible","Fusil à pompe bon marché pour tenir un coin en défense."],["Judge","ec845bf4-4f79-ddda-a3da-0db3774b2794",1850,"Fusils à pompe",34,17,14,3.5,5,"Faible","Fusil à pompe automatique : excellent pour défendre un site serré."],["Bulldog","ae3de142-4d85-2547-dd26-4e90bed35cf7",2050,"Fusils",116,35,30,10,24,"Moyenne","Fusil abordable avec rafale en visée : achat de force correct."],["Guardian","4ade7faa-4cf1-8376-95ef-39884480959b",2250,"Fusils",195,65,49,5.2,12,"Forte","Semi-automatique puissant : tue d'une balle dans la tête même avec un casque, idéal à longue distance."],["Vandal","9c82e19d-4575-0200-1a81-3eacf00cf872",2900,"Fusils",160,40,34,9.8,25,"Moyenne","Une balle dans la tête tue à toutes les distances : le roi des duels de loin."],["Warden","8db0a1bf-4a50-832a-4566-faaaa6d250ca",2900,"Fusils",200,50,42,7,18,"Forte","Fusil avec lunette ×2 qui traverse bien les murs : tue d'une balle dans la tête, alternative au Vandal à distance."],["Phantom","ee8e8d15-496b-07ac-e5f6-8fae5d4c7b1a",2900,"Fusils",156,39,33,11,30,"Moyenne","Fusil silencieux qui tire vite, moins de recul : meilleur à courte et moyenne distance et à travers les fumées."],["Marshal","c4883e50-4494-202c-3ec3-6b8a9284f00b",950,"Snipers",202,101,86,1.5,5,"Moyenne","Sniper léger et pas cher : idéal en éco sur une longue ligne."],["Outlaw","5f0aaf7a-4289-3998-d5ff-eb9a5cf7ef5c",2400,"Snipers",238,140,119,2.8,2,"Forte","Sniper à 2 coups : tue d'un tir dans le corps puis un second, moins cher que l'Operator."],["Operator","a03b24d3-4319-996d-0f8c-94bbfba1dfc7",4700,"Snipers",255,150,120,0.6,5,"Forte","Le sniper ultime : tue en un tir dans le corps. Très cher, à jouer sur les longues lignes."],["Ares","55d8a0f4-4274-ca67-fe2c-06ab45efdf58",1600,"Mitrailleuses",75,30,26,13,50,"Forte","Mitrailleuse : tire à travers les murs, bonne pour bloquer un passage."],["Odin","63e6c2b6-4a8e-869c-3d4c-e38355226584",3200,"Mitrailleuses",95,38,32,12,100,"Forte","Grosse mitrailleuse : spam à travers les murs et les fumées pour défendre."]];
+const WCAT=["Pistolets", "Pistolets-mitrailleurs", "Fusils à pompe", "Fusils", "Snipers", "Mitrailleuses"];
+const BUYS=[
+['Round pistolet','800 crédits',"Premier round de chaque mi-temps. Classic + bouclier léger (400), ou Ghost/Sheriff sans bouclier, plus une capacité."],
+['Éco','Moins de 2 000',"Tu n'achètes presque rien (Classic, Sheriff ou Shorty) pour avoir un gros achat au round suivant. Toute l'équipe doit faire éco en même temps."],
+['Force buy','Tout ce que tu as',"Achat risqué après une défaite : Spectre, Bulldog ou Judge + bouclier léger. Utile quand le round suivant est décisif."],
+['Full buy','3 900 ou plus',"Vandal ou Phantom (2 900) + bouclier lourd (1 000) + toutes tes capacités. Garde si possible de quoi racheter au round suivant."],
+['Bonus','Après un kill',"Si tu survis avec ton arme, garde-la : tu économises pour le round suivant. Tu peux aussi demander à un coéquipier riche de t'acheter une arme (« drop »)."]];
+const ARMOR=[['Bouclier léger',400,'+25 PV'],['Bouclier lourd',1000,'+50 PV']];
+const COMPS={
+abyss:[['jett','kayo','sova','omen','cypher'],"Un seul duelliste rapide, deux initiateurs pour nettoyer les nombreux coins, Omen pour les fumées et Cypher pour surveiller.","Astra ou Harbor à la place d'Omen."],
+bind:[['raze','yoru','skye','viper','brimstone'],"Deux contrôleurs pour fermer les deux sites (Viper au mur, Brimstone en post-plant) et deux duellistes agressifs.","Une sentinelle (Cypher) à la place de Yoru en classé."],
+corrode:[['waylay','fade','kayo','omen','veto'],"Un duelliste très rapide, deux initiateurs pour l'info, et Veto qui profite des nombreux coins pour tenir un site.","Sage à la place d'un initiateur pour une défense plus solide."],
+haven:[['neon','phoenix','sova','omen','killjoy'],"Trois sites : il faut de la pression partout. Deux duellistes, Sova pour l'info, Omen pour les fumées et Killjoy pour verrouiller.","Viper à la place de Phoenix pour un jeu plus lent."],
+lotus:[['raze','fade','omen','viper','killjoy'],"Raze nettoie les petits coins, Fade révèle les ennemis, Omen et Viper coupent les nombreuses lignes de vue des trois sites.","Gekko à la place de Fade, ou Cypher à la place de Killjoy."],
+sunset:[['raze','fade','gekko','omen','cypher'],"Map serrée : Raze et Gekko pour prendre le Mid, Fade pour l'info, Omen pour les fumées et Cypher pour surveiller les flancs.","Neon à la place de Raze."],
+summit:[['jett','sova','kayo','omen','cypher'],"Map récente : une composition équilibrée et classique est le plus sûr, avec un duelliste, deux initiateurs, un contrôleur et une sentinelle.","Remplace selon les agents que ton équipe maîtrise."],
+ascent:[['jett','sova','kayo','omen','killjoy'],"La composition classique d'Ascent : Sova et KAY/O pour l'info, Omen pour les fumées du Mid, Killjoy pour tenir un site.","Cypher à la place de Killjoy."],
+breeze:[['neon','sova','kayo','viper','chamber'],"Grandes lignes de vue : Viper est indispensable pour son mur, Chamber pour l'Operator, Sova et KAY/O pour l'info.","Jett à la place de Neon, ou Cypher à la place de Chamber."],
+fracture:[['raze','neon','breach','brimstone','cypher'],"Les attaquants arrivent des deux côtés : deux duellistes rapides, Breach pour étourdir à travers les murs, Brimstone pour les fumées.","Killjoy à la place de Cypher."],
+icebox:[['jett','sova','gekko','viper','killjoy'],"Viper coupe les longues lignes avec son mur, Sova révèle les sites, Killjoy tient le site, Jett prend les positions en hauteur.","Harbor à la place de Viper."],
+pearl:[['neon','fade','kayo','astra','killjoy'],"Neon fonce dans les couloirs étroits, Fade et KAY/O donnent l'info et coupent les capacités, Astra contrôle toute la map.","Jett ou Waylay à la place de Neon."],
+split:[['waylay','fade','viper','omen','sage'],"Map serrée en hauteur : deux contrôleurs pour couper le Mid et les sites, Sage pour ralentir les poussées.","Raze ou Yoru à la place de Waylay, Chamber à la place de Sage."]};
+const LINEUP_INTRO=[
+['C\'est quoi, un lineup ?',"Un lineup, c'est un endroit précis où te placer et un point précis où viser pour qu'une capacité atterrisse toujours au même endroit. Par exemple, lancer une flèche de Sova depuis ton spawn pour révéler tout un site."],
+['Pourquoi c\'est utile',"Tu poses ta capacité sans te montrer à l'ennemi. Les plus utiles servent après le plant : tu empêches le désamorçage depuis un endroit sûr."],
+['La méthode',"1. Place-toi contre un repère fixe (un coin de mur, une caisse). 2. Vise un repère du décor (un angle, une lampe). 3. Lance toujours de la même façon (debout, en sautant, en courant). 4. Note où ça tombe et ajuste."],
+['S\'entraîner',"Lance une partie personnalisée (Personnalisé dans le menu Jouer), active les cheats et les capacités infinies, puis répète chaque lineup 10 fois. Apprends-en 2 par site, pas plus au début."]];
+const LINEUPS={
+sova:[['Q','E'],"Flèches de reconnaissance pour révéler un site au début du round, et Shock Bolt pour empêcher le désamorçage. Le nombre de rebonds (0 à 2) et la charge changent la trajectoire."],
+viper:[['C','Q','E'],"Snake Bite sur le Spike pour empêcher le désamorçage. Le Poison Cloud et le Toxic Screen se placent toujours au même endroit pour couper les mêmes lignes de vue."],
+brimstone:[['Q'],"Incendiary sur le Spike après le plant, depuis une position cachée. Ses Sky Smokes se placent sur la carte, pas besoin de lineup."],
+killjoy:[['C'],"Nanoswarm caché sur l'endroit de plant ou de désamorçage, à déclencher au bon moment. Lancé de loin, il peut aussi empêcher le désamorçage."],
+kayo:[['C','E'],"Fragment (molly) sur le Spike après le plant, et couteau ZERO/point lancé de loin pour couper les capacités d'un site."],
+gekko:[['C'],"Mosh Pit sur le Spike : sa zone est grande, il suffit d'un lineup approximatif."],
+fade:[['C','Q'],"Prowler et Seize lancés vers un coin précis pour révéler ou bloquer un ennemi caché."],
+breach:[['C','Q','X'],"Aftershock et Flashpoint traversent les murs : apprends depuis quel mur ils touchent un coin ou le Spike."],
+raze:[['C','E'],"Paint Shells (grenade) sur le Spike ou dans un coin. Le Boom Bot se lance dans un couloir pour révéler."],
+sage:[['C','Q'],"Le mur et l'orbe de ralentissement se placent toujours au même endroit pour bloquer une entrée ou permettre un plant sécurisé."],
+cypher:[['C','Q','E'],"Pas vraiment des lineups, mais des installations : fils et caméra placés toujours au même endroit sur chaque site. Lancer la cage depuis loin permet de fumer une entrée."],
+deadlock:[['Q','E'],"Les Sonic Sensor et GravNet se lancent vers un passage précis pour bloquer une entrée."],
+tejo:[['E','X'],"Ses salves se visent sur la carte tactique : choisis à l'avance les points à frapper après le plant."],
+astra:[['C','Q','E'],"Les étoiles se placent sur la carte astrale : retiens les bons emplacements de fumées pour chaque site."],
+clove:[['E'],"Fumées Ruse placées depuis la carte tactique, même après sa mort : apprends les bons endroits par site."],
+harbor:[['Q','E'],"Cove et High Tide se lancent vers des repères précis pour fermer une entrée."],
+vyse:[['C','Q','E'],"Razorvine, Shear et Arc Rose se placent sur des murs précis pour piéger une entrée."]};
+
 
 /* ---------- État ---------- */
 const KEY='ct.v1';
@@ -478,7 +565,7 @@ const useImg=id=>REMOTE&&!!AU[id];
 function avatar(a,size){size=size||56;if(!useImg(a.id))return emblem(a,size);return `<span class="av" style="--s:${size}px;--g1:${GC[a.id][0]};--g2:${GC[a.id][1]}">${emblem(a,size)}<img src="${aImg(a.id,'displayicon')}" alt="" loading="lazy" decoding="async"></span>`}
 function mapPic(m,f){return scene(m)+(REMOTE&&MU[m.id]?`<img class="mp" src="${mImg(m.id,f||'splash')}" alt="" loading="lazy" decoding="async">`:'')}
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG')t.remove()},true);
-function allImgs(){const u=[];A.forEach(a=>{if(!AU[a.id])return;u.push(aImg(a.id,'displayicon'),aImg(a.id,'fullportrait'));a.ab.forEach(b=>u.push(aImg(a.id,'abilities/'+SLOT[b[0]]+'/displayicon')))});M.forEach(m=>{if(MU[m.id])u.push(mImg(m.id,'splash'),mImg(m.id,'listviewicon'))});Object.keys(ROLEU).forEach(k=>u.push(roleImg(k)));MODES.forEach(m=>m[2]&&u.push(modeImg(m[2])));RANKS.forEach(r=>u.push(rankImg(r[1])));return u}
+function allImgs(){const u=[];A.forEach(a=>{if(!AU[a.id])return;u.push(aImg(a.id,'displayicon'),aImg(a.id,'fullportrait'));a.ab.forEach(b=>u.push(aImg(a.id,'abilities/'+SLOT[b[0]]+'/displayicon')))});M.forEach(m=>{if(MU[m.id])u.push(mImg(m.id,'splash'),mImg(m.id,'listviewicon'))});Object.keys(ROLEU).forEach(k=>u.push(roleImg(k)));MODES.forEach(m=>m[2]&&u.push(modeImg(m[2])));RANKS.forEach(r=>u.push(rankImg(r[1])));WEAP.forEach(w=>u.push(wImg(w[1])));M.forEach(m=>MU[m.id]&&u.push(mImg(m.id,'displayicon')));return u}
 let dl=null;
 async function cacheImgs(btn){if(dl||!('caches' in window))return;const list=allImgs();let n=0;dl=1;const c=await caches.open('carnet-img');
 const one=async u=>{try{if(await c.match(u)){n++;return}let r;try{r=await fetch(u,{mode:'cors'})}catch(e){r=await fetch(u,{mode:'no-cors'})}await c.put(u,r)}catch(e){}n++;if(btn)btn.textContent=`Téléchargement… ${n}/${list.length}`};
@@ -527,6 +614,8 @@ bases:[
 ()=>({id:'b:spike',q:'En combien de temps le Spike explose-t-il après le plant ?',o:['30 s','40 s','45 s','60 s'],a:'45 s',x:B[1][1]}),
 ()=>({id:'b:def',q:'Combien de temps faut-il pour désamorcer le Spike ?',o:['5 s','7 s','8 s','10 s'],a:'7 s',x:B[1][1]}),
 ()=>({id:'b:win13',q:'Combien de rounds faut-il gagner pour remporter un match ?',o:['12','13','15','16'],a:'13',x:B[0][1]}),
+()=>{const w=pick(WEAP.filter(w=>w[2]));return{id:'w:'+w[0],q:`Combien coûte le ${w[0]} ?`,o:opts(nf(w[2])+' ¢',[...new Set(WEAP.filter(x=>x[2]&&x[2]!==w[2]).map(x=>nf(x[2])+' ¢'))]),a:nf(w[2])+' ¢',x:`${w[0]} : ${w[10]}`}},
+()=>{const w=pick(WEAP.filter(w=>w[2]));return{id:'wc:'+w[0],q:`Dans quelle catégorie est le ${w[0]} ?`,o:opts(w[3],WCAT),a:w[3],x:`${w[0]} : ${w[3]}.`}},
 ()=>({id:'b:lvl',q:'À quel niveau de compte peut-on jouer en Compétition ?',o:['10','15','20','30'],a:'20',x:RANKRULES[0][1]}),
 ()=>({id:'b:tiers',q:'Combien de paliers a chaque rang (sauf Radiant) ?',o:['2','3','4','5'],a:'3',x:RANKRULES[1][1]}),
 ()=>({id:'b:rr',q:'Combien de RR faut-il pour monter d\'un palier (Fer à Ascendant) ?',o:['50','80','100','150'],a:'100',x:RANKRULES[2][1]}),
@@ -537,9 +626,9 @@ bases:[
 ()=>({id:'b:rush',q:'En Spike Rush, combien de rounds faut-il gagner ?',o:['3','4','5','7'],a:'4',x:MODES[3][5]}),
 ()=>({id:'b:tdm',q:'En Combat à mort par équipe, combien de kills pour gagner ?',o:['40','50','100','150'],a:'100',x:MODES[5][5]}),
 ()=>({id:'b:warm',q:'Quel mode est le meilleur pour échauffer ta visée ?',o:['Combat à mort','Spike Rush','Intensification','Premier'],a:'Combat à mort',x:MODES[4][5]}),
-()=>({id:'b:edpi',q:'Comment calcule-t-on l\'eDPI ?',o:['DPI × sensibilité','DPI ÷ sensibilité','DPI + IPS','Sensibilité × IPS'],a:'DPI × sensibilité',x:SETS[0][2][0][2]}),
-()=>({id:'b:mm',q:'Quel réglage de minimap aide à apprendre les callouts ?',o:['Afficher les noms des zones','Garder le joueur au centre','Rotation','Zoom maximum'],a:'Afficher les noms des zones',x:SETS[2][2][3][2]}),
-()=>({id:'b:hrtf',q:'À quoi sert le HRTF dans le son ?',o:['Mieux situer les ennemis','Baisser la musique','Réduire le lag','Parler à l\'équipe'],a:'Mieux situer les ennemis',x:SETS[4][2][0][2]}),
+()=>({id:'b:sens',q:'Une sensibilité de souris basse rend la visée…',o:['Plus précise','Plus rapide','Plus lente à charger','Moins fluide'],a:'Plus précise',x:SETS[0][4][0][2]}),
+()=>({id:'b:mm',q:'Quel réglage de minimap aide à apprendre les callouts ?',o:['Afficher les noms des zones','Garder le joueur au centre','Rotation','Zoom maximum'],a:'Afficher les noms des zones',x:SETS[2][4][4][2]}),
+()=>({id:'b:hrtf',q:'À quoi sert le HRTF dans le son ?',o:['Mieux situer les ennemis','Baisser la musique','Réduire le lag','Parler à l\'équipe'],a:'Mieux situer les ennemis',x:SETS[4][4][0][2]}),
 ()=>{const g=pick(GL);return{id:'gl:'+g[0],q:`Que veut dire « ${g[0]} » ?`,o:opts(g[1],GL.map(x=>x[1])),a:g[1],x:`${g[0]} : ${g[1]}`}}]};
 const QCAT={tout:'Tout',agents:'Agents',cap:'Capacités',maps:'Maps',bases:'Bases et classé'};
 let Q=null;
@@ -548,7 +637,7 @@ let Q=null;
 
 
 /* ---------- Interface ---------- */
-const I={home:'M12 2 3 9v12h6v-6h6v6h6V9z',agents:'M8 3h8l1 5-5 5-5-5zM3 22l2-6 7 3 7-3 2 6',maps:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17',rev:'M12 2v5M12 17v5M2 12h5M17 12h5M12 8l4 4-4 4-4-4z',book:'M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5',mode:'M4 4h16v16H4zM4 9h16M9 9v11M12 14l3 2-3 2z',rank:'M12 2 21 8 18 20H6L3 8zM12 7l4 3-1.5 5h-5L8 10z',gear:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',mouse:'M7 4h10v12a5 5 0 0 1-10 0zM12 4v6M7 10h10',cross:'M12 2v6M12 16v6M2 12h6M16 12h6',sound:'M3 9h4l5-4v14l-5-4H3zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',keys:'M3 6h18v12H3zM7 10h2M11 10h2M15 10h2M8 14h8',
+const I={home:'M12 2 3 9v12h6v-6h6v6h6V9z',agents:'M8 3h8l1 5-5 5-5-5zM3 22l2-6 7 3 7-3 2 6',maps:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17',rev:'M12 2v5M12 17v5M2 12h5M17 12h5M12 8l4 4-4 4-4-4z',book:'M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5',gun:'M2 8h17l3 2v2h-9l-1 2H9l-1 4H4l1-6H2z',mode:'M4 4h16v16H4zM4 9h16M9 9v11M12 14l3 2-3 2z',rank:'M12 2 21 8 18 20H6L3 8zM12 7l4 3-1.5 5h-5L8 10z',gear:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',mouse:'M7 4h10v12a5 5 0 0 1-10 0zM12 4v6M7 10h10',cross:'M12 2v6M12 16v6M2 12h6M16 12h6',sound:'M3 9h4l5-4v14l-5-4H3zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',keys:'M3 6h18v12H3zM7 10h2M11 10h2M15 10h2M8 14h8',
 back:'M15 5l-7 7 7 7',prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',close:'M6 6l12 12M18 6 6 18',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',check:'M5 12.5 10 17 19 7',x:'M7 7l10 10M17 7 7 17',play:'M7 4v16l13-8z',cards:'M4 7h12v13H4zM8 4h12v13',quiz:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.3M12 17h.01',bolt:'M13 2 4 14h7l-1 8 9-12h-7z',flame:'M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8 0 4 3 7 7 7z',dl:'M12 3v12M7 10l5 5 5-5M4 20h16',share:'M12 3v13M7 8l5-5 5 5M5 13v7h14v-7',swap:'M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7',pin:'M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'};
 const ic=(k,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''} aria-hidden="true"><path d="${I[k]}"/></svg>`;
 const TABS=[['accueil','Accueil','home'],['agents','Agents','agents'],['maps','Maps','maps'],['reviser','Réviser','rev'],['bases','Guide','book']];
@@ -564,7 +653,7 @@ const greet=()=>{const h=new Date().getHours();return h<5?'Bonne nuit':h<18?'Bon
 function mastery(){const dk=ks=>{let t=0,k=0;ks.forEach(x=>{const s=deckStats(x);t+=s.t;k+=s.known});return t?k/t:0};
 const qs=pre=>{const ids=Object.keys(S.st).filter(i=>pre.some(p=>i.startsWith(p)));return ids.filter(i=>S.st[i].ok>S.st[i].ko).length};
 const mix=(d,q,n)=>Math.round(100*Math.min(1,.6*d+.4*Math.min(1,q/n)));
-return [['agents','Agents','agents',mix(dk(['role','ult']),qs(['role:','orig:','ult:']),45)],['cap','Capacités','bolt',mix(dk(['cap']),qs(['cap:','desc:','key:']),60)],['maps','Maps','maps',mix(dk(['map','co']),qs(['loc:','mec:','co:','sites3','pool','zone:']),40)],['bases','Bases','book',Math.round(100*Math.min(1,qs(['b:','gl:'])/25))]]}
+return [['agents','Agents','agents',mix(dk(['role','ult']),qs(['role:','orig:','ult:']),45)],['cap','Capacités','bolt',mix(dk(['cap']),qs(['cap:','desc:','key:']),60)],['maps','Maps','maps',mix(dk(['map','co']),qs(['loc:','mec:','co:','sites3','pool','zone:']),40)],['bases','Bases','book',Math.round(100*Math.min(1,qs(['b:','gl:','w:','wc:'])/35))]]}
 function mixCards(){const now=Date.now();const all=Object.keys(DECKS).flatMap(k=>DECKS[k].cards().map(c=>Object.assign({},c,{dk:k})));
 const due=all.filter(c=>!S.cards[c.id]||S.cards[c.id].due<=now);const seen=due.filter(c=>S.cards[c.id]);const fresh=due.filter(c=>!S.cards[c.id]);
 return {all,due,list:[...shuf(seen),...shuf(fresh)].slice(0,12)}}
@@ -583,7 +672,7 @@ return `<section class="today g" ><div class="pic">${mapPic(m,'splash')}</div><a
 ${imgCard}
 <div class="sec"><h2>Ta progression</h2><a href="#reviser">Tout réviser</a></div>
 <div class="tiles">${ms.map(([k,n,i,p])=>`<button class="tile g" data-start="${k}" aria-label="Quiz ${n}, maîtrise ${p} %">${ring(p,58)}<b>${n}</b><span class="tiny mute">Lancer le quiz</span></button>`).join('')}</div>
-<div class="sec"><h2>Guide du joueur</h2><a href="#bases">Tout voir</a></div><div class="guides" style="margin-top:0">${GUIDES.map(([h,n,d,k])=>`<a class="qtile g" href="#${h}" style="--b:${k==='mode'?'#ff4655':k==='rank'?'#2a7f75':'#3b4754'}"><span class="ic">${ic(k)}</span><b>${n}</b><span>${d}</span></a>`).join('')}</div>
+<div class="sec"><h2>Guide du joueur</h2><a href="#bases">Tout voir</a></div><div class="guides" style="margin-top:0">${GUIDES.map(([h,n,d,k])=>`<a class="qtile g" href="#${h}" style="--b:${GCOL[k]}"><span class="ic">${ic(k)}</span><b>${n}</b><span>${d}</span></a>`).join('')}</div>
 <div class="sec"><h2>Nouveaux agents</h2><a href="#agents">Voir les 30</a></div>
 <div class="hscroll">${Object.keys(NEW).reverse().map(id=>acard(byId[id])).join('')}</div>
 <div class="sec"><h2>Les 4 rôles</h2></div>
@@ -602,7 +691,7 @@ return `<div class="dgrid"><div class="dhero g">${agentArt(a,true)}<div class="n
 <div class="lab g"><h1>${a.n}</h1><div class="row"><span class="chip ${a.r}">${R[a.r].n}</span><span class="chip">${a.o}</span>${NEW[a.id]?`<span class="chip red">Sorti ${NEW[a.id]}</span>`:''}</div></div></div>
 <div><div class="g pad" style="margin-bottom:14px"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">${roleIcon(a.r)}<p style="margin:0">${R[a.r].d}</p></div></div>
 <div class="stack" style="--c1:${shade(c,1.25)};--c2:${shade(c,.6)}">${a.ab.map(b=>`<div class="abil g"><span class="key ${b[0]}">${useImg(a.id)?`<img src="${aImg(a.id,'abilities/'+SLOT[b[0]]+'/displayicon')}" alt="" loading="lazy">`:''}<em>${b[0]}</em></span><div><h3>${b[1]} <span class="chip">${b[0]==='P'?'Passif':b[0]==='X'?'Ultime · X':'Touche '+b[0]}</span></h3><p>${b[2]}</p></div></div>`).join('')}</div>
-<div class="two"><button class="btn p" data-start="agent:${a.id}">${ic('quiz')}Quiz ${a.n}</button><button class="btn s g" data-deck="cap">${ic('cards')}Cartes</button></div></div></div>`}
+${lineupBox(a)}<div class="two"><button class="btn p" data-start="agent:${a.id}">${ic('quiz')}Quiz ${a.n}</button><button class="btn s g" data-deck="cap">${ic('cards')}Cartes</button></div></div></div>`}
 
 function vMaps(){const l=M.filter(m=>mapF==='all'||(mapF==='pool'?m.pool:!m.pool));
 return `<div class="pagehead"><h1>Maps</h1><span class="mute small">${M.filter(m=>m.pool).length} en compétitif sur 13</span></div>
@@ -611,6 +700,7 @@ return `<div class="pagehead"><h1>Maps</h1><span class="mute small">${M.filter(m
 
 function vMap(m){return `<div class="mhero g"><div class="shot">${mapPic(m,'splash')}</div><div class="lab g"><h1>${m.n}</h1><div class="row">${m.pool?'<span class="chip red">Pool compétitif</span>':'<span class="chip">Hors pool</span>'}<span class="chip">${m.s} sites</span><span class="chip">${ic('pin',14)} ${m.loc}</span></div></div></div>
 <div class="g pad key-note"><h3>À retenir</h3><p style="margin:0">${m.mec}</p></div>
+${plan(m)}${comp(m)}
 <div class="sec"><h2>Callouts</h2><span class="mute small">${Object.values(m.co).flat().length} repères</span></div>
 <div class="zones">${Object.entries(m.co).map(([z,l])=>`<div class="zone g"><h3><span class="zl ${z.length<=1?'':z==='Mid'?'m':'o'}">${z.length<=1?z:z==='Mid'?'M':'•'}</span>${zoneLabel(z)}</h3><ul>${l.map(c=>`<li>${c}</li>`).join('')}</ul></div>`).join('')}</div>
 <p class="tiny mute" style="margin-top:12px">Les noms varient un peu selon les équipes ; ceux-ci sont les plus courants.</p>
@@ -645,7 +735,7 @@ return `<div class="sess"><div class="dots" style="grid-template-columns:repeat(
 ${FC.flip?`<div class="two"><button class="btn s g" data-k="0">${ic('x')}À revoir</button><button class="btn p" data-k="1">${ic('check')}Je savais</button></div><p class="tiny mute" style="text-align:center;margin-top:10px">Astuce : glisse la carte à droite si tu savais, à gauche sinon.</p>`:`<div class="two"><button class="btn s g w" data-flip style="grid-column:1/-1">Voir la réponse</button></div>`}</div>`}
 
 function vBases(){return `<div class="pagehead"><h1>Guide</h1></div><p class="mute">Modes de jeu, rangs, réglages et règles de base.</p>
-<div class="guides">${GUIDES.map(([h,n,d,k])=>`<a class="qtile g" href="#${h}" style="--b:${k==='mode'?'#ff4655':k==='rank'?'#2a7f75':'#3b4754'}"><span class="ic">${ic(k)}</span><b>${n}</b><span>${d}</span></a>`).join('')}</div>
+<div class="guides">${GUIDES.map(([h,n,d,k])=>`<a class="qtile g" href="#${h}" style="--b:${GCOL[k]}"><span class="ic">${ic(k)}</span><b>${n}</b><span>${d}</span></a>`).join('')}</div>
 <div class="sec"><h2>Règles de base</h2></div>
 <div class="qgrid">${B.map(([t,d],i)=>`<div class="g pad"><h3>${t}</h3><p style="margin:0" class="small">${d}</p></div>`).join('')}</div>
 <div class="sec"><h2>Crédits par round</h2></div><div class="g pad steps">${[['1re défaite',1900],['2e défaite d\'affilée',2400],['3e défaite et plus',2900],['Victoire',3000]].map(([l,v])=>`<div><span>${l}</span><b>${v.toLocaleString('fr-FR').replace(/\s/g,' ')}</b><div class="bar"><i style="width:${v/30}%"></i></div></div>`).join('')}</div>
@@ -666,7 +756,8 @@ const roleImg=k=>`${MEDIA}agents/roles/${ROLEU[k]}/displayicon.png`;
 const vi=(fb,url)=>fb+(REMOTE&&url?`<img src="${url}" alt="" loading="lazy" decoding="async">`:'');
 const rankFb=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 9 17 21H7L3 9z" fill="${c}" opacity=".9"/><path d="M12 6 17 10 15 17H9L7 10z" fill="#0f1923" opacity=".35"/></svg>`;
 const rg=(k,s)=>`<span class="rg" style="--c:var(--${k});--z:${s||20}px">${vi(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${R[k].g}"/></svg>`,roleImg(k))}</span>`;
-const GUIDES=[['modes','Modes de jeu','Classé, non classé, Vélocité… et comment progresser dans chacun','mode'],['rangs','Rangs et classé','Les 9 rangs, les RR et avec qui tu peux jouer','rank'],['reglages','Paramètres du jeu','Souris, réticule, minimap, graphismes, son : les bons réglages expliqués','gear']];
+const GCOL={gun:'#b3122a',mode:'#ff4655',rank:'#2a7f75',gear:'#3b4754',cross:'#6b3fd6'};
+const GUIDES=[['armes','Armes','Prix, dégâts et quoi acheter à chaque round','gun'],['modes','Modes de jeu','Classé, non classé, Vélocité… et comment progresser dans chacun','mode'],['rangs','Rangs et classé','Les 9 rangs, les RR et avec qui tu peux jouer','rank'],['reglages','Paramètres du jeu','Les réglages du jeu expliqués simplement : quoi mettre et où','gear'],['lineups','Lineups','Placer ses capacités au bon endroit, agent par agent','cross']];
 function vModes(){return `<div class="pagehead"><h1>Modes de jeu</h1></div><p class="mute">À quoi sert chaque mode, et comment en profiter pour progresser.</p>
 <div class="modes">${MODES.map(([id,n,u,dur,who,d,tips,star])=>`<article class="mode g${star?' star':''}" id="mode-${id}"><div class="mh"><span class="vi">${vi(ic('mode'),u&&modeImg(u))}</span><div><h3>${n}</h3><div class="row"><span class="chip">${who}</span><span class="chip">${ic('clock',13)} ${dur}</span>${star?'<span class="chip red">Classé</span>':''}</div></div></div><p class="small">${d}</p><ul class="tips">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('')}</div>
 <p class="tiny mute foot">Des modes temporaires (Réplication, Retake, modes de saison…) apparaissent aussi par moments.</p>
@@ -678,10 +769,39 @@ function vRanks(){return `<div class="pagehead"><h1>Rangs et classé</h1></div><
 <table class="tbl"><thead><tr><th>Rang le plus bas</th><th>Rang le plus haut possible</th></tr></thead><tbody>${PARTY.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>
 <ul class="tips" style="margin-top:14px"><li>À 4 joueurs, impossible de lancer une partie classée.</li><li>À 5, tous les rangs sont acceptés, mais les gains et pertes de RR sont réduits si l'écart est trop grand (−25 %, ou −75 % avec un Radiant).</li><li>À partir d'Ascendant, l'authentification à deux facteurs est obligatoire.</li></ul></div>
 <div class="two" style="max-width:560px"><button class="btn p" data-start="bases">${ic('quiz')}Quiz des bases</button><a class="btn s g" href="#modes">${ic('mode')}Modes de jeu</a></div>`}
-function vSettings(){return `<div class="pagehead"><h1>Paramètres du jeu</h1></div><p class="mute">Les réglages qui comptent vraiment sur PC, et pourquoi. Ce sont des points de départ : ajuste selon ton ressenti.</p>
-<div class="jumps" role="group" aria-label="Aller à">${SETS.map(([n],i)=>`<button class="chip" data-jump="set-${i}">${n}</button>`).join('')}</div>
-${SETS.map(([n,k,rows],i)=>`<section class="set g" id="set-${i}"><h2>${ic(k,22)}${n}</h2>${n==='Réticule'?xhair():''}<dl>${rows.map(([a,v,w])=>`<div><dt>${a}</dt><dd><b>${v}</b><span>${w}</span></dd></div>`).join('')}</dl></section>`).join('')}`}
 const xhair=()=>`<div class="xh" aria-hidden="true"><svg viewBox="0 0 60 60"><g stroke="#000" stroke-opacity=".5" stroke-width="4"><path d="M30 18v8M30 34v8M18 30h8M34 30h8"/></g><g stroke="#00ffff" stroke-width="2"><path d="M30 19v6M30 35v6M19 30h6M35 30h6"/></g></svg><span class="tiny mute">Aperçu du réticule conseillé</span></div>`;
+
+
+/* ---------- Armes, plans, compositions, lineups ---------- */
+const wImg=u=>`${MEDIA}weapons/${u}/displayicon.png`;
+const nf=n=>n.toLocaleString('fr-FR').replace(/\s/g,' ');
+function vWeapons(){return `<div class="pagehead"><h1>Armes</h1><span class="mute small">${WEAP.length} armes</span></div><p class="mute">Prix, dégâts et quand les acheter. Dégâts pour une balle, à courte distance : tête / corps / jambes. Un joueur a 100 PV, plus son bouclier.</p>
+<div class="jumps" role="group" aria-label="Aller à">${WCAT.map((c,i)=>`<button class="chip" data-jump="wc-${i}">${c}</button>`).join('')}<button class="chip" data-jump="buys">Quoi acheter</button></div>
+${WCAT.map((c,i)=>`<div class="sec" id="wc-${i}" style="scroll-margin-top:80px"><h2>${c}</h2></div><div class="weaps">${WEAP.filter(w=>w[3]===c).map(([n,u,p,,h,b,l,fr,mag,pen,adv])=>`<article class="weap g"><div class="wtop"><div><h3>${n}</h3><span class="price">${p?nf(p)+' ¢':'Gratuit'}</span></div><span class="wimg">${REMOTE?`<img src="${wImg(u)}" alt="" loading="lazy" decoding="async">`:''}</span></div>
+<div class="dmg"><span><b>${h}</b>tête</span><span><b>${b}</b>corps</span><span><b>${l}</b>jambes</span></div>
+<div class="row wst"><span class="chip">${String(fr).replace('.',',')} tirs/s</span><span class="chip">${mag} balles</span><span class="chip">Murs : ${pen}</span></div><p class="small">${adv}</p></article>`).join('')}</div>`).join('')}
+<div class="sec" id="buys" style="scroll-margin-top:80px"><h2>Quoi acheter</h2></div>
+<div class="g pad"><div class="row" style="margin-bottom:10px">${ARMOR.map(([n,p,v])=>`<span class="chip">${n} · ${nf(p)} ¢ · ${v}</span>`).join('')}</div><div class="buys">${BUYS.map(([t,c,d])=>`<div><h3>${t} <span class="chip">${c}</span></h3><p class="small" style="margin:0">${d}</p></div>`).join('')}</div></div>
+<div class="two" style="max-width:560px"><button class="btn p" data-start="bases">${ic('quiz')}Quiz des bases</button><a class="btn s g" href="#bases">${ic('book')}Guide</a></div>`}
+let planHide=false;
+function plan(m){const P=PLAN[m.id];if(!P)return '';
+if(!REMOTE||!MU[m.id])return `<div class="sec"><h2>Plan</h2></div><div class="g pad small mute">Le plan avec les callouts s'affiche dans l'app installée (site en ligne).</div>`;
+return `<div class="sec"><h2>Plan</h2><button class="chip tgl" data-plan aria-pressed="${planHide}">${planHide?'Afficher les noms':'Mode entraînement'}</button></div>
+<div class="plan${planHide?' hide':''}"><img src="${mImg(m.id,'displayicon')}" alt="Plan de ${m.n}" loading="lazy" decoding="async">${P.map(([n,x,y])=>`<button class="pt${/^Spawn/.test(n)?' sp':''}" style="left:${x}%;top:${y}%" data-pt><span>${n}</span></button>`).join('')}</div>
+<p class="tiny mute" style="margin-top:8px">${planHide?'Touche un point pour voir son nom.':'Le Mode entraînement cache les noms : touche un point pour vérifier.'} Défenseurs et attaquants sont indiqués par leur spawn.</p>`}
+function comp(m){const c=COMPS[m.id];if(!c)return '';const [ids,why,alt]=c;
+return `<div class="sec"><h2>Composition conseillée</h2></div><div class="g pad"><div class="comp">${ids.map(id=>{const a=byId[id];return a?`<a href="#agent-${id}" class="cm">${avatar(a,58)}<b>${a.n}</b><span class="tiny mute">${R[a.r].n}</span></a>`:''}).join('')}</div><p class="small" style="margin:12px 0 4px">${why}</p><p class="tiny mute" style="margin:0">Alternative : ${alt}</p></div>`}
+function lineupBox(a){const L=LINEUPS[a.id];if(!L)return '';const ab=L[0].map(k=>a.ab.find(b=>b[0]===k)).filter(Boolean);
+return `<div class="g pad lu"><h3>${ic('cross',20)}Lineups</h3><div class="row" style="margin:8px 0">${ab.map(b=>`<span class="chip">${b[0]} · ${b[1]}</span>`).join('')}</div><p class="small" style="margin:0">${L[1]}</p><a class="tiny" href="#lineups" style="display:inline-block;margin-top:8px">Comment apprendre un lineup</a></div>`}
+function vLineups(){const ag=A.filter(a=>LINEUPS[a.id]);return `<div class="pagehead"><h1>Lineups</h1></div><p class="mute">Lancer une capacité au même endroit à chaque fois, sans te montrer.</p>
+<div class="qgrid" style="margin-top:14px">${LINEUP_INTRO.map(([t,d])=>`<div class="g pad"><h3>${t}</h3><p class="small" style="margin:0">${d}</p></div>`).join('')}</div>
+<div class="sec"><h2>Agents à lineups</h2><span class="mute small">${ag.length} agents</span></div>
+<div class="lus">${ag.map(a=>`<a class="g pad lurow" href="#agent-${a.id}">${avatar(a,48)}<div><b>${a.n}</b><div class="row" style="margin:4px 0">${LINEUPS[a.id][0].map(k=>{const b=a.ab.find(x=>x[0]===k);return b?`<span class="chip">${k} · ${b[1]}</span>`:''}).join('')}</div><p class="small" style="margin:0">${LINEUPS[a.id][1]}</p></div></a>`).join('')}</div>
+<p class="tiny mute foot">Pour les lineups exacts d'une map, cherche en vidéo « lineup » suivi du nom de l'agent et de la map : il faut voir l'endroit précis où viser.</p>`}
+function vSettings(){return `<div class="pagehead"><h1>Paramètres du jeu</h1></div>
+<div class="g pad key-note"><h3>C'est quoi ?</h3><p style="margin:0" class="small">Ce sont les réglages du menu <b>Paramètres</b> de Valorant (la roue dentée en haut à droite, ou Échap en partie). Ils ne changent rien à cette app : ils rendent le jeu plus fluide et plus lisible. Pour chaque réglage : ce que c'est, où le trouver et quoi mettre. Ce sont des conseils de départ, adapte-les à ton ressenti.</p></div>
+<div class="jumps" role="group" aria-label="Aller à">${SETS.map(([n],i)=>`<button class="chip" data-jump="set-${i}">${n}</button>`).join('')}</div>
+${SETS.map(([n,k,what,where,rows],i)=>`<section class="set g" id="set-${i}"><h2>${ic(k,22)}${n}</h2><p class="small" style="margin:0 0 4px">${what}</p><p class="tiny where">${ic('pin',13)} ${where}</p>${n==='Réticule'?xhair():''}<dl>${rows.map(([a,v,w])=>`<div><dt>${a}</dt><dd><b>${v}</b><span>${w}</span></dd></div>`).join('')}</dl></section>`).join('')}`}
 
 /* ---------- Quiz ciblés ---------- */
 function scoped(cat){if(cat.startsWith('agent:')){const a=byId[cat.slice(6)];const act=a.ab.filter(b=>b[0]!=='P');return [
@@ -718,7 +838,7 @@ function toast(m){let t=document.getElementById('toast');if(!t){t=document.creat
 /* ---------- Rendu ---------- */
 function header(sec,h){let left;
 if(sec==='session'){left=`<button class="ib g" data-close aria-label="Fermer la session">${ic('close')}</button><span class="hdtitle">${Q&&h==='quiz'?'Quiz · '+esc(catName(Q.cat)):FC?(FC.k==='mix'?'Révision du jour':DECKS[FC.k].n):''}</span>`}
-else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Retour : ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
+else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Retour : ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
 else left=`<a class="brand" href="#accueil"><svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0f1923"/><path d="M0 400 512 330v182H0z" fill="#ff4655" opacity=".08"/><path d="M104 118 190 118 286 356 243 412Z" fill="#ff4655"/><path d="M408 118 322 118 268 252 311 322Z" fill="#ff4655"/><path d="M256 132 284 166 256 200 228 166Z" fill="#ece8e1"/></svg>Carnet tactique</a>`;
 hd.innerHTML=left+`<nav class="side g" aria-label="Sections">${TABS.map(([t,n])=>`<a href="#${t}" ${t===sec?'aria-current="page"':''}>${n}</a>`).join('')}</nav>`}
 function render(nav){const h=(location.hash||'#accueil').slice(1);let sec=h,html,aura='transparent';
@@ -726,7 +846,7 @@ if(h.startsWith('agent-')&&byId[h.slice(6)]){sec='agents';const a=byId[h.slice(6
 else if(h.startsWith('map-')&&mapById[h.slice(4)]){sec='maps';html=vMap(mapById[h.slice(4)])}
 else if(h==='quiz'&&Q){sec='session';html=vQuiz()}
 else if(h==='cartes'&&FC){sec='session';html=vCards()}
-else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}
+else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='lineups'){sec='bases';html=vLineups()}
 else if(h==='agents')html=vAgents();else if(h==='maps')html=vMaps();else if(h==='bases')html=vBases();
 else if(h==='reviser'||h==='quiz'||h==='cartes'){sec='reviser';html=vReviser()}
 else{sec='accueil';html=vHome()}
@@ -758,6 +878,8 @@ if(d.next!==undefined){Q.i++;Q.ans=null;if(Q.i>=Q.qs.length){S.quiz.push({c:Q.ca
 if(d.flip!==undefined){FC.flip=!FC.flip;render(false);return}
 if(d.k!==undefined){answerCard(d.k==='1');return}
 if(d.dl!==undefined){cacheImgs(t);return}
+if(d.plan!==undefined){planHide=!planHide;const y=scrollY;render(false);scrollTo(0,y);return}
+if(d.pt!==undefined){t.classList.toggle('on');return}
 if(d.jump){document.getElementById(d.jump)?.scrollIntoView({block:'start'});return}
 if(d.share){shareScore(d.share);return}
 if(d.export!==undefined){const code=enc(S);copyText(code).then(ok=>{document.getElementById('xfer').innerHTML=`<p class="small ${ok?'ok-msg':''}" style="margin:12px 0 0">${ok?'Code copié. Colle-le sur ton autre appareil, dans « Coller un code ».':'Copie ce code à la main :'}</p>${ok?'':`<textarea class="code" readonly>${esc(code)}</textarea>`}`});return}
