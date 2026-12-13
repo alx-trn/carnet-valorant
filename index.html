@@ -322,7 +322,39 @@ nav.tabs a svg,.side svg,.qtile .ic svg{stroke-linejoin:miter;stroke-linecap:squ
 .lurow{display:flex;gap:14px;align-items:flex-start}
 .lurow b{font-family:var(--head);font-size:19px}
 .where{display:flex;align-items:center;gap:6px;color:var(--redink);font-weight:600;margin:0 0 6px}
-.vls{display:flex;flex-wrap:wrap;gap:6px}.vl{padding:6px 10px;border:1px solid var(--line);color:var(--ink)}.vl .i{color:var(--red)}@media(hover:hover){.vl:hover{border-color:var(--red)}}</style>
+.vls{display:flex;flex-wrap:wrap;gap:6px}.vl{padding:6px 10px;border:1px solid var(--line);color:var(--ink)}.vl .i{color:var(--red)}@media(hover:hover){.vl:hover{border-color:var(--red)}}.fh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fav .i{width:22px;height:22px}
+.fav[aria-pressed=true]{color:#f5c542}
+.fav[aria-pressed=true] .i{fill:#f5c542;stroke:#f5c542}
+.eco .flds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.fld input,.fld select{font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);background:var(--s2);color:var(--ink);border-radius:4px;width:100%;min-height:46px}
+.eco-res{margin-top:16px;padding:14px 16px;border-left:3px solid var(--red);background:var(--s2)}
+.eco-res b{display:block;font-family:var(--head);font-size:26px;line-height:1.1;color:var(--redink)}
+.ults,.duos{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.ul{display:flex;align-items:center;gap:12px}
+.ul>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.ul b{font-family:var(--head);font-size:18px}
+.pts{color:var(--red);font-size:9px;letter-spacing:1px;white-space:nowrap}
+.dh{display:flex;align-items:center;gap:8px}
+.dh b{font-family:var(--head);font-size:18px;margin-left:6px}
+.plus{font-weight:800;color:var(--red);font-size:20px}
+.rp{margin-top:12px}
+.rp .row{flex-wrap:nowrap;gap:14px}
+.rp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:14px}
+.rp2 h3{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:16px}
+.rp2 h3 .i{color:var(--red)}
+.days{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));margin-top:12px}
+.day h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.day.now{border-color:var(--red)}
+.chk{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:start;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4;cursor:pointer;color:var(--ink)}
+.chk .bx{flex:none;width:22px;height:22px;border:2px solid var(--line);display:grid;place-items:center;border-radius:3px;color:transparent;margin-top:-1px}
+.chk[aria-pressed=true]{color:var(--mute);text-decoration:line-through}
+.chk[aria-pressed=true] .bx{background:var(--red);border-color:var(--red);color:#fff}
+.patch{margin-top:12px}
+.patch h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.patch.now{border-color:var(--red)}
+.hscroll .acard{content-visibility:visible}</style>
 </head>
 <body>
 <header class="top g"><div class="in" id="hd"></div></header>
@@ -616,6 +648,7 @@ bases:[
 ()=>({id:'b:win13',q:'Combien de rounds faut-il gagner pour remporter un match ?',o:['12','13','15','16'],a:'13',x:B[0][1]}),
 ()=>{const w=pick(WEAP.filter(w=>w[2]));return{id:'w:'+w[0],q:`Combien coûte le ${w[0]} ?`,o:opts(nf(w[2])+' ¢',[...new Set(WEAP.filter(x=>x[2]&&x[2]!==w[2]).map(x=>nf(x[2])+' ¢'))]),a:nf(w[2])+' ¢',x:`${w[0]} : ${w[10]}`}},
 ()=>{const w=pick(WEAP.filter(w=>w[2]));return{id:'wc:'+w[0],q:`Dans quelle catégorie est le ${w[0]} ?`,o:opts(w[3],WCAT),a:w[3],x:`${w[0]} : ${w[3]}.`}},
+()=>{const a=pick(A.filter(a=>ULT[a.id]));return{id:'u:'+a.id,q:`Combien de points faut-il pour l'ultime de ${a.n} ?`,o:['6','7','8','9'],a:String(ULT[a.id]),x:`${a.n} : ${ULT[a.id]} points.`}},
 ()=>({id:'b:lvl',q:'À quel niveau de compte peut-on jouer en Compétition ?',o:['10','15','20','30'],a:'20',x:RANKRULES[0][1]}),
 ()=>({id:'b:tiers',q:'Combien de paliers a chaque rang (sauf Radiant) ?',o:['2','3','4','5'],a:'3',x:RANKRULES[1][1]}),
 ()=>({id:'b:rr',q:'Combien de RR faut-il pour monter d\'un palier (Fer à Ascendant) ?',o:['50','80','100','150'],a:'100',x:RANKRULES[2][1]}),
@@ -637,7 +670,7 @@ let Q=null;
 
 
 /* ---------- Interface ---------- */
-const I={home:'M12 2 3 9v12h6v-6h6v6h6V9z',agents:'M8 3h8l1 5-5 5-5-5zM3 22l2-6 7 3 7-3 2 6',maps:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17',rev:'M12 2v5M12 17v5M2 12h5M17 12h5M12 8l4 4-4 4-4-4z',book:'M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5',gun:'M2 8h17l3 2v2h-9l-1 2H9l-1 4H4l1-6H2z',mode:'M4 4h16v16H4zM4 9h16M9 9v11M12 14l3 2-3 2z',rank:'M12 2 21 8 18 20H6L3 8zM12 7l4 3-1.5 5h-5L8 10z',gear:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',mouse:'M7 4h10v12a5 5 0 0 1-10 0zM12 4v6M7 10h10',cross:'M12 2v6M12 16v6M2 12h6M16 12h6',sound:'M3 9h4l5-4v14l-5-4H3zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',keys:'M3 6h18v12H3zM7 10h2M11 10h2M15 10h2M8 14h8',
+const I={home:'M12 2 3 9v12h6v-6h6v6h6V9z',agents:'M8 3h8l1 5-5 5-5-5zM3 22l2-6 7 3 7-3 2 6',maps:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17',rev:'M12 2v5M12 17v5M2 12h5M17 12h5M12 8l4 4-4 4-4-4z',book:'M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5',star:'M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z',coins:'M12 3 20 7v4l-8 4-8-4V7zM4 11v4l8 4 8-4v-4M12 7v0',duo:'M8 4h4l1 4-3 3-3-3zM14 6h4l1 4-3 3-3-3zM2 21l2-6 6 2 6-2 6 2 2 6',cal:'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4M8 14l2 2 4-4',patch:'M4 3h11l5 5v13H4zM8 12h8M8 16h8M8 8h4',gun:'M2 8h17l3 2v2h-9l-1 2H9l-1 4H4l1-6H2z',mode:'M4 4h16v16H4zM4 9h16M9 9v11M12 14l3 2-3 2z',rank:'M12 2 21 8 18 20H6L3 8zM12 7l4 3-1.5 5h-5L8 10z',gear:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',mouse:'M7 4h10v12a5 5 0 0 1-10 0zM12 4v6M7 10h10',cross:'M12 2v6M12 16v6M2 12h6M16 12h6',sound:'M3 9h4l5-4v14l-5-4H3zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',keys:'M3 6h18v12H3zM7 10h2M11 10h2M15 10h2M8 14h8',
 back:'M15 5l-7 7 7 7',prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',close:'M6 6l12 12M18 6 6 18',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',check:'M5 12.5 10 17 19 7',x:'M7 7l10 10M17 7 7 17',play:'M7 4v16l13-8z',cards:'M4 7h12v13H4zM8 4h12v13',quiz:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.3M12 17h.01',bolt:'M13 2 4 14h7l-1 8 9-12h-7z',flame:'M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8 0 4 3 7 7 7z',dl:'M12 3v12M7 10l5 5 5-5M4 20h16',share:'M12 3v13M7 8l5-5 5 5M5 13v7h14v-7',swap:'M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7',pin:'M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'};
 const ic=(k,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''} aria-hidden="true"><path d="${I[k]}"/></svg>`;
 const TABS=[['accueil','Accueil','home'],['agents','Agents','agents'],['maps','Maps','maps'],['reviser','Réviser','rev'],['bases','Guide','book']];
@@ -653,7 +686,7 @@ const greet=()=>{const h=new Date().getHours();return h<5?'Bonne nuit':h<18?'Bon
 function mastery(){const dk=ks=>{let t=0,k=0;ks.forEach(x=>{const s=deckStats(x);t+=s.t;k+=s.known});return t?k/t:0};
 const qs=pre=>{const ids=Object.keys(S.st).filter(i=>pre.some(p=>i.startsWith(p)));return ids.filter(i=>S.st[i].ok>S.st[i].ko).length};
 const mix=(d,q,n)=>Math.round(100*Math.min(1,.6*d+.4*Math.min(1,q/n)));
-return [['agents','Agents','agents',mix(dk(['role','ult']),qs(['role:','orig:','ult:']),45)],['cap','Capacités','bolt',mix(dk(['cap']),qs(['cap:','desc:','key:']),60)],['maps','Maps','maps',mix(dk(['map','co']),qs(['loc:','mec:','co:','sites3','pool','zone:']),40)],['bases','Bases','book',Math.round(100*Math.min(1,qs(['b:','gl:','w:','wc:'])/35))]]}
+return [['agents','Agents','agents',mix(dk(['role','ult']),qs(['role:','orig:','ult:']),45)],['cap','Capacités','bolt',mix(dk(['cap']),qs(['cap:','desc:','key:']),60)],['maps','Maps','maps',mix(dk(['map','co']),qs(['loc:','mec:','co:','sites3','pool','zone:']),40)],['bases','Bases','book',Math.round(100*Math.min(1,qs(['b:','gl:','w:','wc:','u:'])/40))]]}
 function mixCards(){const now=Date.now();const all=Object.keys(DECKS).flatMap(k=>DECKS[k].cards().map(c=>Object.assign({},c,{dk:k})));
 const due=all.filter(c=>!S.cards[c.id]||S.cards[c.id].due<=now);const seen=due.filter(c=>S.cards[c.id]);const fresh=due.filter(c=>!S.cards[c.id]);
 return {all,due,list:[...shuf(seen),...shuf(fresh)].slice(0,12)}}
@@ -672,25 +705,26 @@ return `<section class="today g" ><div class="pic">${mapPic(m,'splash')}</div><a
 ${imgCard}
 <div class="sec"><h2>Ta progression</h2><a href="#reviser">Tout réviser</a></div>
 <div class="tiles">${ms.map(([k,n,i,p])=>`<button class="tile g" data-start="${k}" aria-label="Quiz ${n}, maîtrise ${p} %">${ring(p,58)}<b>${n}</b><span class="tiny mute">Lancer le quiz</span></button>`).join('')}</div>
-<div class="sec"><h2>Guide du joueur</h2><a href="#bases">Tout voir</a></div><div class="guides" style="margin-top:0">${GUIDES.map(([h,n,d,k])=>`<a class="qtile g" href="#${h}" style="--b:${GCOL[k]}"><span class="ic">${ic(k)}</span><b>${n}</b><span>${d}</span></a>`).join('')}</div>
+${favBlock()}
+<div class="sec"><h2>Guide du joueur</h2><a href="#bases">Tout voir</a></div><div class="guides" style="margin-top:0">${GUIDES.filter(g=>g[5]).map(gtile).join('')}</div>
 <div class="sec"><h2>Nouveaux agents</h2><a href="#agents">Voir les 30</a></div>
 <div class="hscroll">${Object.keys(NEW).reverse().map(id=>acard(byId[id])).join('')}</div>
 <div class="sec"><h2>Les 4 rôles</h2></div>
 <div class="qgrid">${Object.entries(R).map(([k,r])=>`<a class="qtile g" href="#agents" data-role="${k}" style="--a:var(--${k});--b:${k==='D'?'#b3122a':'#1d2d3b'}"><span class="ic">${rg(k,26)}</span><b>${r.p}</b><span>${A.filter(a=>a.r===k).length} agents</span></a>`).join('')}</div>
 <p class="tiny mute foot">Données à jour au patch 13.11 (décembre 2026). ${REMOTE?RIOT:"Application de fans, sans lien avec l'éditeur du jeu ; illustrations originales."}</p>`}
 
-function agentList(){const l=A.filter(a=>(flt.r==='all'||a.r===flt.r)&&(!flt.q||(a.n+' '+a.ab.map(b=>b[1]).join(' ')).toLowerCase().includes(flt.q.toLowerCase())));
+function agentList(){const l=A.filter(a=>(flt.r==='all'||a.r===flt.r||(flt.r==='fav'&&favs().includes(a.id)))&&(!flt.q||(a.n+' '+a.ab.map(b=>b[1]).join(' ')).toLowerCase().includes(flt.q.toLowerCase())));
 return l.length?l.map(acard).join(''):`<div class="g empty" style="grid-column:1/-1">Aucun agent ne correspond à « ${esc(flt.q)} ».</div>`}
 function vAgents(){return `<div class="pagehead"><h1>Agents</h1><span class="mute small">${A.length} agents</span></div>
 <label class="search g">${ic('search')}<input type="search" id="q" placeholder="Agent ou capacité" value="${esc(flt.q)}" autocomplete="off" aria-label="Rechercher"><button class="ib" data-clear aria-label="Effacer" ${flt.q?'':'hidden'}>${ic('close')}</button></label>
-<div class="seg g" role="group" aria-label="Filtrer par rôle"><button data-r="all" aria-pressed="${flt.r==='all'}">Tous</button>${Object.entries(R).map(([k,r])=>`<button data-r="${k}" aria-pressed="${flt.r===k}">${rg(k,18)}${r.p}</button>`).join('')}</div>
+<div class="seg g" role="group" aria-label="Filtrer par rôle"><button data-r="all" aria-pressed="${flt.r==='all'}">Tous</button><button data-r="fav" aria-pressed="${flt.r==='fav'}">${ic('star',16)}Favoris</button>${Object.entries(R).map(([k,r])=>`<button data-r="${k}" aria-pressed="${flt.r===k}">${rg(k,18)}${r.p}</button>`).join('')}</div>
 <div class="agrid" id="list">${agentList()}</div>`}
 
 function vAgent(a){const i=A.indexOf(a),pv=A[(i+A.length-1)%A.length],nx=A[(i+1)%A.length],c=HUE[a.id];
 return `<div class="dgrid"><div class="dhero g">${agentArt(a,true)}<div class="navarrows"><a class="ib" href="#agent-${pv.id}" aria-label="Agent précédent : ${pv.n}">${ic('prev')}</a><a class="ib" href="#agent-${nx.id}" aria-label="Agent suivant : ${nx.n}">${ic('next')}</a></div>
-<div class="lab g"><h1>${a.n}</h1><div class="row"><span class="chip ${a.r}">${R[a.r].n}</span><span class="chip">${a.o}</span>${NEW[a.id]?`<span class="chip red">Sorti ${NEW[a.id]}</span>`:''}</div></div></div>
+<div class="lab g"><div class="fh"><h1>${a.n}</h1><button class="ib fav" data-fav="${a.id}" aria-pressed="${favs().includes(a.id)}" aria-label="Agent favori">${ic('star')}</button></div><div class="row"><span class="chip ${a.r}">${R[a.r].n}</span><span class="chip">${a.o}</span>${NEW[a.id]?`<span class="chip red">Sorti ${NEW[a.id]}</span>`:''}</div></div></div>
 <div><div class="g pad" style="margin-bottom:14px"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">${roleIcon(a.r)}<p style="margin:0">${R[a.r].d}</p></div></div>
-<div class="stack" style="--c1:${shade(c,1.25)};--c2:${shade(c,.6)}">${a.ab.map(b=>`<div class="abil g"><span class="key ${b[0]}">${useImg(a.id)?`<img src="${aImg(a.id,'abilities/'+SLOT[b[0]]+'/displayicon')}" alt="" loading="lazy">`:''}<em>${b[0]}</em></span><div><h3>${b[1]} <span class="chip">${b[0]==='P'?'Passif':b[0]==='X'?'Ultime · X':'Touche '+b[0]}</span></h3><p>${b[2]}</p></div></div>`).join('')}</div>
+<div class="stack" style="--c1:${shade(c,1.25)};--c2:${shade(c,.6)}">${a.ab.map(b=>`<div class="abil g"><span class="key ${b[0]}">${useImg(a.id)?`<img src="${aImg(a.id,'abilities/'+SLOT[b[0]]+'/displayicon')}" alt="" loading="lazy">`:''}<em>${b[0]}</em></span><div><h3>${b[1]} <span class="chip">${b[0]==='P'?'Passif':b[0]==='X'?'Ultime · X · '+(ULT[a.id]||'?')+' pts':'Touche '+b[0]}</span></h3><p>${b[2]}</p></div></div>`).join('')}</div>
 ${lineupBox(a)}<div class="two"><button class="btn p" data-start="agent:${a.id}">${ic('quiz')}Quiz ${a.n}</button><button class="btn s g" data-deck="cap">${ic('cards')}Cartes</button></div></div></div>`}
 
 function vMaps(){const l=M.filter(m=>mapF==='all'||(mapF==='pool'?m.pool:!m.pool));
@@ -735,7 +769,7 @@ return `<div class="sess"><div class="dots" style="grid-template-columns:repeat(
 ${FC.flip?`<div class="two"><button class="btn s g" data-k="0">${ic('x')}À revoir</button><button class="btn p" data-k="1">${ic('check')}Je savais</button></div><p class="tiny mute" style="text-align:center;margin-top:10px">Astuce : glisse la carte à droite si tu savais, à gauche sinon.</p>`:`<div class="two"><button class="btn s g w" data-flip style="grid-column:1/-1">Voir la réponse</button></div>`}</div>`}
 
 function vBases(){return `<div class="pagehead"><h1>Guide</h1></div><p class="mute">Modes de jeu, rangs, réglages et règles de base.</p>
-<div class="guides">${GUIDES.map(([h,n,d,k])=>`<a class="qtile g" href="#${h}" style="--b:${GCOL[k]}"><span class="ic">${ic(k)}</span><b>${n}</b><span>${d}</span></a>`).join('')}</div>
+${['Jouer','Progresser'].map(gr=>`<div class="sec"><h2>${gr}</h2></div><div class="guides" style="margin-top:0">${GUIDES.filter(g=>g[4]===gr).map(gtile).join('')}</div>`).join('')}
 <div class="sec"><h2>Règles de base</h2></div>
 <div class="qgrid">${B.map(([t,d],i)=>`<div class="g pad"><h3>${t}</h3><p style="margin:0" class="small">${d}</p></div>`).join('')}</div>
 <div class="sec"><h2>Crédits par round</h2></div><div class="g pad steps">${[['1re défaite',1900],['2e défaite d\'affilée',2400],['3e défaite et plus',2900],['Victoire',3000]].map(([l,v])=>`<div><span>${l}</span><b>${v.toLocaleString('fr-FR').replace(/\s/g,' ')}</b><div class="bar"><i style="width:${v/30}%"></i></div></div>`).join('')}</div>
@@ -756,8 +790,20 @@ const roleImg=k=>`${MEDIA}agents/roles/${ROLEU[k]}/displayicon.png`;
 const vi=(fb,url)=>fb+(REMOTE&&url?`<img src="${url}" alt="" loading="lazy" decoding="async">`:'');
 const rankFb=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 9 17 21H7L3 9z" fill="${c}" opacity=".9"/><path d="M12 6 17 10 15 17H9L7 10z" fill="#0f1923" opacity=".35"/></svg>`;
 const rg=(k,s)=>`<span class="rg" style="--c:var(--${k});--z:${s||20}px">${vi(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${R[k].g}"/></svg>`,roleImg(k))}</span>`;
-const GCOL={gun:'#b3122a',mode:'#ff4655',rank:'#2a7f75',gear:'#3b4754',cross:'#6b3fd6'};
-const GUIDES=[['armes','Armes','Prix, dégâts et quoi acheter à chaque round','gun'],['modes','Modes de jeu','Classé, non classé, Vélocité… et comment progresser dans chacun','mode'],['rangs','Rangs et classé','Les 9 rangs, les RR et avec qui tu peux jouer','rank'],['reglages','Paramètres du jeu','Les réglages du jeu expliqués simplement : quoi mettre et où','gear'],['lineups','Lineups','Placer ses capacités au bon endroit, agent par agent','cross']];
+const GCOL={gun:'#b3122a',mode:'#ff4655',rank:'#2a7f75',gear:'#3b4754',cross:'#6b3fd6',coins:'#c98a12',agents:'#2a5bd7',duo:'#0f8f84',bolt:'#8a3fd6',cal:'#d4801a',patch:'#5b6b7a'};
+const GUIDES=[
+['armes','Armes','Prix, dégâts et quoi acheter à chaque round','gun','Jouer',1],
+['economie','Calculateur d\'économie','Acheter ou économiser ? L\'app te le dit','coins','Jouer',1],
+['roles','Ton rôle en partie','Quoi faire en attaque et en défense selon ton rôle','agents','Jouer',0],
+['duos','Duos et contres','Les agents qui vont bien ensemble, et comment gêner les autres','duo','Jouer',0],
+['ultimes','Points d\'ultime','Combien de points pour l\'ultime de chaque agent','bolt','Jouer',0],
+['lineups','Lineups','Placer ses capacités au bon endroit, avec des vidéos','cross','Progresser',0],
+['routine','Routine d\'entraînement','Un programme sur 7 jours avec des cases à cocher','cal','Progresser',1],
+['modes','Modes de jeu','Classé, non classé, Vélocité… et comment progresser dans chacun','mode','Progresser',0],
+['rangs','Rangs et classé','Les 9 rangs, les RR et avec qui tu peux jouer','rank','Progresser',0],
+['reglages','Paramètres du jeu','Les réglages du jeu expliqués simplement : quoi mettre et où','gear','Progresser',1],
+['patchs','Derniers patchs','Ce qui a changé récemment dans le jeu','patch','Progresser',0]];
+const gtile=([h,n,d,k])=>`<a class="qtile g" href="#${h}" style="--b:${GCOL[k]}"><span class="ic">${ic(k)}</span><b>${n}</b><span>${d}</span></a>`;
 function vModes(){return `<div class="pagehead"><h1>Modes de jeu</h1></div><p class="mute">À quoi sert chaque mode, et comment en profiter pour progresser.</p>
 <div class="modes">${MODES.map(([id,n,u,dur,who,d,tips,star])=>`<article class="mode g${star?' star':''}" id="mode-${id}"><div class="mh"><span class="vi">${vi(ic('mode'),u&&modeImg(u))}</span><div><h3>${n}</h3><div class="row"><span class="chip">${who}</span><span class="chip">${ic('clock',13)} ${dur}</span>${star?'<span class="chip red">Classé</span>':''}</div></div></div><p class="small">${d}</p><ul class="tips">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('')}</div>
 <p class="tiny mute foot">Des modes temporaires (Réplication, Retake, modes de saison…) apparaissent aussi par moments.</p>
@@ -807,6 +853,94 @@ function vSettings(){return `<div class="pagehead"><h1>Paramètres du jeu</h1></
 <div class="jumps" role="group" aria-label="Aller à">${SETS.map(([n],i)=>`<button class="chip" data-jump="set-${i}">${n}</button>`).join('')}</div>
 ${SETS.map(([n,k,what,where,rows],i)=>`<section class="set g" id="set-${i}"><h2>${ic(k,22)}${n}</h2><p class="small" style="margin:0 0 4px">${what}</p><p class="tiny where">${ic('pin',13)} ${where}</p>${n==='Réticule'?xhair():''}<dl>${rows.map(([a,v,w])=>`<div><dt>${a}</dt><dd><b>${v}</b><span>${w}</span></dd></div>`).join('')}</dl></section>`).join('')}`}
 
+const ULT={astra:7,breach:8,brimstone:8,chamber:8,clove:8,cypher:7,deadlock:7,fade:8,gekko:8,harbor:7,iso:7,jett:8,kayo:8,killjoy:9,miks:8,neon:8,omen:7,phoenix:7,raze:8,reyna:7,sage:7,skye:8,sova:8,tejo:9,veto:7,viper:9,vyse:8,waylay:8,yoru:8,hush:8};
+const ULTSRC=[['Un kill','1 point'],['Ta mort','1 point'],['Planter le Spike','1 point'],['Désamorcer le Spike','1 point'],['Ramasser un orbe d\'ultime sur la map','1 point']];
+const DUOS=[
+['breach','raze',"Breach étourdit à travers le mur, Raze entre juste après et nettoie le coin avec ses grenades."],
+['sova','jett',"Sova révèle les ennemis avec sa flèche, Jett fonce sur ceux qui ont été repérés."],
+['kayo','jett',"Le couteau de KAY/O coupe les capacités ennemies : Jett entre sur un site sans pièges actifs."],
+['fade','neon',"Fade révèle et marque les ennemis, Neon arrive très vite sur eux avant qu'ils se replacent."],
+['viper','omen',"Double contrôleur : le mur de Viper coupe un site en deux, les fumées d'Omen ferment le reste."],
+['viper','brimstone',"Après le plant, Snake Bite et Incendiary empêchent le désamorçage, depuis une position cachée."],
+['astra','breach',"Le Gravity Well d'Astra regroupe les ennemis, la Fault Line de Breach les étourdit tous ensemble."],
+['skye','reyna',"Le flash guidé de Skye aveugle l'angle, Reyna prend le duel et se soigne avec le kill."],
+['killjoy','sova',"Sova repère depuis loin, le Lockdown de Killjoy force les ennemis à fuir le site : idéal pour reprendre."],
+['gekko','raze',"Wingman peut planter le Spike pendant que Raze fait de la place avec son Boom Bot et ses grenades."]];
+const COUNTERS=[
+['cypher',"Ses fils et sa caméra se détruisent au tir. Envoie le drone de Sova, le Boom Bot de Raze ou le couteau de KAY/O pour les repérer ou les couper."],
+['killjoy',"Sa tourelle et son robot se détruisent au tir. Le couteau de KAY/O désactive tout son matériel. Son ultime se casse en tirant sur l'appareil."],
+['jett',"Une Jett à l'Operator déteste les flashs et les fumées sur sa ligne. Ne la défie pas sur un long angle : force-la à jouer de près."],
+['reyna',"Elle se soigne avec les kills : fais des échanges rapides (trade) pour ne pas la laisser seule avec un kill. Son œil (Leer) se détruit au tir."],
+['raze',"Écoute le bruit de son Boom Bot et tire dessus. Son ultime tue en un tir : reste à couvert quand tu l'entends."],
+['sova',"Sa flèche de reconnaissance se détruit au tir. Reste hors de sa ligne de vue ou casse-la avant qu'elle te révèle."],
+['viper',"Son mur et son nuage consomment du carburant : quand ils tombent, elle doit attendre. C'est le moment de pousser."],
+['sage',"Son mur se casse en tirant dessus. Ses ralentissements se contournent en sautant ou en attendant qu'ils disparaissent."],
+['chamber',"Utilise des flashs ou des capacités pour le forcer à se téléporter, puis pousse vers son point de retour."],
+['clove',"Après son ultime, elle doit faire un kill ou une assistance pour survivre : recule et ne lui donne pas de duel."],
+['neon',"Elle fait beaucoup de bruit en courant. Garde un angle proche, à hauteur de tête : elle arrive dessus en sprint."],
+['brimstone',"Après le plant, fais un faux désamorçage pour attirer son Incendiary, puis désamorce vraiment."],
+['tejo',"Ses frappes se voient venir sur le sol : bouge dès que tu vois la zone apparaître."],
+['phoenix',"Quand tu entends son flash, tourne-toi. Son ultime le fait revenir : ne fonce pas sur son point de départ."]];
+const ROLEPLAY={
+D:[["Entrer en premier sur le site avec tes capacités, pour faire de la place.","Chercher le premier kill (kill d'ouverture).","Ne pas entrer seul : attends les flashs et l'info de tes initiateurs."],["Prendre des duels agressifs au début du round pour gêner les attaquants.","Aider à reprendre un site perdu.","Changer de position entre les rounds pour surprendre."]],
+I:[["Donner l'info avant l'entrée : drone, flèche, chien…","Aveugler ou étourdir les ennemis pour ton duelliste.","Annoncer à voix haute ce que tes capacités révèlent."],["Repérer d'où vient l'attaque avec ton info.","Garder des capacités pour la reprise du site.","Aider le site attaqué dès que l'info tombe."]],
+C:[["Fumer les positions de défense pour que l'équipe entre en sécurité.","Couper les lignes de vue au bon moment (pas trop tôt).","Après le plant, bloquer les entrées des défenseurs."],["Ralentir l'entrée adverse avec une fumée sur leur passage.","Garder des fumées pour la reprise.","Rester en vie : sans toi, l'équipe n'a plus de fumées."]],
+S:[["Surveiller ton flanc (arrière) avec tes pièges.","Protéger le Spike après le plant.","Jouer plus lentement : ta force, c'est l'info passive."],["Tenir un site seul grâce à tes pièges et gadgets.","Prévenir l'équipe dès qu'un piège se déclenche.","Récupérer tes gadgets si le round tourne mal (pour le suivant)."]]};
+const ROUTINE=[
+['Lundi','Visée',['Entraînement : 5 min de bots en Difficile','Combat à mort : 1 partie, tête uniquement','Revoir les callouts d\'une map dans l\'app']],
+['Mardi','Agent principal',['Entraînement : tester toutes les capacités de ton agent','Non classé ou Vélocité : 1 partie avec cet agent','Quiz de ton agent dans l\'app']],
+['Mercredi','Maps',['Partie personnalisée : faire le tour d\'une map seul','Apprendre 2 lineups sur cette map','Mode entraînement du plan de la map dans l\'app']],
+['Jeudi','Duels',['Escarmouche ou Combat à mort par équipe : 1 partie','Travailler l\'arrêt avant de tirer (counter-strafe)','Quiz des armes dans l\'app']],
+['Vendredi','Classé',['Échauffement 10 min (Entraînement + Combat à mort)','2 parties classées maximum','Noter une erreur à corriger pour la prochaine fois']],
+['Samedi','Équipe',['Jouer avec des amis : annoncer chaque info','Essayer un duo d\'agents de l\'app','Révision du jour dans l\'app']],
+['Dimanche','Repos actif',['Regarder une vidéo de lineups ou un match pro','Révision du jour dans l\'app','Faire le point sur ta semaine']]];
+const PATCHS=[
+['13.11','1er déc. 2026',["Warden renforcé : il tire plus vite et traverse mieux les murs.","PC : à partir d'Ascendant, TPM 2.0 et Secure Boot sont obligatoires (depuis le 11 décembre). Cela s'étendra à d'autres rangs début 2027."]],
+['13.10','10 nov. 2026',["Caméra de Cypher, tourelle de Killjoy et Arc Rose de Vyse : délai après destruction réduit de 60 à 45 s.","Orbe de soin de Sage plus facile à viser.","Marque-pages dans les replays, mode Gauntlet: Glitched jouable jusqu'à 5."]],
+['13.09','27 oct. 2026',["Arrivée de Hush, nouvelle duelliste."]],
+['13.08','13 oct. 2026',["Début de l'acte 6.","Bind et Corrode entrent dans le pool compétitif, Ascent et Split en sortent.","Nouvelle note de map personnelle (de C à S)."]],
+['13.06','22 sept. 2026',["Nouvelle arme : le Warden (2 900 crédits), fusil avec lunette ×2.","Maîtrise d'agent, score de performance et historique des rangs atteints."]]];
+const PATCH_NEXT="Annoncé pour 2027 (patch 14.00) : Competitive Flex et des changements pour les joueurs Radiant.";
+
+/* ---------- Économie, ultimes, duos, rôles, routine, patchs, favoris ---------- */
+const ECO={r:2,t:3000,s:0,m:3000};
+function ecoAdvice(){const {r,t,s,m}=ECO;const pistol=r===1||r===13;const last=r===12||r===24;const bonus=[1900,2400,2900][Math.min(s,2)];
+let k,txt,buy;
+if(pistol){k='Round pistolet';txt="Tout le monde a 800 crédits. Classic + bouclier léger, ou un Ghost/Sheriff, plus une capacité.";buy='Pistolet + bouclier léger'}
+else if(t>=3900){k='Full buy';txt="L'équipe peut tout acheter : fusil, bouclier lourd et capacités.";buy='Vandal ou Phantom + bouclier lourd'}
+else if(last){k='Force buy';txt="Dernier round de la mi-temps : l'argent ne sert plus après. Achète tout ce que tu peux.";buy='Spectre, Bulldog ou Judge + bouclier'}
+else if(t<2000){k='Éco';txt=`Économise : si vous perdez, vous toucherez ${nf(bonus)} crédits${t+bonus>=3900?' et pourrez tout acheter au round suivant':', de quoi mieux acheter au round suivant'}.`;buy='Classic ou Sheriff, rien d\'autre'}
+else if(t+bonus>=3900){k='Éco ou demi-achat';txt=`Avec ${nf(t)} + ${nf(bonus)} au prochain round, vous aurez un full buy garanti. Achète léger (Sheriff, Marshal) ou rien.`;buy='Sheriff ou Marshal + bouclier léger'}
+else{k='Force buy';txt="Pas assez pour un full buy même en économisant : mieux vaut jouer le round avec ce que vous avez.";buy='Spectre ou Bulldog + bouclier léger'}
+const drop=m>=3900+2900&&!pistol?`<p class="small ok-msg" style="margin:10px 0 0">Tu as ${nf(m)} crédits : tu peux acheter une arme à un coéquipier (drop).</p>`:'';
+return `<div class="eco-res"><span class="tiny mute">Conseil</span><b>${k}</b><p class="small" style="margin:4px 0">${txt}</p><span class="chip">${buy}</span>${drop}<p class="tiny mute" style="margin:10px 0 0">Si vous perdez ce round, chaque joueur touche ${nf(bonus)} crédits.</p></div>`}
+function vEco(){const f=(id,l,v,min,max,step)=>`<label class="fld"><span>${l}</span><input type="number" inputmode="numeric" id="${id}" value="${v}" min="${min}" max="${max}" step="${step}"></label>`;
+return `<div class="pagehead"><h1>Calculateur d'économie</h1></div><p class="mute">Entre la situation de ton équipe : l'app te dit s'il faut acheter ou économiser.</p>
+<div class="g pad eco"><div class="flds">${f('e-r','Numéro du round',ECO.r,1,30,1)}${f('e-t','Crédits moyens de l\'équipe',ECO.t,0,9000,100)}${f('e-m','Tes crédits',ECO.m,0,9000,100)}
+<label class="fld"><span>Défaites d'affilée</span><select id="e-s">${['0','1','2','3 ou plus'].map((x,i)=>`<option value="${i}"${ECO.s===i?' selected':''}>${x}</option>`).join('')}</select></label></div><div id="eco-out">${ecoAdvice()}</div></div>
+<div class="sec"><h2>Rappel des gains</h2></div><div class="g pad steps">${[['Victoire',3000],['1re défaite',1900],['2e défaite d\'affilée',2400],['3e défaite et plus',2900],['Kill',200],['Plant du Spike (attaque)',300]].map(([l,v])=>`<div><span>${l}</span><b>${nf(v)}</b><div class="bar"><i style="width:${v/30}%"></i></div></div>`).join('')}</div>
+<div class="two" style="max-width:560px"><a class="btn p" href="#armes">${ic('gun')}Prix des armes</a><a class="btn s g" href="#bases">${ic('book')}Guide</a></div>`}
+function vUlts(){const l=[...A].sort((a,b)=>(ULT[a.id]||0)-(ULT[b.id]||0)||a.n.localeCompare(b.n));
+return `<div class="pagehead"><h1>Points d'ultime</h1></div><p class="mute">Combien de points il faut pour lancer l'ultime de chaque agent.</p>
+<div class="g pad"><h3>Comment gagner des points</h3><div class="row" style="margin-top:8px">${ULTSRC.map(([a,b])=>`<span class="chip">${a} · ${b}</span>`).join('')}</div></div>
+${[7,8,9].map(n=>`<div class="sec"><h2>${n} points</h2><span class="mute small">${l.filter(a=>ULT[a.id]===n).length} agents</span></div><div class="ults">${l.filter(a=>ULT[a.id]===n).map(a=>{const x=a.ab.find(b=>b[0]==='X');return `<a class="g pad ul" href="#agent-${a.id}">${avatar(a,44)}<div><b>${a.n}</b><span class="tiny mute">${x?x[1]:''}</span></div><span class="pts">${'◆'.repeat(n)}</span></a>`}).join('')}</div>`).join('')}`}
+function vDuos(){const av=id=>byId[id]?avatar(byId[id],48):'';return `<div class="pagehead"><h1>Duos et contres</h1></div><p class="mute">Les agents qui vont bien ensemble si tu joues à deux, et comment gêner les agents adverses.</p>
+<div class="sec"><h2>Duos qui marchent</h2></div><div class="duos">${DUOS.map(([a,b,t])=>`<div class="g pad duo"><div class="dh"><a href="#agent-${a}">${av(a)}</a><span class="plus">+</span><a href="#agent-${b}">${av(b)}</a><b>${byId[a].n} + ${byId[b].n}</b></div><p class="small" style="margin:8px 0 0">${t}</p></div>`).join('')}</div>
+<div class="sec"><h2>Comment contrer</h2></div><div class="duos">${COUNTERS.map(([a,t])=>`<a class="g pad duo" href="#agent-${a}"><div class="dh">${av(a)}<b>Contre ${byId[a].n}</b></div><p class="small" style="margin:8px 0 0">${t}</p></a>`).join('')}</div>
+<p class="tiny mute foot">Le couteau de KAY/O (ZERO/point) empêche n'importe quel agent touché d'utiliser ses capacités pendant quelques secondes.</p>`}
+function vRolePlay(){return `<div class="pagehead"><h1>Ton rôle en partie</h1></div><p class="mute">Ce que tu dois faire concrètement selon ton rôle, en attaque et en défense.</p>
+${Object.entries(R).map(([k,r])=>`<section class="g pad rp"><div class="row">${rg(k,42)}<div><h2 style="margin:0">${r.n}</h2><p class="small mute" style="margin:2px 0 0">${A.filter(a=>a.r===k).map(a=>a.n).join(', ')}</p></div></div><div class="rp2"><div><h3>${ic('play',16)}En attaque</h3><ul class="tips">${ROLEPLAY[k][0].map(t=>`<li>${t}</li>`).join('')}</ul></div><div><h3>${ic('rank',16)}En défense</h3><ul class="tips">${ROLEPLAY[k][1].map(t=>`<li>${t}</li>`).join('')}</ul></div></div></section>`).join('')}`}
+function vRoutine(){S.rt=S.rt||{};const all=ROUTINE.flatMap((d,i)=>d[2].map((_,j)=>i+'-'+j));const done=all.filter(k=>S.rt[k]).length;const td=(new Date().getDay()+6)%7;
+return `<div class="pagehead"><h1>Routine d'entraînement</h1></div><p class="mute">Un programme sur 7 jours. Coche ce que tu as fait : tes cases sont gardées sur l'appareil.</p>
+<div class="g pad" style="display:flex;align-items:center;gap:14px">${ring(Math.round(100*done/all.length),64)}<div><b>${done} / ${all.length} faits cette semaine</b><div class="small mute">Aujourd'hui : ${ROUTINE[td][0]} · ${ROUTINE[td][1]}</div></div></div>
+<div class="days">${ROUTINE.map(([d,th,ts],i)=>`<section class="g pad day${i===td?' now':''}"><h3>${d} <span class="chip">${th}</span>${i===td?'<span class="chip red">Aujourd\'hui</span>':''}</h3>${ts.map((t,j)=>{const k=i+'-'+j;return `<button class="chk" data-rt="${k}" aria-pressed="${!!S.rt[k]}"><span class="bx">${ic('check',14)}</span>${t}</button>`}).join('')}</section>`).join('')}</div>
+<div class="two" style="max-width:560px"><button class="btn s g" data-rtreset>${ic('swap')}Recommencer la semaine</button><a class="btn s g" href="#modes">${ic('mode')}Modes de jeu</a></div>`}
+function vPatchs(){return `<div class="pagehead"><h1>Derniers patchs</h1></div><p class="mute">Ce qui a changé récemment dans Valorant, en résumé. Données de l'app à jour au patch ${PATCHS[0][0]}.</p>
+${PATCHS.map(([v,d,l],i)=>`<section class="g pad patch${i?'':' now'}"><h3>Patch ${v} <span class="chip">${d}</span>${i?'':'<span class="chip red">Actuel</span>'}</h3><ul class="tips">${l.map(t=>`<li>${t}</li>`).join('')}</ul></section>`).join('')}
+<p class="small mute foot">${PATCH_NEXT}</p>`}
+const favs=()=>(S.fav||[]).filter(id=>byId[id]);
+function favBlock(){const f=favs();return `<div class="sec"><h2>Mes agents</h2>${f.length?'<a href="#agents">Changer</a>':''}</div>${f.length?`<div class="hscroll">${f.map(id=>acard(byId[id])).join('')}</div><div class="row" style="margin-top:4px">${f.map(id=>`<button class="chip vl" data-start="agent:${id}">${ic('quiz',12)}Quiz ${byId[id].n}</button>`).join('')}</div>`:`<div class="g pad small">Choisis 2 ou 3 agents à apprendre en priorité : ouvre la fiche d'un agent et touche l'étoile ${ic('star',14)}. Ils apparaîtront ici.</div>`}`}
+
 /* ---------- Quiz ciblés ---------- */
 function scoped(cat){if(cat.startsWith('agent:')){const a=byId[cat.slice(6)];const act=a.ab.filter(b=>b[0]!=='P');return [
 ()=>{const b=pick(act);return{id:'cap:'+a.id,q:`Quelle capacité de ${a.n} est sur ${b[0]} ?`,o:shuf(act.map(x=>x[1])),a:b[1],x:`${b[1]} (${b[0]}) : ${b[2]}`}},
@@ -842,7 +976,7 @@ function toast(m){let t=document.getElementById('toast');if(!t){t=document.creat
 /* ---------- Rendu ---------- */
 function header(sec,h){let left;
 if(sec==='session'){left=`<button class="ib g" data-close aria-label="Fermer la session">${ic('close')}</button><span class="hdtitle">${Q&&h==='quiz'?'Quiz · '+esc(catName(Q.cat)):FC?(FC.k==='mix'?'Révision du jour':DECKS[FC.k].n):''}</span>`}
-else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Retour : ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
+else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups|economie|ultimes|duos|roles|routine|patchs)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Retour : ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
 else left=`<a class="brand" href="#accueil"><svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0f1923"/><path d="M0 400 512 330v182H0z" fill="#ff4655" opacity=".08"/><path d="M104 118 190 118 286 356 243 412Z" fill="#ff4655"/><path d="M408 118 322 118 268 252 311 322Z" fill="#ff4655"/><path d="M256 132 284 166 256 200 228 166Z" fill="#ece8e1"/></svg>Carnet tactique</a>`;
 hd.innerHTML=left+`<nav class="side g" aria-label="Sections">${TABS.map(([t,n])=>`<a href="#${t}" ${t===sec?'aria-current="page"':''}>${n}</a>`).join('')}</nav>`}
 function render(nav){const h=(location.hash||'#accueil').slice(1);let sec=h,html,aura='transparent';
@@ -850,7 +984,7 @@ if(h.startsWith('agent-')&&byId[h.slice(6)]){sec='agents';const a=byId[h.slice(6
 else if(h.startsWith('map-')&&mapById[h.slice(4)]){sec='maps';html=vMap(mapById[h.slice(4)])}
 else if(h==='quiz'&&Q){sec='session';html=vQuiz()}
 else if(h==='cartes'&&FC){sec='session';html=vCards()}
-else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='lineups'){sec='bases';html=vLineups()}
+else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='economie'){sec='bases';html=vEco()}else if(h==='ultimes'){sec='bases';html=vUlts()}else if(h==='duos'){sec='bases';html=vDuos()}else if(h==='roles'){sec='bases';html=vRolePlay()}else if(h==='routine'){sec='bases';html=vRoutine()}else if(h==='patchs'){sec='bases';html=vPatchs()}else if(h==='lineups'){sec='bases';html=vLineups()}
 else if(h==='agents')html=vAgents();else if(h==='maps')html=vMaps();else if(h==='bases')html=vBases();
 else if(h==='reviser'||h==='quiz'||h==='cartes'){sec='reviser';html=vReviser()}
 else{sec='accueil';html=vHome()}
@@ -884,6 +1018,9 @@ if(d.k!==undefined){answerCard(d.k==='1');return}
 if(d.dl!==undefined){cacheImgs(t);return}
 if(d.plan!==undefined){planHide=!planHide;const y=scrollY;render(false);scrollTo(0,y);return}
 if(d.pt!==undefined){t.classList.toggle('on');return}
+if(d.fav){S.fav=favs();const i=S.fav.indexOf(d.fav);i<0?S.fav.push(d.fav):S.fav.splice(i,1);save();t.setAttribute('aria-pressed',i<0);toast(i<0?'Ajouté à Mes agents':'Retiré de Mes agents');return}
+if(d.rt){S.rt=S.rt||{};S.rt[d.rt]=!S.rt[d.rt];if(!S.rt[d.rt])delete S.rt[d.rt];save();const y=scrollY;render(false);scrollTo(0,y);return}
+if(d.rtreset!==undefined){S.rt={};save();render(false);return}
 if(d.jump){document.getElementById(d.jump)?.scrollIntoView({block:'start'});return}
 if(d.share){shareScore(d.share);return}
 if(d.export!==undefined){const code=enc(S);copyText(code).then(ok=>{document.getElementById('xfer').innerHTML=`<p class="small ${ok?'ok-msg':''}" style="margin:12px 0 0">${ok?'Code copié. Colle-le sur ton autre appareil, dans « Coller un code ».':'Copie ce code à la main :'}</p>${ok?'':`<textarea class="code" readonly>${esc(code)}</textarea>`}`});return}
@@ -891,7 +1028,8 @@ if(d.importshow!==undefined){document.getElementById('xfer').innerHTML=`<textare
 if(d.import!==undefined){const m=document.getElementById('xmsg');try{const o=dec(document.getElementById('code').value);if(!o||typeof o!=='object'||!o.cards||!o.st)throw 0;S=Object.assign({st:{},cards:{},quiz:[],streak:{d:'',n:0}},o);save();m.className='small ok-msg';m.textContent='Progrès importés.';setTimeout(()=>render(false),900)}catch(e){m.className='small ko-msg';m.textContent='Ce code ne fonctionne pas. Vérifie qu\'il est complet.'}return}
 if(d.wipe!==undefined){if(t.dataset.sure){S={st:{},cards:{},quiz:[],streak:{d:'',n:0}};save();render(false)}else{t.dataset.sure=1;t.textContent='Toucher encore pour confirmer'}return}
 });
-app.addEventListener('input',e=>{if(e.target.id==='q'){flt.q=e.target.value;app.querySelector('[data-clear]').hidden=!flt.q;document.getElementById('list').innerHTML=agentList()}});
+const ecoUpd=e=>{const t=e.target;if(!/^e-/.test(t.id||''))return;const v=+t.value||0;const k=t.id.slice(2);ECO[k]=Math.max(0,k==='r'?Math.max(1,v):v);const o=document.getElementById('eco-out');if(o)o.innerHTML=ecoAdvice()};app.addEventListener('change',ecoUpd);
+app.addEventListener('input',e=>{ecoUpd(e);if(e.target.id==='q'){flt.q=e.target.value;app.querySelector('[data-clear]').hidden=!flt.q;document.getElementById('list').innerHTML=agentList()}});
 addEventListener('keydown',e=>{if(e.target.matches&&e.target.matches('input'))return;
 if(location.hash==='#quiz'&&Q&&Q.i<Q.qs.length){if(Q.ans===null&&/^[1-4]$/.test(e.key))app.querySelector(`[data-o="${e.key-1}"]`)?.click();else if(Q.ans!==null&&e.key==='Enter'){e.preventDefault();app.querySelector('[data-next]')?.click()}}
 if(location.hash==='#cartes'&&FC&&FC.list[FC.i]){if(e.key===' '){e.preventDefault();FC.flip=!FC.flip;render(false)}else if(FC.flip&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))answerCard(e.key==='ArrowRight')}
