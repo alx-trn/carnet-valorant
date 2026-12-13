@@ -1,4 +1,4 @@
-const V='carnet-v20',IMG='carnet-img';
+const V='carnet-v21',IMG='carnet-img';
 const CORE=['./','index.html','en.html','manifest.webmanifest','logo.svg','logo-180.png','logo-192.png','logo-512.png','logo-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==IMG).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
