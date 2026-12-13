@@ -237,6 +237,53 @@ textarea.code{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monos
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;padding:12px 18px;font-weight:600;max-width:90vw;text-align:center;background:var(--ink);color:var(--bg);border-radius:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+/* guides */
+nav.tabs a svg,.side svg,.qtile .ic svg{stroke-linejoin:miter;stroke-linecap:square}
+.rg{width:var(--z);height:var(--z);flex:none;display:inline-grid;place-items:center;position:relative;background:var(--c);clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.rg>svg{width:70%;height:70%;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:square;stroke-linejoin:miter}
+.rg>img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain}
+.rg:has(>img)>svg{display:none}
+.seg .rg{margin-right:2px}
+.qtile .ic .rg{background:none;clip-path:none}
+.vi{position:relative;display:grid;place-items:center;flex:none}
+.vi>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.vi:has(>img)>svg{visibility:hidden}
+.guides{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));margin-top:16px}
+.modes{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:16px}
+.mode{padding:16px 18px}
+.mode.star{border-color:var(--red);box-shadow:inset 3px 0 0 var(--red)}
+.mh{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.mh .vi{width:54px;height:54px;background:#1a2430;color:#fff;clip-path:polygon(0 0,100% 0,100% 74%,74% 100%,0 100%)}
+.mh .vi>svg{width:26px;height:26px}
+.mh .vi>img{inset:9px;width:36px;height:36px}
+.mh h3{margin:0 0 6px;font-family:var(--head);font-size:21px;line-height:1.1}
+.mh .row{gap:6px}
+.tips{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.tips li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.45}
+.tips li::before{content:"";position:absolute;left:2px;top:.5em;width:8px;height:8px;background:var(--red);transform:rotate(45deg)}
+.ranks{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 6px;margin-top:16px;text-align:center}
+.rk{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rk .vi{width:54px;height:54px;margin-bottom:4px}
+.rk .vi>svg{width:44px;height:44px}
+.rk b{font-family:var(--head);font-size:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:700}
+.jumps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.jumps .chip{cursor:pointer;padding:7px 12px;font-size:14px;border:1px solid var(--line)}
+.set{padding:16px 18px;margin-top:14px;scroll-margin-top:80px}
+.set h2{display:flex;align-items:center;gap:10px;font-size:22px;margin:0 0 6px}
+.set h2 .i{color:var(--red)}
+.set dl{margin:0}
+.set dl>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:4px 16px;padding:11px 0;border-top:1px solid var(--line)}
+.set dl>div:first-child{border-top:0}
+.set dt{font-weight:600;font-size:15px}
+.set dd{margin:0;display:flex;flex-direction:column;gap:3px}
+.set dd b{color:var(--redink);font-size:15px}
+.set dd span{font-size:13.5px;color:var(--mute);line-height:1.4}
+@media(max-width:560px){.set dl>div{grid-template-columns:1fr}}
+.xh{display:flex;align-items:center;gap:12px;margin:6px 0 8px}
+.xh svg{width:60px;height:60px;background:#5a6b70;flex:none}
 </style>
 </head>
 <body>
@@ -309,6 +356,73 @@ const B=[
 ];
 const GL=[['Eco','Round où l\'on n\'achète presque rien pour économiser.'],['Force buy','Achat avec tout ce qu\'on a malgré une économie faible.'],['Full buy','Armes, armure et capacités au complet.'],['Entry','Le premier joueur qui entre sur le site.'],['Trade','Tuer l\'ennemi qui vient d\'abattre un coéquipier.'],['Lurk','Jouer seul loin du groupe pour prendre à revers.'],['Rotate','Changer de site pour aider en défense.'],['Stack','Mettre plus de défenseurs que d\'habitude sur un site.'],['Retake','Reprendre un site après le plant adverse.'],['Post-plant','Position à tenir une fois le Spike planté.'],['Crossfire','Deux joueurs qui couvrent le même angle sous deux directions.'],['Peek','Sortir d\'un angle pour voir et tirer.'],['Jiggle peek','Peek très bref pour récupérer de l\'info sans risque.'],['Default','Placement de départ en attaque pour prendre l\'info partout.'],['Execute','Prise de site coordonnée avec toutes les capacités.'],['Lineup','Placement précis pour lancer une capacité au bon endroit.'],['Callout','Nom donné à une zone de la map pour communiquer vite.'],['Myope','Vision réduite à courte distance (nearsight).'],['Entrave','Ralentit tir, rechargement et mouvement (hinder).']];
 
+/* ---------- Modes, rangs, paramètres ---------- */
+const MODES=[
+['comp','Compétition','96bd3920-4f36-d026-2b28-c683eb0bcac5','30-45 min','5 contre 5 · classé',"Les règles du non classé, mais chaque victoire ou défaite fait bouger ton rang. Débloqué au niveau de compte 20.",["Échauffe-toi 10 minutes (Entraînement puis Combat à mort) avant ta première partie.","Joue 2 ou 3 agents que tu maîtrises, pas plus. Le classé n'est pas l'endroit pour découvrir un agent.","Annonce ce que tu vois : nombre d'ennemis, endroit, PV restants. Une info vaut un kill.","Arrête-toi après 2 défaites d'affilée : la frustration fait perdre la suivante.","Joue en duo ou trio avec des amis de ton niveau : la communication fait gagner des rounds."],1],
+['unrated','Non classé','96bd3920-4f36-d026-2b28-c683eb0bcac5','30-40 min','5 contre 5',"Match complet en 13 rounds gagnants, sans effet sur ton rang. Toutes les maps, attaque puis défense.",["C'est le mode pour apprendre un nouvel agent ou une nouvelle map.","Teste tes lineups et tes fumées en vraie partie, sans pression.","Concentre-toi sur un seul objectif par partie : la minimap, l'économie, ou ton placement de réticule."]],
+['swift','Vélocité','5d0f264b-4ebe-cc63-c147-809e1374484b','10-15 min','5 contre 5 · rapide',"Version courte du mode standard : la première équipe à 5 rounds gagne, avec une économie accélérée.",["Parfait quand tu as peu de temps, ou pour essayer un agent avant le non classé.","Chaque round compte beaucoup plus : joue en sécurité au début de la manche."]],
+['spike','Spike Rush','e921d1e6-416b-c31f-1291-74930c330b7b','8-12 min','5 contre 5 · fun',"Tous les attaquants ont un Spike, les armes sont tirées au sort et des orbes donnent des bonus. Première équipe à 4 rounds.",["Bon pour s'entraîner avec des armes que tu n'achètes jamais.","Les capacités sont gratuites : apprends à les placer vite."]],
+['dm','Combat à mort','a8790ec5-4237-f2f0-e93b-08a8e89865b2','7-9 min','Chacun pour soi',"Que des armes : pas de capacités, réapparition immédiate. Premier à 40 kills ou meilleur score à la fin du temps.",["Le meilleur échauffement de visée : joue au Vandal ou au Phantom, tête uniquement.","Travaille ton placement de réticule (à hauteur de tête) et l'arrêt avant de tirer.","Ignore le score : c'est un entraînement, pas une victoire."]],
+['tdm','Combat à mort par équipe','e086db66-47fd-e791-ca81-06a645ac7661','8-10 min','5 contre 5',"Deux équipes, des maps dédiées, des capacités qui se rechargent. Première équipe à 100 kills.",["Idéal pour apprendre les capacités d'un nouvel agent en boucle.","Les armes changent par étapes : apprends à jouer avec chacune."]],
+['esc','Intensification','a4ed6518-4741-6dcb-35bd-f884aecdc859','7-9 min','5 contre 5',"Chaque kill fait avancer ton équipe dans une liste de 12 armes. La première équipe à finir le niveau 12 gagne.",["Bon pour découvrir toutes les armes du jeu, même les moins jouées."]],
+['skir','Escarmouche','0e9805d8-4af6-5ffb-f467-55806a6bc484','5-10 min','1c1, 2c2 ou 3c3',"Petits duels rapides sur de petites maps, avec des options personnalisables.",["Le mode idéal pour s'entraîner aux duels avec un ami.","Travaille tes pics d'angle et le timing de tes capacités."]],
+['premier','Premier','','1 match / semaine','Équipe fixe',"Le mode compétitif en équipe : tu crées ou rejoins une équipe, vous jouez des matchs programmés chaque semaine dans une division, puis des playoffs.",["Il faut une équipe régulière, avec des horaires communs.","Préparez la map de la semaine ensemble : rôles, compositions et stratégies."]],
+['range','Entraînement','e2dc3878-4fe5-d132-28f8-3d8c259efcc6','Libre','Seul',"Le stand de tir : tous les agents et toutes les armes, des bots et des exercices de plant et de désamorçage.",["Routine de 10 min : 3 min de bots en Difficile, 3 min de tirs en mouvement, puis tes lineups.","Teste toutes les capacités d'un agent avant de le jouer."]]
+];
+const RANKS=[['Fer',3,'#868986'],['Bronze',6,'#a5855d'],['Argent',9,'#bbc2c2'],['Or',12,'#eccf56'],['Platine',15,'#59a9b6'],['Diamant',18,'#b489c4'],['Ascendant',21,'#6ae2af'],['Immortel',24,'#bb3d65'],['Radiant',27,'#ffffaa']];
+const RANKUUID='03621f52-342b-cf4e-4f86-9350a49c6d04';
+const RANKRULES=[
+['Débloquer le classé','Il faut atteindre le niveau de compte 20. Tes premiers matchs sont des matchs de placement.'],
+['25 paliers','9 rangs, de Fer à Radiant. Chaque rang a 3 paliers (Or 1, Or 2, Or 3), sauf Radiant.'],
+['Points de rang (RR)','De Fer à Ascendant, il faut 100 RR pour monter d\'un palier. Une victoire rapporte des RR, une défaite en enlève.'],
+['MMR caché','Le jeu calcule aussi un niveau caché (MMR). S\'il est plus haut que ton rang, tu gagnes plus de RR par victoire.'],
+['Protection','Au palier 1 d\'un rang (Or 1, Platine 1…), tu as une protection : il faut plusieurs défaites à 0 RR avant de redescendre.'],
+['Immortel et Radiant','Les seuils dépendent de la région. Radiant est réservé aux meilleurs du classement régional.'],
+['Saison','La saison 2026 est découpée en 6 actes. Au début de chaque acte, ton rang est un peu recalculé.']];
+const PARTY=[['Fer ou Bronze','Argent'],['Argent','Or'],['Or','Platine'],['Platine et plus','1 rang au-dessus (ex. Platine 2 avec Diamant 2 max)']];
+const SETS=[
+['Souris','mouse',[
+['Sensibilité','eDPI 200 à 400',"eDPI = DPI × sensibilité. Exemple : 800 DPI × 0,35 = 280. Une sensibilité basse rend la visée plus stable."],
+['Multiplicateur en visée','1',"Même ressenti avec ou sans lunette."],
+['Raw input buffer','Activé',"La souris est lue directement, sans passer par Windows."],
+['Précision du pointeur (Windows)','Désactivée',"L'accélération de Windows rend tes gestes imprévisibles. À couper dans les paramètres de la souris."]]],
+['Réticule','cross',[
+['Couleur','Cyan, vert ou jaune',"Ces couleurs ressortent sur presque toutes les maps."],
+['Contours','Activés, opacité 0,5',"Le réticule reste visible sur les fonds clairs."],
+['Point central','Désactivé ou très petit',"Un réticule simple cache moins la tête de l'ennemi."],
+['Lignes intérieures','Longueur 4, épaisseur 2, écart 2',"Une croix petite et fine, idéale pour débuter."],
+['Lignes extérieures','Désactivées',"Elles encombrent l'écran."],
+['Erreur de mouvement et de tir','Désactivées',"Un réticule qui s'écarte ne t'aide pas : tu dois apprendre le recul toi-même."]]],
+['Minimap','maps',[
+['Rotation','Fixe',"La map garde toujours le même sens : plus facile à lire et à mémoriser."],
+['Garder le joueur au centre','Désactivé',"Tu vois toute la map, pas seulement autour de toi."],
+['Taille et zoom','Taille 1,1 · Zoom 0,9',"Assez grand pour voir les deux sites d'un coup d'œil."],
+['Afficher les noms des zones','Toujours',"Le meilleur moyen d'apprendre les callouts en jouant."]]],
+['Graphismes','gear',[
+['Mode d\'affichage','Plein écran',"Moins de latence qu'en fenêtré."],
+['NVIDIA Reflex','Activé + Boost',"Réduit le délai entre ton clic et l'image (cartes NVIDIA)."],
+['Rendu multithread','Activé',"Plus d'images par seconde sur la plupart des PC."],
+['Qualité matériaux, textures, détails','Basse',"Plus d'IPS et une image plus lisible, sans effets inutiles."],
+['Vignette, Bloom, Distorsion, Ombres','Désactivés',"Moins d'effets à l'écran, ennemis plus visibles."],
+['Anticrénelage','MSAA 2x',"Bords plus nets pour un coût léger."],
+['Synchronisation verticale','Désactivée',"Elle ajoute du délai."],
+['Améliorer la netteté','Activé',"Les silhouettes ressortent mieux au loin."]]],
+['Son','sound',[
+['HRTF','Activé avec un casque',"Tu entends mieux si un ennemi est derrière, au-dessus ou en dessous."],
+['Musique','Très basse ou coupée',"Les bruits de pas sont prioritaires."],
+['Chat vocal','Appuyer pour parler',"Tu parles quand tu veux, sans bruit de fond pour l'équipe."]]],
+['Jeu et accessibilité','eye',[
+['Couleur de surbrillance ennemie','Jaune (Deutéranopie)',"Le contour des ennemis devient jaune : il ressort mieux que le rouge sur la plupart des maps."],
+['Viser (ADS)','Maintenir',"Tu relâches pour sortir de la lunette, plus rapide en duel."],
+['Sang et cadavres','Désactivés',"Moins de choses à l'écran, moins de distractions."],
+['Statistiques affichées','IPS, latence, perte de paquets : texte',"Tu vois tout de suite si un lag vient de ton PC ou de ta connexion."]]],
+['Touches','keys',[
+['Capacités','Garder C, Q, E, X',"Tout le monde parle de ces touches : garde-les pour apprendre plus vite."],
+['Marcher','Maj',"Tu avances sans bruit de pas."],
+['S\'accroupir','Ctrl',"Stabilise ton tir en rafale à longue distance."],
+['Sauter','Espace + molette vers le bas',"Plus facile de sauter au bon moment."],
+['Ping','Garder la touche par défaut',"Pinger une position est plus rapide que de la décrire."]]]];
+
 /* ---------- État ---------- */
 const KEY='ct.v1';
 let S={st:{},cards:{},quiz:[],streak:{d:'',n:0}};
@@ -329,7 +443,7 @@ const GLY={brimstone:'M12 2v4M12 18v4M2 12h4M18 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 
 const shade=(h,k)=>{const n=parseInt(h.slice(1),16);const f=c=>Math.max(0,Math.min(255,Math.round(c*k)));return '#'+[n>>16,n>>8&255,n&255].map(c=>f(c).toString(16).padStart(2,'0')).join('')};
 function emblem(a,size){const c=HUE[a.id]||'#ff4655',d=shade(c,.45),l=shade(c,1.35),id='e'+a.id;
 return `<svg viewBox="0 0 120 120" width="${size||56}" height="${size||56}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient><radialGradient id="${id}h" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#${id})"/><circle cx="60" cy="60" r="55" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/><ellipse cx="60" cy="30" rx="40" ry="24" fill="url(#${id}h)"/><g transform="translate(30 30) scale(2.5)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${GLY[a.id]||R[a.r].g}"/></g><circle cx="98" cy="98" r="15" fill="var(--${a.r})" stroke="#fff" stroke-width="2.5"/><g transform="translate(91 91) scale(.58)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${R[a.r].g}"/></g></svg>`}
-const roleIcon=r=>`<span class="rico" style="--c:var(--${r})"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--${r})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${R[r].g}"/></svg></span>`;
+const roleIcon=r=>rg(r,42);
 const P=(d,f,o)=>`<path d="${d}" fill="${f}"${o?` opacity="${o}"`:''}/>`;
 const O=(x,y,r,f,o)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${o?` opacity="${o}"`:''}/>`;
 const SKY=(id,a,b)=>`<defs><linearGradient id="k${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="400" fill="url(#k${id})"/>`;
@@ -364,7 +478,7 @@ const useImg=id=>REMOTE&&!!AU[id];
 function avatar(a,size){size=size||56;if(!useImg(a.id))return emblem(a,size);return `<span class="av" style="--s:${size}px;--g1:${GC[a.id][0]};--g2:${GC[a.id][1]}">${emblem(a,size)}<img src="${aImg(a.id,'displayicon')}" alt="" loading="lazy" decoding="async"></span>`}
 function mapPic(m,f){return scene(m)+(REMOTE&&MU[m.id]?`<img class="mp" src="${mImg(m.id,f||'splash')}" alt="" loading="lazy" decoding="async">`:'')}
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG')t.remove()},true);
-function allImgs(){const u=[];A.forEach(a=>{if(!AU[a.id])return;u.push(aImg(a.id,'displayicon'),aImg(a.id,'fullportrait'));a.ab.forEach(b=>u.push(aImg(a.id,'abilities/'+SLOT[b[0]]+'/displayicon')))});M.forEach(m=>{if(MU[m.id])u.push(mImg(m.id,'splash'),mImg(m.id,'listviewicon'))});return u}
+function allImgs(){const u=[];A.forEach(a=>{if(!AU[a.id])return;u.push(aImg(a.id,'displayicon'),aImg(a.id,'fullportrait'));a.ab.forEach(b=>u.push(aImg(a.id,'abilities/'+SLOT[b[0]]+'/displayicon')))});M.forEach(m=>{if(MU[m.id])u.push(mImg(m.id,'splash'),mImg(m.id,'listviewicon'))});Object.keys(ROLEU).forEach(k=>u.push(roleImg(k)));MODES.forEach(m=>m[2]&&u.push(modeImg(m[2])));RANKS.forEach(r=>u.push(rankImg(r[1])));return u}
 let dl=null;
 async function cacheImgs(btn){if(dl||!('caches' in window))return;const list=allImgs();let n=0;dl=1;const c=await caches.open('carnet-img');
 const one=async u=>{try{if(await c.match(u)){n++;return}let r;try{r=await fetch(u,{mode:'cors'})}catch(e){r=await fetch(u,{mode:'no-cors'})}await c.put(u,r)}catch(e){}n++;if(btn)btn.textContent=`Téléchargement… ${n}/${list.length}`};
@@ -413,18 +527,31 @@ bases:[
 ()=>({id:'b:spike',q:'En combien de temps le Spike explose-t-il après le plant ?',o:['30 s','40 s','45 s','60 s'],a:'45 s',x:B[1][1]}),
 ()=>({id:'b:def',q:'Combien de temps faut-il pour désamorcer le Spike ?',o:['5 s','7 s','8 s','10 s'],a:'7 s',x:B[1][1]}),
 ()=>({id:'b:win13',q:'Combien de rounds faut-il gagner pour remporter un match ?',o:['12','13','15','16'],a:'13',x:B[0][1]}),
+()=>({id:'b:lvl',q:'À quel niveau de compte peut-on jouer en Compétition ?',o:['10','15','20','30'],a:'20',x:RANKRULES[0][1]}),
+()=>({id:'b:tiers',q:'Combien de paliers a chaque rang (sauf Radiant) ?',o:['2','3','4','5'],a:'3',x:RANKRULES[1][1]}),
+()=>({id:'b:rr',q:'Combien de RR faut-il pour monter d\'un palier (Fer à Ascendant) ?',o:['50','80','100','150'],a:'100',x:RANKRULES[2][1]}),
+()=>({id:'b:top',q:'Quel est le rang le plus élevé ?',o:['Immortel','Ascendant','Radiant','Diamant'],a:'Radiant',x:'Ordre : '+RANKS.map(r=>r[0]).join(', ')+'.'}),
+()=>{const i=1+Math.random()*7|0;return{id:'b:order',q:`Quel rang vient juste après ${RANKS[i][0]} ?`,o:opts(RANKS[i+1][0],RANKS.map(r=>r[0]).filter(n=>n!==RANKS[i][0])),a:RANKS[i+1][0],x:'Ordre : '+RANKS.map(r=>r[0]).join(', ')+'.'}},
+()=>({id:'b:four',q:'Combien de joueurs ne peuvent PAS lancer une partie classée ensemble ?',o:['2','3','4','5'],a:'4',x:'À 4, le classé est impossible. À 5, tous les rangs sont acceptés avec moins de RR.'}),
+()=>({id:'b:swift',q:'En Vélocité, combien de rounds faut-il gagner ?',o:['4','5','7','13'],a:'5',x:MODES[2][5]}),
+()=>({id:'b:rush',q:'En Spike Rush, combien de rounds faut-il gagner ?',o:['3','4','5','7'],a:'4',x:MODES[3][5]}),
+()=>({id:'b:tdm',q:'En Combat à mort par équipe, combien de kills pour gagner ?',o:['40','50','100','150'],a:'100',x:MODES[5][5]}),
+()=>({id:'b:warm',q:'Quel mode est le meilleur pour échauffer ta visée ?',o:['Combat à mort','Spike Rush','Intensification','Premier'],a:'Combat à mort',x:MODES[4][5]}),
+()=>({id:'b:edpi',q:'Comment calcule-t-on l\'eDPI ?',o:['DPI × sensibilité','DPI ÷ sensibilité','DPI + IPS','Sensibilité × IPS'],a:'DPI × sensibilité',x:SETS[0][2][0][2]}),
+()=>({id:'b:mm',q:'Quel réglage de minimap aide à apprendre les callouts ?',o:['Afficher les noms des zones','Garder le joueur au centre','Rotation','Zoom maximum'],a:'Afficher les noms des zones',x:SETS[2][2][3][2]}),
+()=>({id:'b:hrtf',q:'À quoi sert le HRTF dans le son ?',o:['Mieux situer les ennemis','Baisser la musique','Réduire le lag','Parler à l\'équipe'],a:'Mieux situer les ennemis',x:SETS[4][2][0][2]}),
 ()=>{const g=pick(GL);return{id:'gl:'+g[0],q:`Que veut dire « ${g[0]} » ?`,o:opts(g[1],GL.map(x=>x[1])),a:g[1],x:`${g[0]} : ${g[1]}`}}]};
-const QCAT={tout:'Tout',agents:'Agents',cap:'Capacités',maps:'Maps',bases:'Bases'};
+const QCAT={tout:'Tout',agents:'Agents',cap:'Capacités',maps:'Maps',bases:'Bases et classé'};
 let Q=null;
 
 
 
 
 /* ---------- Interface ---------- */
-const I={home:'M3 11 12 3l9 8v10h-6v-6H9v6H3z',agents:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',maps:'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',rev:'M12 3a9 9 0 1 0 9 9M21 4v5h-5M12 8v4l3 2',book:'M4 4h12l4 4v12H4zM8 12h8M8 16h5',
+const I={home:'M12 2 3 9v12h6v-6h6v6h6V9z',agents:'M8 3h8l1 5-5 5-5-5zM3 22l2-6 7 3 7-3 2 6',maps:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17',rev:'M12 2v5M12 17v5M2 12h5M17 12h5M12 8l4 4-4 4-4-4z',book:'M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5',mode:'M4 4h16v16H4zM4 9h16M9 9v11M12 14l3 2-3 2z',rank:'M12 2 21 8 18 20H6L3 8zM12 7l4 3-1.5 5h-5L8 10z',gear:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',mouse:'M7 4h10v12a5 5 0 0 1-10 0zM12 4v6M7 10h10',cross:'M12 2v6M12 16v6M2 12h6M16 12h6',sound:'M3 9h4l5-4v14l-5-4H3zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',keys:'M3 6h18v12H3zM7 10h2M11 10h2M15 10h2M8 14h8',
 back:'M15 5l-7 7 7 7',prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',close:'M6 6l12 12M18 6 6 18',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',check:'M5 12.5 10 17 19 7',x:'M7 7l10 10M17 7 7 17',play:'M7 4v16l13-8z',cards:'M4 7h12v13H4zM8 4h12v13',quiz:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.3M12 17h.01',bolt:'M13 2 4 14h7l-1 8 9-12h-7z',flame:'M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8 0 4 3 7 7 7z',dl:'M12 3v12M7 10l5 5 5-5M4 20h16',share:'M12 3v13M7 8l5-5 5 5M5 13v7h14v-7',swap:'M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7',pin:'M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'};
 const ic=(k,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''} aria-hidden="true"><path d="${I[k]}"/></svg>`;
-const TABS=[['accueil','Accueil','home'],['agents','Agents','agents'],['maps','Maps','maps'],['reviser','Réviser','rev'],['bases','Bases','book']];
+const TABS=[['accueil','Accueil','home'],['agents','Agents','agents'],['maps','Maps','maps'],['reviser','Réviser','rev'],['bases','Guide','book']];
 const tabs=document.getElementById('tabs'),hd=document.getElementById('hd'),app=document.getElementById('app'),root=document.documentElement;
 tabs.innerHTML='<span class="ind"></span>'+TABS.map(([h,n,k])=>`<a href="#${h}" data-s="${h}">${ic(k)}${n}</a>`).join('');
 let flt={r:'all',q:''},mapF='all',FC=null;const scrollMem={};let lastHash='';
@@ -456,17 +583,18 @@ return `<section class="today g" ><div class="pic">${mapPic(m,'splash')}</div><a
 ${imgCard}
 <div class="sec"><h2>Ta progression</h2><a href="#reviser">Tout réviser</a></div>
 <div class="tiles">${ms.map(([k,n,i,p])=>`<button class="tile g" data-start="${k}" aria-label="Quiz ${n}, maîtrise ${p} %">${ring(p,58)}<b>${n}</b><span class="tiny mute">Lancer le quiz</span></button>`).join('')}</div>
+<div class="sec"><h2>Guide du joueur</h2><a href="#bases">Tout voir</a></div><div class="guides" style="margin-top:0">${GUIDES.map(([h,n,d,k])=>`<a class="qtile g" href="#${h}" style="--b:${k==='mode'?'#ff4655':k==='rank'?'#2a7f75':'#3b4754'}"><span class="ic">${ic(k)}</span><b>${n}</b><span>${d}</span></a>`).join('')}</div>
 <div class="sec"><h2>Nouveaux agents</h2><a href="#agents">Voir les 30</a></div>
 <div class="hscroll">${Object.keys(NEW).reverse().map(id=>acard(byId[id])).join('')}</div>
 <div class="sec"><h2>Les 4 rôles</h2></div>
-<div class="qgrid">${Object.entries(R).map(([k,r])=>`<a class="qtile g" href="#agents" data-role="${k}" style="--a:var(--${k});--b:${k==='D'?'#b3122a':'#1d2d3b'}"><span class="ic">${`<svg viewBox="0 0 24 24"><path d="${r.g}"/></svg>`}</span><b>${r.p}</b><span>${A.filter(a=>a.r===k).length} agents</span></a>`).join('')}</div>
+<div class="qgrid">${Object.entries(R).map(([k,r])=>`<a class="qtile g" href="#agents" data-role="${k}" style="--a:var(--${k});--b:${k==='D'?'#b3122a':'#1d2d3b'}"><span class="ic">${rg(k,26)}</span><b>${r.p}</b><span>${A.filter(a=>a.r===k).length} agents</span></a>`).join('')}</div>
 <p class="tiny mute foot">Données à jour au patch 13.11 (décembre 2026). ${REMOTE?RIOT:"Application de fans, sans lien avec l'éditeur du jeu ; illustrations originales."}</p>`}
 
 function agentList(){const l=A.filter(a=>(flt.r==='all'||a.r===flt.r)&&(!flt.q||(a.n+' '+a.ab.map(b=>b[1]).join(' ')).toLowerCase().includes(flt.q.toLowerCase())));
 return l.length?l.map(acard).join(''):`<div class="g empty" style="grid-column:1/-1">Aucun agent ne correspond à « ${esc(flt.q)} ».</div>`}
 function vAgents(){return `<div class="pagehead"><h1>Agents</h1><span class="mute small">${A.length} agents</span></div>
 <label class="search g">${ic('search')}<input type="search" id="q" placeholder="Agent ou capacité" value="${esc(flt.q)}" autocomplete="off" aria-label="Rechercher"><button class="ib" data-clear aria-label="Effacer" ${flt.q?'':'hidden'}>${ic('close')}</button></label>
-<div class="seg g" role="group" aria-label="Filtrer par rôle"><button data-r="all" aria-pressed="${flt.r==='all'}">Tous</button>${Object.entries(R).map(([k,r])=>`<button data-r="${k}" aria-pressed="${flt.r===k}"><svg viewBox="0 0 24 24" fill="none" stroke="var(--${k})" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${r.g}"/></svg>${r.p}</button>`).join('')}</div>
+<div class="seg g" role="group" aria-label="Filtrer par rôle"><button data-r="all" aria-pressed="${flt.r==='all'}">Tous</button>${Object.entries(R).map(([k,r])=>`<button data-r="${k}" aria-pressed="${flt.r===k}">${rg(k,18)}${r.p}</button>`).join('')}</div>
 <div class="agrid" id="list">${agentList()}</div>`}
 
 function vAgent(a){const i=A.indexOf(a),pv=A[(i+A.length-1)%A.length],nx=A[(i+1)%A.length],c=HUE[a.id];
@@ -491,7 +619,7 @@ function vMap(m){return `<div class="mhero g"><div class="shot">${mapPic(m,'spla
 const QT=[['tout','Tout','Un peu de chaque thème','play','#ff7480','#c8102e'],['agents','Agents','Rôles, origines, ultimes','agents','#7aa7ff','#2a5bd7'],['cap','Capacités','Qui fait quoi, quelle touche','bolt','#c39bff','#6b3fd6'],['maps','Maps','Lieux, mécaniques, callouts','maps','#4fd1c5','#0f8f84'],['bases','Bases','Économie, Spike, vocabulaire','book','#ffc46b','#d4801a']];
 function vReviser(){const mc=mixCards();
 return `<div class="pagehead"><h1>Réviser</h1></div>
-<button class="g pad" data-mix style="width:100%;text-align:start;display:flex;gap:14px;align-items:center;border-radius:26px"><span class="ib" style="width:56px;height:56px;color:#fff;background:linear-gradient(180deg,#ff7480,#e8283b)">${ic('play')}</span><span style="flex:1"><b style="font-family:var(--head);font-size:21px;display:block">Révision du jour</b><span class="small mute">${mc.list.length} cartes mélangées · ${mc.due.length} à revoir en tout</span></span>${ic('next',22)}</button>
+<button class="g pad" data-mix style="width:100%;text-align:start;display:flex;gap:14px;align-items:center"><span class="ib" style="width:56px;height:56px;color:#fff;background:linear-gradient(180deg,#ff7480,#e8283b)">${ic('play')}</span><span style="flex:1"><b style="font-family:var(--head);font-size:21px;display:block">Révision du jour</b><span class="small mute">${mc.list.length} cartes mélangées · ${mc.due.length} à revoir en tout</span></span>${ic('next',22)}</button>
 <div class="sec"><h2>Quiz</h2><span class="mute small">10 questions</span></div>
 <div class="qgrid">${QT.map(([k,n,d,i,a,b])=>`<button class="qtile g" data-start="${k}" style="--a:${a};--b:${b}"><span class="ic">${ic(i)}</span><b>${n}</b><span>${d}</span></button>`).join('')}</div>
 <div class="sec"><h2>Cartes mémoire</h2></div>
@@ -516,7 +644,9 @@ return `<div class="sess"><div class="dots" style="grid-template-columns:repeat(
 <div class="flip ${FC.flip?'on':''}" id="flip" role="button" tabindex="0" aria-label="Retourner la carte"><div class="in"><div class="face"><small>${esc(c.fs)}</small><span class="t">${esc(c.f)}</span><span class="hint">Touche pour voir la réponse</span></div><div class="face b"><span class="t">${esc(c.b)}</span><small>${esc(c.bs)}</small></div></div></div></div>
 ${FC.flip?`<div class="two"><button class="btn s g" data-k="0">${ic('x')}À revoir</button><button class="btn p" data-k="1">${ic('check')}Je savais</button></div><p class="tiny mute" style="text-align:center;margin-top:10px">Astuce : glisse la carte à droite si tu savais, à gauche sinon.</p>`:`<div class="two"><button class="btn s g w" data-flip style="grid-column:1/-1">Voir la réponse</button></div>`}</div>`}
 
-function vBases(){return `<div class="pagehead"><h1>Les bases</h1></div><p class="mute">L'essentiel à savoir avant une partie classée.</p>
+function vBases(){return `<div class="pagehead"><h1>Guide</h1></div><p class="mute">Modes de jeu, rangs, réglages et règles de base.</p>
+<div class="guides">${GUIDES.map(([h,n,d,k])=>`<a class="qtile g" href="#${h}" style="--b:${k==='mode'?'#ff4655':k==='rank'?'#2a7f75':'#3b4754'}"><span class="ic">${ic(k)}</span><b>${n}</b><span>${d}</span></a>`).join('')}</div>
+<div class="sec"><h2>Règles de base</h2></div>
 <div class="qgrid">${B.map(([t,d],i)=>`<div class="g pad"><h3>${t}</h3><p style="margin:0" class="small">${d}</p></div>`).join('')}</div>
 <div class="sec"><h2>Crédits par round</h2></div><div class="g pad steps">${[['1re défaite',1900],['2e défaite d\'affilée',2400],['3e défaite et plus',2900],['Victoire',3000]].map(([l,v])=>`<div><span>${l}</span><b>${v.toLocaleString('fr-FR').replace(/\s/g,' ')}</b><div class="bar"><i style="width:${v/30}%"></i></div></div>`).join('')}</div>
 <div class="sec"><h2>Les rôles</h2></div><div class="qgrid">${Object.entries(R).map(([k,r])=>`<div class="g pad"><div class="row">${roleIcon(k)}<h3 style="margin:0">${r.n}</h3></div><p style="margin:10px 0 0" class="small">${r.d}</p></div>`).join('')}</div>
@@ -526,6 +656,32 @@ ${REMOTE?`<div class="sec"><h2>Hors ligne</h2></div><div class="g pad"><p class=
 <div class="sec"><h2>Mes progrès</h2></div><div class="g pad"><p class="small" style="margin-bottom:12px">Tes progrès restent sur cet appareil. Pour les passer de ton iPhone à ton PC (ou l'inverse), copie ton code ici et colle-le sur l'autre appareil.</p>
 <div class="row"><button class="btn s g" data-export>${ic('share')}Copier mon code</button><button class="btn s g" data-importshow>${ic('swap')}Coller un code</button></div><div id="xfer"></div></div>
 <p class="tiny mute foot"> <button class="chip" data-wipe style="cursor:pointer">Effacer mes progrès</button></p>`}
+
+
+/* ---------- Guides : modes, rangs, paramètres ---------- */
+const modeImg=u=>`${MEDIA}gamemodes/${u}/displayicon.png`;
+const rankImg=t=>`${MEDIA}competitivetiers/${RANKUUID}/${t}/smallicon.png`;
+const ROLEU={D:'dbe8757e-9e92-4ed4-b39f-9dfc589691d4',I:'1b47567f-8f7b-444b-aae3-b0c634622d10',C:'4ee40330-ecdd-4f2f-98a8-eb1243428373',S:'5fc02f99-4091-4486-a531-98459a3e95e9'};
+const roleImg=k=>`${MEDIA}agents/roles/${ROLEU[k]}/displayicon.png`;
+const vi=(fb,url)=>fb+(REMOTE&&url?`<img src="${url}" alt="" loading="lazy" decoding="async">`:'');
+const rankFb=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 9 17 21H7L3 9z" fill="${c}" opacity=".9"/><path d="M12 6 17 10 15 17H9L7 10z" fill="#0f1923" opacity=".35"/></svg>`;
+const rg=(k,s)=>`<span class="rg" style="--c:var(--${k});--z:${s||20}px">${vi(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${R[k].g}"/></svg>`,roleImg(k))}</span>`;
+const GUIDES=[['modes','Modes de jeu','Classé, non classé, Vélocité… et comment progresser dans chacun','mode'],['rangs','Rangs et classé','Les 9 rangs, les RR et avec qui tu peux jouer','rank'],['reglages','Paramètres du jeu','Souris, réticule, minimap, graphismes, son : les bons réglages expliqués','gear']];
+function vModes(){return `<div class="pagehead"><h1>Modes de jeu</h1></div><p class="mute">À quoi sert chaque mode, et comment en profiter pour progresser.</p>
+<div class="modes">${MODES.map(([id,n,u,dur,who,d,tips,star])=>`<article class="mode g${star?' star':''}" id="mode-${id}"><div class="mh"><span class="vi">${vi(ic('mode'),u&&modeImg(u))}</span><div><h3>${n}</h3><div class="row"><span class="chip">${who}</span><span class="chip">${ic('clock',13)} ${dur}</span>${star?'<span class="chip red">Classé</span>':''}</div></div></div><p class="small">${d}</p><ul class="tips">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('')}</div>
+<p class="tiny mute foot">Des modes temporaires (Réplication, Retake, modes de saison…) apparaissent aussi par moments.</p>
+<div class="two" style="max-width:560px"><a class="btn p" href="#rangs">${ic('rank')}Comprendre les rangs</a><a class="btn s g" href="#reglages">${ic('gear')}Paramètres</a></div>`}
+function vRanks(){return `<div class="pagehead"><h1>Rangs et classé</h1></div><p class="mute">Comment fonctionne le mode Compétition, du Fer jusqu'à Radiant.</p>
+<div class="ranks g pad">${RANKS.map(([n,t,c],i)=>`<div class="rk"><span class="vi">${vi(rankFb(c),rankImg(t))}</span><b>${n}</b><span class="tiny mute">${i<8?'1 · 2 · 3':'Top régional'}</span></div>`).join('')}</div>
+<div class="qgrid" style="margin-top:14px">${RANKRULES.map(([t,d])=>`<div class="g pad"><h3>${t}</h3><p style="margin:0" class="small">${d}</p></div>`).join('')}</div>
+<div class="sec"><h2>Jouer en groupe</h2></div><div class="g pad"><p class="small">En duo ou en trio, l'écart de rang est limité :</p>
+<table class="tbl"><thead><tr><th>Rang le plus bas</th><th>Rang le plus haut possible</th></tr></thead><tbody>${PARTY.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>
+<ul class="tips" style="margin-top:14px"><li>À 4 joueurs, impossible de lancer une partie classée.</li><li>À 5, tous les rangs sont acceptés, mais les gains et pertes de RR sont réduits si l'écart est trop grand (−25 %, ou −75 % avec un Radiant).</li><li>À partir d'Ascendant, l'authentification à deux facteurs est obligatoire.</li></ul></div>
+<div class="two" style="max-width:560px"><button class="btn p" data-start="bases">${ic('quiz')}Quiz des bases</button><a class="btn s g" href="#modes">${ic('mode')}Modes de jeu</a></div>`}
+function vSettings(){return `<div class="pagehead"><h1>Paramètres du jeu</h1></div><p class="mute">Les réglages qui comptent vraiment sur PC, et pourquoi. Ce sont des points de départ : ajuste selon ton ressenti.</p>
+<div class="jumps" role="group" aria-label="Aller à">${SETS.map(([n],i)=>`<button class="chip" data-jump="set-${i}">${n}</button>`).join('')}</div>
+${SETS.map(([n,k,rows],i)=>`<section class="set g" id="set-${i}"><h2>${ic(k,22)}${n}</h2>${n==='Réticule'?xhair():''}<dl>${rows.map(([a,v,w])=>`<div><dt>${a}</dt><dd><b>${v}</b><span>${w}</span></dd></div>`).join('')}</dl></section>`).join('')}`}
+const xhair=()=>`<div class="xh" aria-hidden="true"><svg viewBox="0 0 60 60"><g stroke="#000" stroke-opacity=".5" stroke-width="4"><path d="M30 18v8M30 34v8M18 30h8M34 30h8"/></g><g stroke="#00ffff" stroke-width="2"><path d="M30 19v6M30 35v6M19 30h6M35 30h6"/></g></svg><span class="tiny mute">Aperçu du réticule conseillé</span></div>`;
 
 /* ---------- Quiz ciblés ---------- */
 function scoped(cat){if(cat.startsWith('agent:')){const a=byId[cat.slice(6)];const act=a.ab.filter(b=>b[0]!=='P');return [
@@ -562,14 +718,15 @@ function toast(m){let t=document.getElementById('toast');if(!t){t=document.creat
 /* ---------- Rendu ---------- */
 function header(sec,h){let left;
 if(sec==='session'){left=`<button class="ib g" data-close aria-label="Fermer la session">${ic('close')}</button><span class="hdtitle">${Q&&h==='quiz'?'Quiz · '+esc(catName(Q.cat)):FC?(FC.k==='mix'?'Révision du jour':DECKS[FC.k].n):''}</span>`}
-else if(h.startsWith('agent-')||h.startsWith('map-')){const back=h.startsWith('agent-')?['agents','Agents']:['maps','Maps'];left=`<a class="ib g" href="#${back[0]}" aria-label="Retour : ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
-else left=`<a class="brand" href="#accueil"><svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><defs><linearGradient id="lgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7480"/><stop offset="1" stop-color="#c40d2c"/></linearGradient></defs><rect width="512" height="512" rx="118" fill="url(#lgh)"/><path d="M0 150Q0 0 150 0h212q150 0 150 150v20C390 112 150 110 0 230Z" fill="#fff" opacity=".16"/><g fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"><circle cx="256" cy="262" r="120"/><path d="M256 96v58M256 370v58M90 262h58M364 262h58"/></g><path d="M256 222l40 40-40 40-40-40z" fill="#fff"/></svg>Carnet tactique</a>`;
+else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Retour : ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
+else left=`<a class="brand" href="#accueil"><svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0f1923"/><path d="M0 400 512 330v182H0z" fill="#ff4655" opacity=".08"/><path d="M104 118 190 118 286 356 243 412Z" fill="#ff4655"/><path d="M408 118 322 118 268 252 311 322Z" fill="#ff4655"/><path d="M256 132 284 166 256 200 228 166Z" fill="#ece8e1"/></svg>Carnet tactique</a>`;
 hd.innerHTML=left+`<nav class="side g" aria-label="Sections">${TABS.map(([t,n])=>`<a href="#${t}" ${t===sec?'aria-current="page"':''}>${n}</a>`).join('')}</nav>`}
 function render(nav){const h=(location.hash||'#accueil').slice(1);let sec=h,html,aura='transparent';
 if(h.startsWith('agent-')&&byId[h.slice(6)]){sec='agents';const a=byId[h.slice(6)];html=vAgent(a);aura=HUE[a.id]+'70'}
 else if(h.startsWith('map-')&&mapById[h.slice(4)]){sec='maps';html=vMap(mapById[h.slice(4)])}
 else if(h==='quiz'&&Q){sec='session';html=vQuiz()}
 else if(h==='cartes'&&FC){sec='session';html=vCards()}
+else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}
 else if(h==='agents')html=vAgents();else if(h==='maps')html=vMaps();else if(h==='bases')html=vBases();
 else if(h==='reviser'||h==='quiz'||h==='cartes'){sec='reviser';html=vReviser()}
 else{sec='accueil';html=vHome()}
@@ -601,6 +758,7 @@ if(d.next!==undefined){Q.i++;Q.ans=null;if(Q.i>=Q.qs.length){S.quiz.push({c:Q.ca
 if(d.flip!==undefined){FC.flip=!FC.flip;render(false);return}
 if(d.k!==undefined){answerCard(d.k==='1');return}
 if(d.dl!==undefined){cacheImgs(t);return}
+if(d.jump){document.getElementById(d.jump)?.scrollIntoView({block:'start'});return}
 if(d.share){shareScore(d.share);return}
 if(d.export!==undefined){const code=enc(S);copyText(code).then(ok=>{document.getElementById('xfer').innerHTML=`<p class="small ${ok?'ok-msg':''}" style="margin:12px 0 0">${ok?'Code copié. Colle-le sur ton autre appareil, dans « Coller un code ».':'Copie ce code à la main :'}</p>${ok?'':`<textarea class="code" readonly>${esc(code)}</textarea>`}`});return}
 if(d.importshow!==undefined){document.getElementById('xfer').innerHTML=`<textarea class="code" id="code" placeholder="Colle ton code ici" aria-label="Code de progression"></textarea><button class="btn p" data-import>Importer et remplacer mes progrès</button><p class="small" id="xmsg" style="margin:10px 0 0"></p>`;document.getElementById('code').focus();return}
