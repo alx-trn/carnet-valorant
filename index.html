@@ -324,6 +324,16 @@ nav.tabs a svg,.side svg,.qtile .ic svg{stroke-linejoin:miter;stroke-linecap:squ
 .lurow{display:flex;gap:14px;align-items:flex-start}
 .lurow b{font-family:var(--head);font-size:19px}
 .where{display:flex;align-items:center;gap:6px;color:var(--redink);font-weight:600;margin:0 0 6px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+@media(max-width:520px){.vgrid{grid-template-columns:1fr 1fr}.vt{gap:8px;padding:6px 8px 6px 6px;min-height:54px}.vt .vp{display:none}.vth{width:46px;height:34px}.vth.ic{width:34px}.vtx b{font-size:14px}}
+.vt{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 10px 8px 8px;color:var(--ink);border:1px solid var(--line);background:var(--s2);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+.vt .av{flex:none}.vtx{flex:1;display:flex;flex-direction:column;min-width:0}.vtx b{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vtx .tiny{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp{flex:none;width:28px;height:28px;display:grid;place-items:center;background:var(--red);color:#fff;border-radius:50%}.vp svg{width:14px;height:14px;fill:currentColor;stroke:none}
+.vth{flex:none;width:56px;height:40px;position:relative;overflow:hidden;border-radius:3px;background:var(--s3)}.vth>svg,.vth>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vth.ic{width:40px;display:grid;place-items:center;color:var(--redink)}.vth.ic svg{position:static;width:20px;height:20px}
+@media(hover:hover){.vt:hover{border-color:var(--red)}}.vt:active{transform:scale(.98)}
+.vt.w{grid-column:1/-1}.vmore{margin-top:10px}.vmore summary{cursor:pointer;font-weight:600;font-size:14px;padding:10px 0;color:var(--redink);list-style:none}.vmore summary::-webkit-details-marker{display:none}.vmore summary::before{content:"+ "}.vmore[open] summary::before{content:"− "}
+.vh{margin:14px 0 4px;font-size:15px}
 .vls{display:flex;flex-wrap:wrap;gap:6px}.vl{padding:6px 10px;border:1px solid var(--line);color:var(--ink)}.vl .i{color:var(--red)}@media(hover:hover){.vl:hover{border-color:var(--red)}}.fh{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .fav .i{width:22px;height:22px}
 .fav[aria-pressed=true]{color:#f5c542}
@@ -839,7 +849,11 @@ const xhair=()=>`<div class="xh" aria-hidden="true"><svg viewBox="0 0 60 60"><g 
 
 /* ---------- Armes, plans, compositions, lineups ---------- */
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent('valorant '+q);
-const vlink=(q,t)=>`<a class="chip vl" href="${yt(q)}" target="_blank" rel="noopener">${ic('play',12)}${t}</a>`;
+const vtile=(q,th,t,sub,w)=>`<a class="vt g${w?' w':''}" href="${yt(q)}" target="_blank" rel="noopener">${th}<span class="vtx"><b>${t}</b><span class="tiny mute">${sub||'YouTube'}</span></span><span class="vp">${ic('play',16)}</span></a>`;
+const mth=m=>`<span class="vth">${mapPic(m,'listviewicon')}</span>`;
+const icth=k=>`<span class="vth ic">${ic(k,20)}</span>`;
+const vgrid=l=>`<div class="vgrid">${l.join('')}</div>`;
+const moreMaps=(l,n)=>l.length?`<details class="vmore"><summary>Autres maps (${n})</summary>${vgrid(l)}</details>`:'';
 const mapOrder=()=>[...M.filter(m=>m.pool),...M.filter(m=>!m.pool)];
 const wImg=u=>`${MEDIA}weapons/${u}/displayicon.png`;
 const nf=n=>n.toLocaleString('fr-FR').replace(/\s/g,' ');
@@ -858,16 +872,18 @@ if(!REMOTE||!MU[m.id])return `<div class="sec"><h2>Plan</h2></div><div class="g 
 return `<div class="sec"><h2>Plan</h2><button class="chip tgl" data-plan aria-pressed="${planHide}">${planHide?'Afficher les noms':'Mode entraînement'}</button></div>
 <div class="plan${planHide?' hide':''}"><img src="${mImg(m.id,'displayicon')}" alt="Plan de ${m.n}" loading="lazy" decoding="async">${P.map(([n,x,y])=>`<button class="pt${/^Spawn/.test(n)?' sp':''}" style="left:${x}%;top:${y}%" data-pt><span>${n}</span></button>`).join('')}</div>
 <p class="tiny mute" style="margin-top:8px">${planHide?'Touche un point pour voir son nom.':'Le Mode entraînement cache les noms : touche un point pour vérifier.'} Défenseurs et attaquants sont indiqués par leur spawn.</p>`}
-function mapVids(m){const ag=A.filter(a=>LINEUPS[a.id]);return `<div class="sec"><h2>Vidéos de lineups</h2></div><div class="g pad"><p class="tiny mute" style="margin:0 0 8px">Recherches YouTube pour ${m.n} (connexion requise).</p><div class="vls">${vlink('lineups '+m.n,'Tous les agents')}${vlink(m.n+' guide attaque défense','Guide de la map')}${ag.map(a=>vlink(a.n+' lineups '+m.n,a.n)).join('')}</div></div>`}
+function mapVids(m){const fv=favs(),cp=(COMPS[m.id]||[[]])[0];const ag=A.filter(a=>LINEUPS[a.id]);const top=ag.filter(a=>fv.includes(a.id)||cp.includes(a.id)).sort((x,y)=>fv.includes(y.id)-fv.includes(x.id)),rest=ag.filter(a=>!top.includes(a));
+const vt=a=>vtile(a.n+' lineups '+m.n,avatar(a,40),a.n,fv.includes(a.id)?'★ Mon agent':cp.includes(a.id)?'Conseillé':R[a.r].n);
+return `<div class="sec"><h2>Vidéos de lineups</h2></div><div class="g pad"><p class="tiny mute" style="margin:0 0 10px">Touche un agent : YouTube s'ouvre avec ses lineups sur ${m.n}. Connexion requise.</p>${vgrid([vtile('lineups '+m.n,icth('agents'),'Tous les agents','Lineups '+m.n,1),vtile(m.n+' guide attaque défense',icth('book'),'Guide de la map','Attaque et défense',1),...top.map(vt)])}${rest.length?`<details class="vmore"><summary>Autres agents (${rest.length})</summary>${vgrid(rest.map(vt))}</details>`:''}</div>`}
 function comp(m){const c=COMPS[m.id];if(!c)return '';const [ids,why,alt]=c;
 return `<div class="sec"><h2>Composition conseillée</h2></div><div class="g pad"><div class="comp">${ids.map(id=>{const a=byId[id];return a?`<a href="#agent-${id}" class="cm">${avatar(a,58)}<b>${a.n}</b><span class="tiny mute">${R[a.r].n}</span></a>`:''}).join('')}</div><p class="small" style="margin:12px 0 4px">${why}</p><p class="tiny mute" style="margin:0">Alternative : ${alt}</p></div>`}
 function lineupBox(a){const L=LINEUPS[a.id];if(!L)return '';const ab=L[0].map(k=>a.ab.find(b=>b[0]===k)).filter(Boolean);
-return `<div class="g pad lu"><h3>${ic('cross',20)}Lineups</h3><div class="row" style="margin:8px 0">${ab.map(b=>`<span class="chip">${b[0]} · ${b[1]}</span>`).join('')}</div><p class="small" style="margin:0">${L[1]}</p><p class="tiny mute" style="margin:12px 0 6px">Vidéos de lineups ${a.n} par map (YouTube, connexion requise) :</p><div class="vls">${vlink(a.n+' lineups','Toutes les maps')}${mapOrder().map(m=>vlink(a.n+' lineups '+m.n,m.n+(m.pool?' ★':''))).join('')}</div><a class="tiny" href="#lineups" style="display:inline-block;margin-top:10px;color:var(--redink);font-weight:600">Comment apprendre un lineup</a></div>`}
+return `<div class="g pad lu"><h3>${ic('cross',20)}Lineups</h3><div class="row" style="margin:8px 0">${ab.map(b=>`<span class="chip">${b[0]} · ${b[1]}</span>`).join('')}</div><p class="small" style="margin:0">${L[1]}</p><h4 class="vh">Vidéos de lineups par map</h4><p class="tiny mute" style="margin:0 0 10px">Touche une map : YouTube s'ouvre avec les lineups de ${a.n} sur cette map. Connexion requise.</p>${vgrid([vtile(a.n+' lineups',icth('maps'),'Toutes les maps','Les meilleurs lineups',1),...M.filter(m=>m.pool).map(m=>vtile(a.n+' lineups '+m.n,mth(m),m.n,'Classé'))])}${moreMaps(M.filter(m=>!m.pool).map(m=>vtile(a.n+' lineups '+m.n,mth(m),m.n)),M.filter(m=>!m.pool).length)}<a class="tiny" href="#lineups" style="display:inline-block;margin-top:10px;color:var(--redink);font-weight:600">Comment apprendre un lineup</a></div>`}
 function vLineups(){const ag=A.filter(a=>LINEUPS[a.id]);return `<div class="pagehead"><h1>Lineups</h1></div><p class="mute">Lancer une capacité au même endroit à chaque fois, sans te montrer.</p>
 <div class="qgrid" style="margin-top:14px">${LINEUP_INTRO.map(([t,d])=>`<div class="g pad"><h3>${t}</h3><p class="small" style="margin:0">${d}</p></div>`).join('')}</div>
 <div class="sec"><h2>Agents à lineups</h2><span class="mute small">${ag.length} agents</span></div>
 <div class="lus">${ag.map(a=>`<a class="g pad lurow" href="#agent-${a.id}">${avatar(a,48)}<div><b>${a.n}</b><div class="row" style="margin:4px 0">${LINEUPS[a.id][0].map(k=>{const b=a.ab.find(x=>x[0]===k);return b?`<span class="chip">${k} · ${b[1]}</span>`:''}).join('')}</div><p class="small" style="margin:0">${LINEUPS[a.id][1]}</p></div></a>`).join('')}</div>
-<div class="sec"><h2>Vidéos par map</h2></div><div class="g pad"><p class="tiny mute" style="margin:0 0 8px">Tous les lineups d'une map en vidéo (YouTube). Pour un agent précis, ouvre sa fiche.</p><div class="vls">${mapOrder().map(m=>vlink('lineups '+m.n,m.n+(m.pool?' ★':''))).join('')}${vlink('lineups guide beginner','Débuter')}</div><p class="tiny mute" style="margin:8px 0 0">★ = map du pool compétitif.</p></div>`}
+<div class="sec"><h2>Vidéos par map</h2></div><div class="g pad"><p class="tiny mute" style="margin:0 0 8px">Tous les lineups d'une map en vidéo (YouTube). Pour un agent précis, ouvre sa fiche.</p>${vgrid([vtile('lineups guide beginner',icth('play'),'Débuter','Bases des lineups',1),...M.filter(m=>m.pool).map(m=>vtile('lineups '+m.n,mth(m),m.n,'Classé'))])}${moreMaps(M.filter(m=>!m.pool).map(m=>vtile('lineups '+m.n,mth(m),m.n)),M.filter(m=>!m.pool).length)}</div>`}
 function vSettings(){return `<div class="pagehead"><h1>Paramètres du jeu</h1></div>
 <div class="g pad key-note"><h3>C'est quoi ?</h3><p style="margin:0" class="small">Ce sont les réglages du menu <b>Paramètres</b> de Valorant (la roue dentée en haut à droite, ou Échap en partie). Ils ne changent rien à cette app : ils rendent le jeu plus fluide et plus lisible. Pour chaque réglage : ce que c'est, où le trouver et quoi mettre. Ce sont des conseils de départ, adapte-les à ton ressenti.</p></div>
 <div class="jumps" role="group" aria-label="Aller à">${SETS.map(([n],i)=>`<button class="chip" data-jump="set-${i}">${n}</button>`).join('')}</div>
