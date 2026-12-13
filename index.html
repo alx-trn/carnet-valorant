@@ -818,7 +818,6 @@ const GUIDES=[
 ['objectif','Objectif de rang','Choisis ton rang visé et suis ta progression','rank','Progresser',1],
 ['recul','Guide du recul','Comment tirer avec chaque arme : tap, rafale, spray','aim','Jouer',0],
 ['lineups','Lineups','Placer ses capacités au bon endroit, avec des vidéos','cross','Progresser',0],
-['routine','Routine d\'entraînement','Un programme sur 7 jours avec des cases à cocher','cal','Progresser',1],
 ['modes','Modes de jeu','Classé, non classé, Vélocité… et comment progresser dans chacun','mode','Progresser',0],
 ['rangs','Rangs et classé','Les 9 rangs, les RR et avec qui tu peux jouer','rank','Progresser',0],
 ['reglages','Paramètres du jeu','Les réglages du jeu expliqués simplement : quoi mettre et où','gear','Progresser',1],
@@ -907,14 +906,6 @@ D:[["Entrer en premier sur le site avec tes capacités, pour faire de la place."
 I:[["Donner l'info avant l'entrée : drone, flèche, chien…","Aveugler ou étourdir les ennemis pour ton duelliste.","Annoncer à voix haute ce que tes capacités révèlent."],["Repérer d'où vient l'attaque avec ton info.","Garder des capacités pour la reprise du site.","Aider le site attaqué dès que l'info tombe."]],
 C:[["Fumer les positions de défense pour que l'équipe entre en sécurité.","Couper les lignes de vue au bon moment (pas trop tôt).","Après le plant, bloquer les entrées des défenseurs."],["Ralentir l'entrée adverse avec une fumée sur leur passage.","Garder des fumées pour la reprise.","Rester en vie : sans toi, l'équipe n'a plus de fumées."]],
 S:[["Surveiller ton flanc (arrière) avec tes pièges.","Protéger le Spike après le plant.","Jouer plus lentement : ta force, c'est l'info passive."],["Tenir un site seul grâce à tes pièges et gadgets.","Prévenir l'équipe dès qu'un piège se déclenche.","Récupérer tes gadgets si le round tourne mal (pour le suivant)."]]};
-const ROUTINE=[
-['Lundi','Visée',['Entraînement : 5 min de bots en Difficile','Combat à mort : 1 partie, tête uniquement','Revoir les callouts d\'une map dans l\'app']],
-['Mardi','Agent principal',['Entraînement : tester toutes les capacités de ton agent','Non classé ou Vélocité : 1 partie avec cet agent','Quiz de ton agent dans l\'app']],
-['Mercredi','Maps',['Partie personnalisée : faire le tour d\'une map seul','Apprendre 2 lineups sur cette map','Mode entraînement du plan de la map dans l\'app']],
-['Jeudi','Duels',['Escarmouche ou Combat à mort par équipe : 1 partie','Travailler l\'arrêt avant de tirer (counter-strafe)','Quiz des armes dans l\'app']],
-['Vendredi','Classé',['Échauffement 10 min (Entraînement + Combat à mort)','2 parties classées maximum','Noter une erreur à corriger pour la prochaine fois']],
-['Samedi','Équipe',['Jouer avec des amis : annoncer chaque info','Essayer un duo d\'agents de l\'app','Révision du jour dans l\'app']],
-['Dimanche','Repos actif',['Regarder une vidéo de lineups ou un match pro','Révision du jour dans l\'app','Faire le point sur ta semaine']]];
 const PATCHS=[
 ['13.11','1er déc. 2026',["Warden renforcé : il tire plus vite et traverse mieux les murs.","PC : à partir d'Ascendant, TPM 2.0 et Secure Boot sont obligatoires (depuis le 11 décembre). Cela s'étendra à d'autres rangs début 2027."]],
 ['13.10','10 nov. 2026',["Caméra de Cypher, tourelle de Killjoy et Arc Rose de Vyse : délai après destruction réduit de 60 à 45 s.","Orbe de soin de Sage plus facile à viser.","Marque-pages dans les replays, mode Gauntlet: Glitched jouable jusqu'à 5."]],
@@ -923,7 +914,7 @@ const PATCHS=[
 ['13.06','22 sept. 2026',["Nouvelle arme : le Warden (2 900 crédits), fusil avec lunette ×2.","Maîtrise d'agent, score de performance et historique des rangs atteints."]]];
 const PATCH_NEXT="Annoncé pour 2027 (patch 14.00) : Competitive Flex et des changements pour les joueurs Radiant.";
 
-/* ---------- Ultimes, duos, rôles, routine, patchs, favoris ---------- */
+/* ---------- Ultimes, duos, rôles, patchs, favoris ---------- */
 function vUlts(){const l=[...A].sort((a,b)=>(ULT[a.id]||0)-(ULT[b.id]||0)||a.n.localeCompare(b.n));
 return `<div class="pagehead"><h1>Points d'ultime</h1></div><p class="mute">Combien de points il faut pour lancer l'ultime de chaque agent.</p>
 <div class="g pad"><h3>Comment gagner des points</h3><div class="row" style="margin-top:8px">${ULTSRC.map(([a,b])=>`<span class="chip">${a} · ${b}</span>`).join('')}</div></div>
@@ -934,11 +925,6 @@ function vDuos(){const av=id=>byId[id]?avatar(byId[id],48):'';return `<div class
 <p class="tiny mute foot">Le couteau de KAY/O (ZERO/point) empêche n'importe quel agent touché d'utiliser ses capacités pendant quelques secondes.</p>`}
 function vRolePlay(){return `<div class="pagehead"><h1>Ton rôle en partie</h1></div><p class="mute">Ce que tu dois faire concrètement selon ton rôle, en attaque et en défense.</p>
 ${Object.entries(R).map(([k,r])=>`<section class="g pad rp"><div class="row">${rg(k,42)}<div><h2 style="margin:0">${r.n}</h2><p class="small mute" style="margin:2px 0 0">${A.filter(a=>a.r===k).map(a=>a.n).join(', ')}</p></div></div><div class="rp2"><div><h3>${ic('play',16)}En attaque</h3><ul class="tips">${ROLEPLAY[k][0].map(t=>`<li>${t}</li>`).join('')}</ul></div><div><h3>${ic('rank',16)}En défense</h3><ul class="tips">${ROLEPLAY[k][1].map(t=>`<li>${t}</li>`).join('')}</ul></div></div></section>`).join('')}`}
-function vRoutine(){S.rt=S.rt||{};const all=ROUTINE.flatMap((d,i)=>d[2].map((_,j)=>i+'-'+j));const done=all.filter(k=>S.rt[k]).length;const td=(new Date().getDay()+6)%7;
-return `<div class="pagehead"><h1>Routine d'entraînement</h1></div><p class="mute">Un programme sur 7 jours. Coche ce que tu as fait : tes cases sont gardées sur l'appareil.</p>
-<div class="g pad" style="display:flex;align-items:center;gap:14px">${ring(Math.round(100*done/all.length),64)}<div><b>${done} / ${all.length} faits cette semaine</b><div class="small mute">Aujourd'hui : ${ROUTINE[td][0]} · ${ROUTINE[td][1]}</div></div></div>
-<div class="days">${ROUTINE.map(([d,th,ts],i)=>`<section class="g pad day${i===td?' now':''}"><h3>${d} <span class="chip">${th}</span>${i===td?'<span class="chip red">Aujourd\'hui</span>':''}</h3>${ts.map((t,j)=>{const k=i+'-'+j;return `<button class="chk" data-rt="${k}" aria-pressed="${!!S.rt[k]}"><span class="bx">${ic('check',14)}</span>${t}</button>`}).join('')}</section>`).join('')}</div>
-<div class="two" style="max-width:560px"><button class="btn s g" data-rtreset>${ic('swap')}Recommencer la semaine</button><a class="btn s g" href="#modes">${ic('mode')}Modes de jeu</a></div>`}
 function vPatchs(){return `<div class="pagehead"><h1>Derniers patchs</h1></div><p class="mute">Ce qui a changé récemment dans Valorant, en résumé. Données de l'app à jour au patch ${PATCHS[0][0]}.</p>
 ${PATCHS.map(([v,d,l],i)=>`<section class="g pad patch${i?'':' now'}"><h3>Patch ${v} <span class="chip">${d}</span>${i?'':'<span class="chip red">Actuel</span>'}</h3><ul class="tips">${l.map(t=>`<li>${t}</li>`).join('')}</ul></section>`).join('')}
 <p class="small mute foot">${PATCH_NEXT}</p>`}
@@ -1048,7 +1034,7 @@ function toast(m){let t=document.getElementById('toast');if(!t){t=document.creat
 /* ---------- Rendu ---------- */
 function header(sec,h){let left;
 if(sec==='session'){left=`<button class="ib g" data-close aria-label="Fermer la session">${ic('close')}</button><span class="hdtitle">${Q&&h==='quiz'?'Quiz · '+esc(catName(Q.cat)):FC?(FC.k==='mix'?'Révision du jour':DECKS[FC.k].n):''}</span>`}
-else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups|ultimes|duos|roles|routine|patchs|suivi|recul|objectif)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Retour : ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
+else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups|ultimes|duos|roles|patchs|suivi|recul|objectif)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Retour : ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
 else left=`<a class="brand" href="#accueil"><svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0f1923"/><path d="M0 400 512 330v182H0z" fill="#ff4655" opacity=".08"/><path d="M104 118 190 118 286 356 243 412Z" fill="#ff4655"/><path d="M408 118 322 118 268 252 311 322Z" fill="#ff4655"/><path d="M256 132 284 166 256 200 228 166Z" fill="#ece8e1"/></svg>Carnet tactique</a>`;
 hd.innerHTML=left+`<nav class="side g" aria-label="Sections">${TABS.map(([t,n])=>`<a href="#${t}" ${t===sec?'aria-current="page"':''}>${n}</a>`).join('')}</nav><a class="lang" href="en.html${location.hash}" hreflang="en" lang="en" aria-label="English version">EN</a>`}
 function render(nav){const h=(location.hash||'#accueil').slice(1);let sec=h,html,aura='transparent';
@@ -1056,7 +1042,7 @@ if(h.startsWith('agent-')&&byId[h.slice(6)]){sec='agents';const a=byId[h.slice(6
 else if(h.startsWith('map-')&&mapById[h.slice(4)]){sec='maps';html=vMap(mapById[h.slice(4)])}
 else if(h==='quiz'&&Q){sec='session';html=vQuiz()}
 else if(h==='cartes'&&FC){sec='session';html=vCards()}
-else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='suivi'){sec='bases';html=vTracker()}else if(h==='recul'){sec='bases';html=vWeapons()}else if(h==='objectif'){sec='bases';html=vGoal()}else if(h==='ultimes'){sec='bases';html=vUlts()}else if(h==='duos'){sec='bases';html=vDuos()}else if(h==='roles'){sec='bases';html=vRolePlay()}else if(h==='routine'){sec='bases';html=vRoutine()}else if(h==='patchs'){sec='bases';html=vPatchs()}else if(h==='lineups'){sec='bases';html=vLineups()}
+else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='suivi'){sec='bases';html=vTracker()}else if(h==='recul'){sec='bases';html=vWeapons()}else if(h==='objectif'){sec='bases';html=vGoal()}else if(h==='ultimes'){sec='bases';html=vUlts()}else if(h==='duos'){sec='bases';html=vDuos()}else if(h==='roles'){sec='bases';html=vRolePlay()}else if(h==='patchs'){sec='bases';html=vPatchs()}else if(h==='lineups'){sec='bases';html=vLineups()}
 else if(h==='agents')html=vAgents();else if(h==='maps')html=vMaps();else if(h==='bases')html=vBases();
 else if(h==='reviser'||h==='quiz'||h==='cartes'){sec='reviser';html=vReviser()}
 else{sec='accueil';html=vHome()}
@@ -1091,8 +1077,6 @@ if(d.dl!==undefined){cacheImgs(t);return}
 if(d.plan!==undefined){planHide=!planHide;const y=scrollY;render(false);scrollTo(0,y);return}
 if(d.pt!==undefined){t.classList.toggle('on');return}
 if(d.fav){S.fav=favs();const i=S.fav.indexOf(d.fav);i<0?S.fav.push(d.fav):S.fav.splice(i,1);save();t.setAttribute('aria-pressed',i<0);toast(i<0?'Ajouté à Mes agents':'Retiré de Mes agents');return}
-if(d.rt){S.rt=S.rt||{};S.rt[d.rt]=!S.rt[d.rt];if(!S.rt[d.rt])delete S.rt[d.rt];save();const y=scrollY;render(false);scrollTo(0,y);return}
-if(d.rtreset!==undefined){S.rt={};save();render(false);return}
 if(d.res){GF.r=d.res;app.querySelectorAll('[data-res]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
 if(d.goalsave!==undefined){const c=+document.getElementById('o-c').value,tg=+document.getElementById('o-t').value,rv=document.getElementById('o-r').value.trim(),r=rv===''?0:Math.round(+rv);const er=document.getElementById('o-err');
 if(isNaN(r)||r<0||r>99){er.textContent='Les RR vont de 0 à 99.';return}if(tg<=c){er.textContent='Choisis un rang visé au-dessus de ton rang actuel.';return}

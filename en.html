@@ -818,7 +818,6 @@ const GUIDES=[
 ['objectif','Rank goal','Pick your target rank and track your progress','rank','Improve',1],
 ['recul','Recoil guide','How to shoot each weapon: tap, burst, spray','aim','Play',0],
 ['lineups','Lineups','Placing abilities in the right spot, with videos','cross','Improve',0],
-['routine','Training routine','A 7-day program with checkboxes','cal','Improve',1],
 ['modes','Game modes','Ranked, unrated, Swiftplay… and how to improve in each','mode','Improve',0],
 ['rangs','Ranks and ranked','The 9 ranks, RR and who you can play with','rank','Improve',0],
 ['reglages','Game settings','Game settings explained simply: what to set and where','gear','Improve',1],
@@ -907,14 +906,6 @@ D:[["Enter the site first with your abilities to create space.","Look for the fi
 I:[["Give info before the entry: drone, arrow, dog…","Blind or stun enemies for your duelist.","Call out loud what your abilities reveal."],["Spot where the attack is coming from with your info.","Keep abilities for the retake.","Help the attacked site as soon as info comes in."]],
 C:[["Smoke defensive positions so the team can enter safely.","Cut sightlines at the right time (not too early).","After the plant, block the defenders’ entries."],["Slow the enemy entry with a smoke on their path.","Keep smokes for the retake.","Stay alive: without you, the team has no smokes."]],
 S:[["Watch your flank (behind) with your traps.","Protect the Spike after the plant.","Play slower: your strength is passive info."],["Hold a site alone thanks to your traps and gadgets.","Warn the team as soon as a trap triggers.","Pick up your gadgets if the round goes badly (for the next one)."]]};
-const ROUTINE=[
-['Monday','Aim',['Range: 5 min of bots on Hard','Deathmatch: 1 game, headshots only','Review a map’s callouts in the app']],
-['Tuesday','Agent principal',['Range: test all your agent’s abilities','Unrated or Swiftplay: 1 game with this agent','Your agent’s quiz in the app']],
-['Wednesday','Maps',['Custom game: walk around a map alone','Learn 2 lineups on this map','Map plan training mode in the app']],
-['Thursday','Duels',['Skirmish or Team Deathmatch: 1 game','Work on stopping before you shoot (counter-strafe)','Weapons quiz in the app']],
-['Friday','Ranked',['10 min warm-up (Range + Deathmatch)','2 ranked games max','Write down one mistake to fix next time']],
-['Saturday','Team',['Play with friends: call out every piece of info','Try an agent duo from the app','Daily review in the app']],
-['Sunday','Active rest',['Watch a lineup video or a pro match','Daily review in the app','Review your week']]];
 const PATCHS=[
 ['13.11','Dec 1, 2026',["Warden buffed: it fires faster and penetrates walls better.","PC: from Ascendant up, TPM 2.0 and Secure Boot are required (since December 11). This will extend to more ranks in early 2027."]],
 ['13.10','10 nov. 2026',["Cypher’s camera, Killjoy’s turret and Vyse’s Arc Rose: cooldown after destruction cut from 60 to 45 s.","Sage’s healing orb is easier to aim.","Replay bookmarks, Gauntlet: Glitched playable with up to 5."]],
@@ -923,7 +914,7 @@ const PATCHS=[
 ['13.06','22 sept. 2026',["New weapon: the Warden (2,900 credits), a 2× scoped rifle.","Agent mastery, performance score and rank history."]]];
 const PATCH_NEXT="Announced for 2027 (patch 14.00): Competitive Flex and changes for Radiant players.";
 
-/* ---------- Ultimes, duos, rôles, routine, patchs, favoris ---------- */
+/* ---------- Ultimes, duos, rôles, patchs, favoris ---------- */
 function vUlts(){const l=[...A].sort((a,b)=>(ULT[a.id]||0)-(ULT[b.id]||0)||a.n.localeCompare(b.n));
 return `<div class="pagehead"><h1>Ult points</h1></div><p class="mute">How many points each agent needs to cast their ultimate.</p>
 <div class="g pad"><h3>How to earn points</h3><div class="row" style="margin-top:8px">${ULTSRC.map(([a,b])=>`<span class="chip">${a} · ${b}</span>`).join('')}</div></div>
@@ -934,11 +925,6 @@ function vDuos(){const av=id=>byId[id]?avatar(byId[id],48):'';return `<div class
 <p class="tiny mute foot">KAY/O’s knife (ZERO/point) stops any agent hit from using abilities for a few seconds.</p>`}
 function vRolePlay(){return `<div class="pagehead"><h1>Your role in a game</h1></div><p class="mute">What you should actually do for your role, on attack and on defense.</p>
 ${Object.entries(R).map(([k,r])=>`<section class="g pad rp"><div class="row">${rg(k,42)}<div><h2 style="margin:0">${r.n}</h2><p class="small mute" style="margin:2px 0 0">${A.filter(a=>a.r===k).map(a=>a.n).join(', ')}</p></div></div><div class="rp2"><div><h3>${ic('play',16)}On attack</h3><ul class="tips">${ROLEPLAY[k][0].map(t=>`<li>${t}</li>`).join('')}</ul></div><div><h3>${ic('rank',16)}On defense</h3><ul class="tips">${ROLEPLAY[k][1].map(t=>`<li>${t}</li>`).join('')}</ul></div></div></section>`).join('')}`}
-function vRoutine(){S.rt=S.rt||{};const all=ROUTINE.flatMap((d,i)=>d[2].map((_,j)=>i+'-'+j));const done=all.filter(k=>S.rt[k]).length;const td=(new Date().getDay()+6)%7;
-return `<div class="pagehead"><h1>Training routine</h1></div><p class="mute">A 7-day program. Check off what you’ve done: your boxes are saved on the device.</p>
-<div class="g pad" style="display:flex;align-items:center;gap:14px">${ring(Math.round(100*done/all.length),64)}<div><b>${done} / ${all.length} done this week</b><div class="small mute">Today: ${ROUTINE[td][0]} · ${ROUTINE[td][1]}</div></div></div>
-<div class="days">${ROUTINE.map(([d,th,ts],i)=>`<section class="g pad day${i===td?' now':''}"><h3>${d} <span class="chip">${th}</span>${i===td?'<span class="chip red">Today</span>':''}</h3>${ts.map((t,j)=>{const k=i+'-'+j;return `<button class="chk" data-rt="${k}" aria-pressed="${!!S.rt[k]}"><span class="bx">${ic('check',14)}</span>${t}</button>`}).join('')}</section>`).join('')}</div>
-<div class="two" style="max-width:560px"><button class="btn s g" data-rtreset>${ic('swap')}Restart the week</button><a class="btn s g" href="#modes">${ic('mode')}Game modes</a></div>`}
 function vPatchs(){return `<div class="pagehead"><h1>Latest patches</h1></div><p class="mute">What changed recently in Valorant, in short. App data up to date as of patch ${PATCHS[0][0]}.</p>
 ${PATCHS.map(([v,d,l],i)=>`<section class="g pad patch${i?'':' now'}"><h3>Patch ${v} <span class="chip">${d}</span>${i?'':'<span class="chip red">Current</span>'}</h3><ul class="tips">${l.map(t=>`<li>${t}</li>`).join('')}</ul></section>`).join('')}
 <p class="small mute foot">${PATCH_NEXT}</p>`}
@@ -1048,7 +1034,7 @@ function toast(m){let t=document.getElementById('toast');if(!t){t=document.creat
 /* ---------- Rendu ---------- */
 function header(sec,h){let left;
 if(sec==='session'){left=`<button class="ib g" data-close aria-label="End session">${ic('close')}</button><span class="hdtitle">${Q&&h==='quiz'?'Quiz · '+esc(catName(Q.cat)):FC?(FC.k==='mix'?'Daily review':DECKS[FC.k].n):''}</span>`}
-else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups|ultimes|duos|roles|routine|patchs|suivi|recul|objectif)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Back: ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
+else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups|ultimes|duos|roles|patchs|suivi|recul|objectif)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Back: ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
 else left=`<a class="brand" href="#accueil"><svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0f1923"/><path d="M0 400 512 330v182H0z" fill="#ff4655" opacity=".08"/><path d="M104 118 190 118 286 356 243 412Z" fill="#ff4655"/><path d="M408 118 322 118 268 252 311 322Z" fill="#ff4655"/><path d="M256 132 284 166 256 200 228 166Z" fill="#ece8e1"/></svg>Tactical Notebook</a>`;
 hd.innerHTML=left+`<nav class="side g" aria-label="Sections">${TABS.map(([t,n])=>`<a href="#${t}" ${t===sec?'aria-current="page"':''}>${n}</a>`).join('')}</nav><a class="lang" href="index.html${location.hash}" hreflang="fr" lang="fr" aria-label="Version française">FR</a>`}
 function render(nav){const h=(location.hash||'#accueil').slice(1);let sec=h,html,aura='transparent';
@@ -1056,7 +1042,7 @@ if(h.startsWith('agent-')&&byId[h.slice(6)]){sec='agents';const a=byId[h.slice(6
 else if(h.startsWith('map-')&&mapById[h.slice(4)]){sec='maps';html=vMap(mapById[h.slice(4)])}
 else if(h==='quiz'&&Q){sec='session';html=vQuiz()}
 else if(h==='cartes'&&FC){sec='session';html=vCards()}
-else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='suivi'){sec='bases';html=vTracker()}else if(h==='recul'){sec='bases';html=vWeapons()}else if(h==='objectif'){sec='bases';html=vGoal()}else if(h==='ultimes'){sec='bases';html=vUlts()}else if(h==='duos'){sec='bases';html=vDuos()}else if(h==='roles'){sec='bases';html=vRolePlay()}else if(h==='routine'){sec='bases';html=vRoutine()}else if(h==='patchs'){sec='bases';html=vPatchs()}else if(h==='lineups'){sec='bases';html=vLineups()}
+else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='suivi'){sec='bases';html=vTracker()}else if(h==='recul'){sec='bases';html=vWeapons()}else if(h==='objectif'){sec='bases';html=vGoal()}else if(h==='ultimes'){sec='bases';html=vUlts()}else if(h==='duos'){sec='bases';html=vDuos()}else if(h==='roles'){sec='bases';html=vRolePlay()}else if(h==='patchs'){sec='bases';html=vPatchs()}else if(h==='lineups'){sec='bases';html=vLineups()}
 else if(h==='agents')html=vAgents();else if(h==='maps')html=vMaps();else if(h==='bases')html=vBases();
 else if(h==='reviser'||h==='quiz'||h==='cartes'){sec='reviser';html=vReviser()}
 else{sec='accueil';html=vHome()}
@@ -1091,8 +1077,6 @@ if(d.dl!==undefined){cacheImgs(t);return}
 if(d.plan!==undefined){planHide=!planHide;const y=scrollY;render(false);scrollTo(0,y);return}
 if(d.pt!==undefined){t.classList.toggle('on');return}
 if(d.fav){S.fav=favs();const i=S.fav.indexOf(d.fav);i<0?S.fav.push(d.fav):S.fav.splice(i,1);save();t.setAttribute('aria-pressed',i<0);toast(i<0?'Added to My agents':'Removed from My agents');return}
-if(d.rt){S.rt=S.rt||{};S.rt[d.rt]=!S.rt[d.rt];if(!S.rt[d.rt])delete S.rt[d.rt];save();const y=scrollY;render(false);scrollTo(0,y);return}
-if(d.rtreset!==undefined){S.rt={};save();render(false);return}
 if(d.res){GF.r=d.res;app.querySelectorAll('[data-res]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
 if(d.goalsave!==undefined){const c=+document.getElementById('o-c').value,tg=+document.getElementById('o-t').value,rv=document.getElementById('o-r').value.trim(),r=rv===''?0:Math.round(+rv);const er=document.getElementById('o-err');
 if(isNaN(r)||r<0||r>99){er.textContent='RR goes from 0 to 99.';return}if(tg<=c){er.textContent='Pick a target rank above your current rank.';return}
