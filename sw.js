@@ -1,0 +1,15 @@
+const V='carnet-v3',IMG='carnet-img';
+const CORE=['./','index.html','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==IMG).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const cacheFirst=(r,name)=>caches.match(r.url,{ignoreVary:true}).then(m=>m||fetch(r).then(res=>{if(res.ok||res.type==='opaque'){const cp=res.clone();caches.open(name).then(c=>c.put(r.url,cp))}return res}));
+self.addEventListener('fetch',e=>{
+  const r=e.request;if(r.method!=='GET')return;
+  const u=new URL(r.url);
+  if(u.origin===location.origin){
+    if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put('index.html',cp));return res}).catch(()=>caches.match('index.html')));return}
+    e.respondWith(caches.match(r).then(m=>m||fetch(r)));return;
+  }
+  if(u.hostname==='media.valorant-api.com'){e.respondWith(cacheFirst(r,IMG));return}
+  if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(cacheFirst(r,V))}
+});

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carnet tactique Valorant</title>
+<meta name="claude:search" content="Application d'apprentissage hors ligne pour Valorant : fiches des 30 agents avec rôles et capacités, fiches des 13 maps avec sites et callouts, notions de base sur l'économie et le vocabulaire. On révise avec des quiz et des flashcards à répétition espacée, sur iPhone comme sur ordinateur. Interface en verre dépoli façon Liquid Glass, avec des décors illustrés pour chaque map et des emblèmes originaux pour chaque agent.">
+<meta name="theme-color" content="#0b1118">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Carnet Valo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ebe8e2,#0b1118);--ink:light-dark(#10161d,#eef0f3);--mute:light-dark(#4a5560,#a3afbb);
+--glass:light-dark(rgba(255,255,255,.55),rgba(24,34,46,.5));--glass2:light-dark(rgba(255,255,255,.75),rgba(40,54,70,.6));
+--gline:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.14));--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22));
+--shadow:light-dark(0 10px 30px rgba(40,30,20,.12),0 12px 36px rgba(0,0,0,.35));
+--red:#ff4655;--redink:light-dark(#c8102e,#ff6b77);--ok:light-dark(#0b7a55,#3ddc97);--ko:light-dark(#c8102e,#ff6b77);
+--D:#ff4655;--I:light-dark(#0f8f84,#2ec4b6);--C:light-dark(#6b55e0,#9d8cff);--S:light-dark(#2563d9,#5b9bff);
+--aura:rgba(255,70,85,.0);--head:"Chakra Petch",system-ui,sans-serif;--nav:66px;--blur:blur(22px) saturate(180%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:var(--bg)}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(60vmax 60vmax at 110% 0%,var(--aura),transparent 60%),
+ radial-gradient(50vmax 50vmax at 0% 0%,light-dark(rgba(255,70,85,.22),rgba(255,70,85,.28)),transparent 60%),
+ radial-gradient(55vmax 55vmax at 100% 45%,light-dark(rgba(46,196,182,.2),rgba(46,196,182,.18)),transparent 60%),
+ radial-gradient(60vmax 60vmax at 20% 100%,light-dark(rgba(91,155,255,.2),rgba(91,155,255,.2)),transparent 60%),var(--bg);transition:background .6s}
+h1,h2,h3{font-family:var(--head);line-height:1.06;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,4vw,34px)}h3{font-size:20px}
+p{margin:0 0 .8em}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:var(--redink)}
+/* verre */
+.card,.top,nav.tabs,.chips button,.btn.alt,.opts button,input[type=search],.face,.pill{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 light-dark(rgba(0,0,0,.04),rgba(255,255,255,.04)),var(--shadow)}
+.card{border-radius:22px;padding:16px;position:relative;overflow:hidden;isolation:isolate}
+.card::before,.face::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(140deg,light-dark(rgba(255,255,255,.7),rgba(255,255,255,.12)) 0%,transparent 38%,transparent 70%,light-dark(rgba(255,255,255,.35),rgba(255,255,255,.05)) 100%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:light-dark(rgba(255,255,255,.88),rgba(24,34,46,.92))}}
+@media(prefers-reduced-transparency:reduce){:root{--glass:light-dark(#fbfaf7,#18222e);--blur:none}}
+.top{position:sticky;top:0;z-index:5;border-width:0 0 1px;border-radius:0;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.top div{max-width:1240px;margin:auto;display:flex;align-items:center;gap:12px;height:58px}
+.brand{font-family:var(--head);font-weight:700;font-size:20px;text-decoration:none;color:var(--ink);display:flex;gap:10px;align-items:center;margin-inline-end:auto}
+.brand i{width:28px;height:28px;background:linear-gradient(135deg,#ff7a85,#e0283a);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.side a{display:none}
+nav.tabs{position:fixed;z-index:6;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));border-radius:30px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px;max-width:560px;margin:auto}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:54px;border-radius:24px;font-size:11px;font-weight:500;text-decoration:none;color:var(--mute);transition:background .25s,color .25s}
+nav.tabs a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a[aria-current]{color:var(--redink);background:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.12));box-shadow:inset 0 1px 0 var(--hi)}
+main{max-width:1240px;margin:auto;padding:20px max(16px,env(safe-area-inset-right)) calc(var(--nav) + 40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+@media(min-width:900px){nav.tabs{display:none}.side{display:flex;gap:4px}
+ .side a{display:block;padding:9px 16px;text-decoration:none;color:var(--mute);font-weight:500;border-radius:99px}
+ .side a[aria-current]{color:var(--ink);background:var(--glass2);box-shadow:inset 0 1px 0 var(--hi)}
+ main{padding-bottom:56px}}
+/* hero */
+.hero{position:relative;margin:-20px calc(50% - 50vw) 22px;min-height:clamp(440px,64vh,600px);display:flex;align-items:flex-end;padding:0 calc(50vw - 50% + max(16px,env(safe-area-inset-left))) 22px;overflow:hidden}
+.hero .img{position:absolute;inset:0;z-index:-1}
+.hero .img svg{width:100%;height:100%;display:block}
+.hero .img::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,var(--bg))}
+.hero .card{max-width:620px;padding:24px}
+.hero p{font-size:17px}
+.floaters{position:absolute;top:18px;right:calc(50vw - 50% + 16px);display:flex;gap:10px}
+.floaters a{display:block;border-radius:50%;filter:drop-shadow(0 10px 20px rgba(0,0,0,.3));animation:fl 6s ease-in-out infinite}
+.floaters a:nth-child(2){animation-delay:-2s;margin-top:28px}.floaters a:nth-child(3){animation-delay:-4s}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@media(max-width:640px){.floaters svg{width:56px;height:56px}.hero .card{padding:18px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:99px;border:1px solid transparent;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.red{background:linear-gradient(180deg,#ff6672,#e8283b);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 22px rgba(255,70,85,.35)}
+.btn.alt{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.ags{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+a.card{color:inherit;text-decoration:none;display:block;transition:transform .2s}
+a.card:hover{transform:translateY(-2px)}
+.ag{display:flex!important;gap:12px;align-items:center}
+.ag svg{flex:none}
+.ag b{font-family:var(--head);font-size:19px;display:block;line-height:1.1;margin-bottom:4px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:99px;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.1));border:1px solid var(--gline);color:var(--ink)}
+.tag.D{background:color-mix(in srgb,var(--D) 24%,transparent)}.tag.I{background:color-mix(in srgb,var(--I) 26%,transparent)}
+.tag.C{background:color-mix(in srgb,var(--C) 26%,transparent)}.tag.S{background:color-mix(in srgb,var(--S) 26%,transparent)}
+.tag.pool{background:linear-gradient(180deg,#ff6672,#e8283b);color:#fff;border-color:rgba(255,255,255,.3)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;padding:8px 18px;border-radius:99px;box-shadow:inset 0 1px 0 var(--hi)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
+input[type=search]{width:100%;min-height:50px;font-size:16px;padding:10px 18px;border-radius:99px;margin-bottom:12px;outline-offset:0}
+.back.card{display:inline-flex;padding:0 18px;border-radius:99px}.back{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;font-weight:600;color:var(--ink);padding:0 16px;border-radius:99px;margin-bottom:12px}
+/* agent */
+.ahero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:start}
+@media(max-width:760px){.ahero{grid-template-columns:1fr}}
+.ahero .card.big{text-align:center;padding:28px 20px}
+.big svg{width:min(220px,60vw);height:auto;display:block;margin:0 auto 14px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.3))}
+.abil{display:grid;gap:12px}
+.abil .card{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start}
+.key{width:54px;height:54px;display:grid;place-items:center;border-radius:18px;font-family:var(--head);font-size:22px;font-weight:700;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 6px rgba(0,0,0,.2)}
+.key.X{background:linear-gradient(180deg,#ff6672,#e8283b)}
+.abil h3{margin:0 0 4px;font-size:19px}.abil p{margin:0;color:var(--mute)}
+.av{position:relative;display:block;flex:none;width:var(--s);height:var(--s)}
+.av svg,.av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.av img{object-fit:cover;background:radial-gradient(circle at 50% 30%,var(--g2),var(--g1) 60%,#0f1923);border:2px solid rgba(255,255,255,.6);box-shadow:inset 0 2px 6px rgba(255,255,255,.3)}
+.portrait{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:0 auto 14px}
+.portrait svg{width:100%!important;height:100%!important;margin:0!important}
+.portrait img{position:absolute;inset:-8% -20% 0;width:140%;height:108%;object-fit:cover;object-position:50% 12%;border-radius:0 0 50% 50%/0 0 40% 40%;background:radial-gradient(circle at 50% 45%,var(--g2),var(--g1) 55%,transparent 72%);filter:drop-shadow(0 18px 28px rgba(0,0,0,.35))}
+.key{position:relative}.key img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.key:has(img) em{position:absolute;right:-6px;bottom:-6px;font-size:12px;font-style:normal;width:22px;height:22px;display:grid;place-items:center;border-radius:8px;background:#0f1923;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.key em{font-style:normal}
+img.mp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mhero img.mp{z-index:0}.mhero .card{z-index:1}
+.hero .img img.mp{z-index:0}
+/* maps */
+.mapc{padding:0!important}
+.mapc .im{aspect-ratio:2/1;position:relative}.mapc .im svg{width:100%;height:100%;display:block}
+.mapc .im .tag{position:absolute;top:10px;right:10px}
+.mapc .t{padding:12px 16px 14px}
+.mapc b{font-family:var(--head);font-size:24px;display:block;line-height:1.1}
+.mhero{position:relative;border-radius:28px;overflow:hidden;height:clamp(240px,42vh,400px);margin-bottom:18px;box-shadow:var(--shadow)}
+.mhero svg{width:100%;height:100%;display:block}
+.mhero .card{position:absolute;left:14px;right:14px;bottom:14px;max-width:560px}
+.mhero h1{margin:0 0 8px}
+.co{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.co ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.co li{padding:4px 12px;border-radius:99px;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.08));border:1px solid var(--gline);font-size:15px}
+.stat{font-family:var(--head);font-size:40px;font-weight:700;line-height:1}
+.sec{margin:34px 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.sec h2{margin:0}
+.bar{height:10px;border-radius:99px;background:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff8a94,#ff4655)}
+.rico{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--hi)}
+.quiz{max-width:720px;margin:auto}
+.q{font-family:var(--head);font-size:clamp(22px,4vw,30px);line-height:1.2;margin:8px 0 18px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:start;min-height:58px;padding:12px 18px;border-radius:20px;font-size:17px;transition:transform .15s}
+.opts button:active:not(:disabled){transform:scale(.98)}
+.opts .good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--glass))}
+.opts .bad{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 22%,var(--glass))}
+.prog{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:8px}
+.fc{max-width:560px;margin:auto}
+.flip{width:100%;min-height:320px;border:0;padding:0;background:none;perspective:1200px;display:block}
+.flip .in{position:relative;width:100%;min-height:320px;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;isolation:isolate;overflow:hidden}
+.face{-webkit-backdrop-filter:none;backdrop-filter:none;background:light-dark(rgba(255,255,255,.82),rgba(30,42,56,.88))}
+.face.b{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(255,102,114,.92),rgba(200,16,46,.92));color:#fff}
+.face .t{font-family:var(--head);font-size:clamp(24px,5vw,34px);line-height:1.15}
+.face small{color:var(--mute);font-size:14px}.face.b small{color:#fff;opacity:.9;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.two .btn{min-height:56px}
+dl.gl{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:8px 18px;margin:0}
+dl.gl dt{font-weight:600}dl.gl dd{margin:0;color:var(--mute)}
+@media(max-width:520px){dl.gl{grid-template-columns:1fr}dl.gl dd{margin-bottom:8px}
+ .ags .ag{padding:12px;gap:10px}.ags .ag svg{width:46px;height:46px}.ags .ag b{font-size:17px}.stat{font-size:28px}.stats .card{padding:12px}}
+.steps{display:grid;gap:10px}
+.steps div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}.steps .bar{grid-column:1/-1}
+.note{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+<header class="top"><div>
+<a class="brand" href="#accueil"><i></i>Carnet tactique</a>
+<nav class="side" aria-label="Sections" id="side"></nav>
+</div></header>
+<main id="app"><h1>Carnet tactique</h1><p>Chargement…</p></main>
+<nav class="tabs" aria-label="Navigation" id="tabs"></nav>
+<script>
+{
+const R={
+D:{n:'Duelliste',p:'Duellistes',d:"Entre en premier sur le site, cherche les kills d'ouverture et crée de l'espace pour l'équipe.",g:'M4 20 20 4M14 4h6v6'},
+I:{n:'Initiateur',p:'Initiateurs',d:"Prépare l'entrée : révèle les positions ennemies, aveugle ou étourdit pour que les duellistes entrent en sécurité.",g:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'},
+C:{n:'Contrôleur',p:'Contrôleurs',d:"Coupe les lignes de vue avec des fumées et des murs, pour prendre ou tenir un site et ralentir les rotations.",g:'M6 18a4 4 0 0 1 0-8 6 6 0 0 1 11.6-1.5A4.5 4.5 0 1 1 18 18z'},
+S:{n:'Sentinelle',p:'Sentinelles',d:"Verrouille une zone avec des pièges et des gadgets, surveille les flancs et ralentit les poussées adverses.",g:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z'}};
+
+const A=[
+['brimstone','Brimstone','C','États-Unis',[['C','Stim Beacon',"Pose une balise qui accélère le tir et le déplacement des alliés proches."],['Q','Incendiary',"Lance une grenade incendiaire qui crée une zone de feu au sol."],['E','Sky Smoke',"Place jusqu'à 3 fumées longue portée depuis la carte tactique."],['X','Orbital Strike',"Frappe laser sur une zone choisie sur la carte : très gros dégâts."]]],
+['viper','Viper','C','États-Unis',[['C','Snake Bite',"Fiole d'acide : zone qui inflige des dégâts et rend fragile."],['Q','Poison Cloud',"Émetteur qui crée un nuage de gaz activable, consomme du carburant."],['E','Toxic Screen',"Longue ligne d'émetteurs qui forme un mur de gaz traversant la map."],['X',"Viper's Pit","Énorme nuage toxique autour d'elle : les ennemis y voient mal et perdent de la vie."]]],
+['omen','Omen','C','Inconnue',[['C','Shrouded Step',"Téléportation courte vers un point proche."],['Q','Paranoia',"Projectile d'ombre qui traverse les murs et rend myope (vision réduite)."],['E','Dark Cover',"Fumées sphériques longue portée, même à travers les murs."],['X','From the Shadows',"Se téléporte n'importe où sur la map."]]],
+['killjoy','Killjoy','S','Allemagne',[['C','Nanoswarm',"Grenade cachée à activer : essaim de nanobots qui inflige des dégâts."],['Q','Alarmbot',"Robot qui traque les ennemis proches et les rend vulnérables."],['E','Turret',"Tourelle qui tire sur les ennemis dans un cône de 180°."],['X','Lockdown',"Après un délai, immobilise tous les ennemis dans une grande zone."]]],
+['cypher','Cypher','S','Maroc',[['C','Trapwire',"Fil tendu entre deux murs : révèle et entrave l'ennemi qui le franchit."],['Q','Cyber Cage',"Cage qui crée un petit écran de fumée et ralentit à la traversée."],['E','Spycam',"Caméra à distance qui peut tirer une fléchette de repérage."],['X','Neural Theft',"Sur un cadavre ennemi : révèle la position de tous les ennemis vivants."]]],
+['sova','Sova','I','Russie',[['C','Owl Drone',"Drone pilotable qui peut marquer un ennemi avec une fléchette."],['Q','Shock Bolt',"Flèche électrique qui explose et inflige des dégâts à l'impact."],['E','Recon Bolt',"Flèche sonar qui révèle les ennemis dans sa ligne de vue."],['X',"Hunter's Fury","Trois tirs d'énergie qui traversent les murs sur toute la longueur de la map."]]],
+['sage','Sage','S','Chine',[['C','Barrier Orb',"Mur de glace solide pour bloquer un passage."],['Q','Slow Orb',"Zone de glace qui ralentit fortement ceux qui la traversent."],['E','Healing Orb',"Soigne un allié, ou elle-même plus lentement."],['X','Resurrection',"Ressuscite un allié mort, avec toute sa vie."]]],
+['phoenix','Phoenix','D','Royaume-Uni',[['C','Blaze',"Mur de feu qui bloque la vue, blesse les ennemis et le soigne lui."],['Q','Hot Hands',"Boule de feu au sol : dégâts aux ennemis, soin pour lui."],['E','Curveball',"Flash qui part en courbe à gauche ou à droite."],['X','Run It Back',"Pose un repère ; s'il meurt pendant l'ulti, il revient au repère avec toute sa vie."]]],
+['jett','Jett','D','Corée du Sud',[['C','Cloudburst',"Petite fumée lancée, qu'on peut courber."],['Q','Updraft',"Propulsion verticale pour prendre de la hauteur."],['E','Tailwind',"Dash rapide dans la direction du mouvement, rechargé par 2 kills."],['X','Blade Storm',"Couteaux de lancer très précis, rechargés à chaque kill."]]],
+['reyna','Reyna','D','Mexique',[['C','Leer',"Œil destructible qui aveugle les ennemis qui le regardent."],['Q','Devour',"Consomme l'âme d'un ennemi tué pour se soigner au-delà de 100 PV."],['E','Dismiss',"Consomme une âme pour devenir intangible et se repositionner."],['X','Empress',"Frénésie : cadence de tir accrue, âmes consommées automatiquement."]]],
+['raze','Raze','D','Brésil',[['C','Boom Bot',"Robot qui fonce tout droit et explose sur l'ennemi qu'il repère."],['Q','Blast Pack',"Pack explosif collant : dégâts ou propulsion (satchel)."],['E','Paint Shells',"Grenade à fragmentation avec sous-munitions."],['X','Showstopper',"Lance-roquettes : une roquette aux gros dégâts de zone."]]],
+['breach','Breach','I','Suède',[['C','Aftershock',"Charge à travers un mur : plusieurs explosions qui délogent."],['Q','Flashpoint',"Flash qui traverse un mur."],['E','Fault Line',"Onde sismique en ligne qui étourdit (concussion)."],['X','Rolling Thunder',"Séisme en cône géant qui étourdit et projette en l'air."]]],
+['skye','Skye','I','Australie',[['C','Regrowth',"Soigne les alliés à portée."],['Q','Trailblazer',"Tigre de Tasmanie pilotable qui bondit et étourdit."],['E','Guiding Light',"Faucon pilotable qui explose en flash."],['X','Seekers',"Trois traqueurs vont vers les 3 ennemis les plus proches et les rendent myopes."]]],
+['yoru','Yoru','D','Japon',[['C','Fakeout',"Leurre qui imite ses pas et aveugle l'ennemi qui le touche."],['Q','Blindside',"Flash qui rebondit sur une surface."],['E','Gatecrash',"Envoie un portail puis s'y téléporte."],['X','Dimensional Drift',"Passe dans une autre dimension : invisible et invulnérable."]]],
+['astra','Astra','C','Ghana',[['C','Gravity Well',"Étoile qui aspire les ennemis puis les rend vulnérables."],['Q','Nova Pulse',"Étoile qui étourdit après un court délai."],['E','Nebula',"Étoile qui devient une fumée ; peut être dissipée en fausse fumée."],['X','Cosmic Divide',"Mur infini qui bloque les balles et étouffe le son sur toute la map."]]],
+['kayo','KAY/O','I','Inconnue (robot)',[['C','FRAG/ment',"Grenade qui colle au sol et explose plusieurs fois."],['Q','FLASH/drive',"Flash lancé, qu'on peut amorcer pour un flash plus rapide."],['E','ZERO/point',"Couteau qui supprime : les ennemis touchés ne peuvent plus utiliser leurs capacités."],['X','NULL/cmd',"Impulsions de suppression autour de lui ; s'il tombe, un allié peut le relever."]]],
+['chamber','Chamber','S','France',[['C','Trademark',"Piège qui ralentit l'ennemi détecté."],['Q','Headhunter',"Pistolet lourd très précis, acheté par balles."],['E','Rendezvous',"Ancre de téléportation pour revenir en sécurité."],['X','Tour De Force',"Fusil de précision qui tue en un tir et ralentit autour de la cible."]]],
+['neon','Neon','D','Philippines',[['C','Fast Lane',"Deux murs d'énergie parallèles pour couvrir un passage."],['Q','Relay Bolt',"Éclair qui rebondit une fois et étourdit à l'impact."],['E','High Gear',"Sprint électrique, avec glissade."],['X','Overdrive',"Rayon électrique très précis pendant qu'elle court à pleine vitesse."]]],
+['fade','Fade','I','Turquie',[['C','Prowler',"Créature qui suit les traces et rend myope l'ennemi qu'elle atteint."],['Q','Seize',"Orbe qui immobilise et assourdit les ennemis dans la zone."],['E','Haunt',"Œil qui révèle les ennemis dans sa ligne de vue."],['X','Nightfall',"Vague qui marque, assourdit et affaiblit les ennemis touchés."]]],
+['harbor','Harbor','C','Inde',[['C','Storm Surge',"Tourbillon explosif qui rend myope et ralentit après un délai."],['Q','High Tide',"Écran d'eau qui avance au sol, bloque la vue et ralentit ; on peut le guider."],['E','Cove',"Fumée d'eau qu'on peut réactiver en bouclier contre les balles."],['X','Reckoning',"Déferlante vers l'avant qui rend myope et ralentit les ennemis touchés."]]],
+['gekko','Gekko','I','États-Unis',[['C','Mosh Pit',"Créature qui explose en grande zone de dégâts."],['Q','Wingman',"Compagnon qui étourdit, ou plante et désamorce le Spike."],['E','Dizzy',"Créature qui aveugle les ennemis qu'elle voit."],['X','Thrash',"Créature pilotable qui immobilise les ennemis."]]],
+['deadlock','Deadlock','S','Norvège',[['C','Barrier Mesh',"Disque qui déploie des barrières en croix pour bloquer un passage."],['Q','Sonic Sensor',"Capteur qui étourdit les ennemis bruyants."],['E','GravNet',"Grenade qui force les ennemis à s'accroupir et ralentit."],['X','Annihilation',"Nanofil qui capture un ennemi et le traîne : mort s'il n'est pas libéré."]]],
+['iso','Iso','D','Chine',[['C','Contingency',"Mur d'énergie qui avance et bloque les balles."],['Q','Undercut',"Projectile qui traverse les murs et rend fragile."],['E','Double Tap',"Après un kill, un orbe à tirer donne un bouclier qui absorbe un coup."],['X','Kill Contract',"Emmène un ennemi dans une arène pour un duel 1 contre 1."]]],
+['clove','Clove','C','Écosse',[['C','Pick-Me-Up',"Sur un ennemi qu'elle a aidé à tuer : vitesse et vie temporaire."],['Q','Meddle',"Fragment qui inflige la décroissance (perte de vie temporaire)."],['E','Ruse',"Fumées placées depuis la carte, utilisables même après sa mort."],['X','Not Dead Yet',"Après sa mort, revient en jeu ; doit faire un kill ou une assist pour rester."]]],
+['vyse','Vyse','S','Inconnue',[['C','Razorvine',"Ronces métalliques cachées qui ralentissent et blessent."],['Q','Shear',"Mur de métal qui surgit derrière l'ennemi qui passe."],['E','Arc Rose',"Fleur posée sur une surface, même à travers un mur, qui aveugle."],['X','Steel Garden',"Désarme les ennemis dans la zone : armes principales enrayées."]]],
+['tejo','Tejo','I','Colombie',[['C','Stealth Drone',"Drone furtif qui révèle et supprime les ennemis repérés."],['Q','Special Delivery',"Grenade collante qui étourdit (concussion)."],['E','Guided Salvo',"Missiles guidés vers des points choisis sur la carte."],['X','Armageddon',"Frappe en ligne choisie sur la carte : vagues d'explosions."]]],
+['waylay','Waylay','D','Thaïlande',[['C','Saturate',"Amas de lumière qui entrave (ralentit tir et mouvement) à l'impact."],['Q','Lightspeed',"Un ou deux dashs rapides ; le premier peut monter."],['E','Refract',"Balise : en la réactivant, elle y revient, invulnérable pendant le trajet."],['X','Convergent Paths',"Rayon qui, après un délai, entrave les ennemis en ligne et l'accélère."]]],
+['veto','Veto','S','Sénégal',[['C','Crosscut',"Pose un vortex ; en le visant, il s'y téléporte."],['Q','Chokehold',"Piège de slime qui assourdit et affaiblit ceux qui le traversent."],['E','Interceptor',"Phage qui neutralise les équipements ennemis proches (grenades, gadgets)."],['X','Evolution',"Mutation : régénération, combat renforcé et immunité aux altérations."]]],
+['miks','Miks','C','Non confirmée',[['C','M-Pulse',"Appareil qui alterne entre une onde qui étourdit et une onde qui soigne les alliés."],['Q','Harmonize',"Stimulant partagé avec un allié, rechargé quand l'un de vous fait un kill."],['E','Waveform',"Fumées marquées sur la carte, qui apparaissent instantanément."],['X','Bassquake',"Onde sonore chargée qui repousse, assourdit et ralentit."]]],
+['hush','Hush','D','Chine',[['C','Flow',"Ancre qui la propulse vers elle : le dash le plus long du jeu."],['Q','Flashbulb',"Flash à lancer ou amorcer puis rediriger vers son viseur."],['E','Displacement',"Projectile gravitationnel qui attire les joueurs vers son centre ; rechargé par 2 kills."],['X','Suspension',"Orbe guidé qui soulève les ennemis et les désarme."],['P','Telekinesis',"Passif : attrape armes, Spike ou interrupteurs à distance, en ligne de vue."]]]
+].map(([id,n,r,o,ab])=>({id,n,r,o,ab}));
+const NEW={tejo:'Janv. 2025',waylay:'Mars 2025',veto:'2025',miks:'Mars 2026',hush:'Oct. 2026'};
+
+const M=[
+['abyss','Abyss',"Installation suspendue au-dessus du vide",2,1,"Pas de murs sur les bords : tomber dans le vide, c'est mourir. Attention aux sauts et aux dashs.",{A:['A Main','A Bridge','A Tower','A Secret','A Vent'],Mid:['Mid Bend','Mid Library','Mid Catwalk'],B:['B Main','B Nest','B Danger','B Tower']}],
+['bind','Bind','Maroc (Rabat)',2,1,"Pas de mid : deux téléporteurs à sens unique permettent de passer vite d'un site à l'autre.",{A:['A Short','A Lamps','A Bath','A Heaven','A Truck'],B:['B Long','B Hookah','B Garden','B Elbow','B Window'],Autres:['Téléporteur A','Téléporteur B','CT']}],
+['corrode','Corrode','France (inspirée du Mont-Saint-Michel)',2,1,"Murs très fins : les tirs à travers les murs comptent beaucoup. Retravaillée au patch 13.08 (chemins défenseurs raccourcis, demi-mur à Mid Stairs).",{A:['A Lobby','A Main','A Yard','A Elbow','A Pocket','A Link'],Mid:['Bottom Mid','Mid Stairs','Mid Window','Top Mid'],B:['B Lobby','B Main','B Tower','B Elbow','B Link']}],
+['haven','Haven','Bhoutan (Thimphou)',3,1,"Trois sites (A, B, C) : la défense est étirée et les rotations sont longues.",{A:['A Long','A Sewer','A Heaven','A Lobby'],B:['B Main','B Back','B Window'],C:['C Long','C Garage','C Cubby','C Lobby'],Mid:['Mid Courtyard','Mid Doors']}],
+['lotus','Lotus','Inde (Ghâts occidentaux)',3,1,"Trois sites, portes rotatives, mur destructible côté A et passage silencieux vers C.",{A:['A Main','A Rubble','A Tree','A Root','A Drop'],B:['B Main','B Upper','B Pillars'],C:['C Main','C Mound','C Waterfall','C Hall','C Bend']}],
+['summit','Summit','Chine (monastère inspiré de Zhangjiajie)',2,1,"Murs réactifs activés par interrupteur : une fois fermés, ils restent fermés tout le round, coupent les lignes de vue et tuent ceux qui sont dessous.",{A:['A Main','Garden','A Link','A Wall','CT','Boxes'],Mid:['Double Box','Mid Wall','B Link'],B:['B Main','Triples','Plant','Close Box','B Wall','B Tower']}],
+['sunset','Sunset','États-Unis (Los Angeles)',2,1,"Map classique à trois couloirs, avec un mid très disputé qui donne accès aux deux sites.",{A:['A Main','A Elbow','A Lobby','A Alley'],Mid:['Mid Courtyard','Mid Tiles','Mid Top'],B:['B Main','B Market','B Boba']}],
+['ascent','Ascent','Italie (Venise)',2,0,"Portes mécaniques qu'on peut fermer sur chaque site, et grand mid ouvert.",{A:['A Main','A Wine','A Tree','A Heaven','A Garden'],Mid:['Mid Market','Mid Pizza','Mid Catwalk','Mid Courtyard'],B:['B Main','B Boathouse','B Stairs','B Lane']}],
+['breeze','Breeze','Caraïbes (Triangle des Bermudes)',2,0,"Très ouverte, avec de longues lignes de vue : terrain idéal pour l'Operator.",{A:['A Hall','A Cave','A Shop','A Pyramids','A Bridge'],Mid:['Mid Pillar','Mid Nest','Mid Wood Doors'],B:['B Main','B Tunnel','B Elbow','B Back']}],
+['fracture','Fracture','États-Unis (Nouveau-Mexique)',2,0,"Les attaquants apparaissent des deux côtés de la map ; une tyrolienne relie les deux moitiés.",{A:['A Main','A Dish','A Rope','A Hall','A Drop'],B:['B Main','B Arcade','B Tower','B Tree','B Canteen','B Generator']}],
+['icebox','Icebox','Russie (Arctique)',2,0,"Tyroliennes et beaucoup de verticalité ; le Spike se plante souvent dans le conteneur Yellow en B.",{A:['A Belt','A Nest','A Pipes','A Rafters','A Screens'],Mid:['Mid Boiler','Mid Blue','Mid Kitchen'],B:['B Yellow','B Green','B Snowman','B Orange','B Cubby']}],
+['pearl','Pearl','Portugal (Lisbonne, sous la mer)',2,0,"Ville sous-marine sans gadget de map : tout se joue au positionnement.",{A:['A Main','A Art','A Flowers','A Secret','A Restaurant'],Mid:['Mid Plaza','Mid Shops','Mid Connector','Mid Doors'],B:['B Main','B Hall','B Tower','B Club','B Link']}],
+['split','Split','Japon (Tokyo)',2,0,"Cordes pour monter en hauteur ; sites très faciles à défendre.",{A:['A Main','A Ramps','A Heaven','A Screens','A Rafters','A Elbow'],Mid:['Mid Mail','Mid Vent','Mid Top'],B:['B Main','B Heaven','B Garage','B Rafters','B Alley']}]
+].map(([id,n,loc,s,pool,mec,co])=>({id,n,loc,s,pool,mec,co}));
+
+const B=[
+['Format','Un match se gagne en 13 rounds. Chaque mi-temps dure 12 rounds, puis on change de camp. À 12-12 : prolongation, il faut 2 rounds d\'écart.'],
+['Spike','Une fois planté, le Spike explose en 45 secondes. Le désamorçage prend 7 secondes, et la progression est sauvegardée à mi-chemin (3,5 s).'],
+['Crédits','Maximum 9 000. Round gagné : 3 000. Round perdu : 1 900, puis 2 400, puis 2 900 en cas de défaites d\'affilée. Kill : 200. Plant du Spike : 300 pour chaque attaquant.'],
+['Ultime','Les points d\'ulti viennent des kills, des morts, du plant, du désamorçage et des orbes posés sur la map.']
+];
+const GL=[['Eco','Round où l\'on n\'achète presque rien pour économiser.'],['Force buy','Achat avec tout ce qu\'on a malgré une économie faible.'],['Full buy','Armes, armure et capacités au complet.'],['Entry','Le premier joueur qui entre sur le site.'],['Trade','Tuer l\'ennemi qui vient d\'abattre un coéquipier.'],['Lurk','Jouer seul loin du groupe pour prendre à revers.'],['Rotate','Changer de site pour aider en défense.'],['Stack','Mettre plus de défenseurs que d\'habitude sur un site.'],['Retake','Reprendre un site après le plant adverse.'],['Post-plant','Position à tenir une fois le Spike planté.'],['Crossfire','Deux joueurs qui couvrent le même angle sous deux directions.'],['Peek','Sortir d\'un angle pour voir et tirer.'],['Jiggle peek','Peek très bref pour récupérer de l\'info sans risque.'],['Default','Placement de départ en attaque pour prendre l\'info partout.'],['Execute','Prise de site coordonnée avec toutes les capacités.'],['Lineup','Placement précis pour lancer une capacité au bon endroit.'],['Callout','Nom donné à une zone de la map pour communiquer vite.'],['Myope','Vision réduite à courte distance (nearsight).'],['Entrave','Ralentit tir, rechargement et mouvement (hinder).']];
+
+/* ---------- État ---------- */
+const KEY='ct.v1';
+let S={st:{},cards:{},quiz:[],streak:{d:'',n:0}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function touch(){const t=today();if(S.streak.d===t)return;const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();S.streak={d:t,n:S.streak.d===ys?S.streak.n+1:1};save()}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const byId=Object.fromEntries(A.map(a=>[a.id,a]));const mapById=Object.fromEntries(M.map(m=>[m.id,m]));
+
+
+/* ---------- Visuels originaux ---------- */
+const HUE={brimstone:'#e07a3f',viper:'#6fcf4a',omen:'#5b4bd8',killjoy:'#f2c94c',cypher:'#b9b2a0',sova:'#4a90e2',sage:'#3cc9bb',phoenix:'#ff7a2f',jett:'#7cc8f5',reyna:'#b04cff',raze:'#ff9f1c',breach:'#e55934',skye:'#5fb84a',yoru:'#3d5afe',astra:'#8e5cf7',kayo:'#7f8ea0',chamber:'#d4af37',neon:'#33b5ff',fade:'#7b4a8e',harbor:'#1fa2a8',gekko:'#a8d94a',deadlock:'#9fb0c2',iso:'#7a5cff',clove:'#e86fb0',vyse:'#8f9aa6',tejo:'#d9a441',waylay:'#ff6fd8',veto:'#43b597',miks:'#ff4f8b',hush:'#4fc8de'};
+const GLY={brimstone:'M12 2v4M12 18v4M2 12h4M18 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',viper:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11zM9 15a3 3 0 0 0 3 3',omen:'M4 21c0-10 4-17 8-17s8 7 8 17M9 13h.01M15 13h.01',killjoy:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1',cypher:'M2 14h20M5 14l2-7h10l2 7M8 18h8',sova:'M4 20 20 4M20 4h-7M20 4v7M7 20H4v-3',sage:'M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17',phoenix:'M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8 0 4 3 7 7 7z',jett:'M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7',reyna:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 8c1.2 1.5 1.2 6.5 0 8-1.2-1.5-1.2-6.5 0-8z',raze:'M12 2l2 6 6-2-4 5 5 4h-6l1 7-4-5-4 5 1-7H3l5-4-4-5 6 2z',breach:'M2 12h4l2-5 3 10 3-12 3 9 2-2h3',skye:'M5 19C5 10 10 4 20 4c0 10-6 15-15 15zM5 19l8-8',yoru:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 4l16 16',astra:'M12 2l2.6 6.6L21 9l-5 4.6L17.5 21 12 17l-5.5 4L8 13.6 3 9l6.4-.4z',kayo:'M14 3l7 7-9 9-4 1 1-4zM5 19l-2 2',chamber:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 1v6M12 17v6M1 12h6M17 12h6',neon:'M13 2 4 14h7l-1 8 9-12h-7z',fade:'M3 21c3-6 4-12 9-18 5 6 6 12 9 18M8.5 14h.01M15.5 14h.01M10 18h4',harbor:'M2 14c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 19c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 9c3 0 3-3 6-3s3 3 6 3 3-3 6-3',gekko:'M5 18c-2-6 2-12 7-12s9 6 7 12zM9 12h.01M15 12h.01M7 6 5 3M17 6l2-3',deadlock:'M12 2l9 5v10l-9 5-9-5V7zM3 7l18 10M21 7 3 17M12 2v20',iso:'M12 2 3 7v10l9 5 9-5V7zM12 8l5 3v4l-5 3-5-3v-4z',clove:'M12 7v13M12 10C9 4 3 4 4 9c1 4 5 4 8 3M12 10c3-6 9-6 8-1-1 4-5 4-8 3M12 13c-3 0-6 2-5 5s4 1 5-2M12 13c3 0 6 2 5 5s-4 1-5-2',vyse:'M12 12a4 4 0 1 1 4-4 4 4 0 0 1-4 4zM12 12v10M12 17l-4-3M12 15l4-2',tejo:'M3 21l6-6M14 4l6 6-8 8-6-6zM14 4l5-1-1 5',waylay:'M12 3 21 20H3zM1 10h7M16 13l7-2M16 15l7 2',veto:'M12 12a2 2 0 1 1 2-2 4 4 0 1 1-4-4 6 6 0 1 1-6 6 8 8 0 1 1 8 8',miks:'M3 10v4M7 7v10M11 4v16M15 8v8M19 11v2',hush:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM2 12c0-2.2 4.5-4 10-4s10 1.8 10 4-4.5 4-10 4S2 14.2 2 12z'};
+const shade=(h,k)=>{const n=parseInt(h.slice(1),16);const f=c=>Math.max(0,Math.min(255,Math.round(c*k)));return '#'+[n>>16,n>>8&255,n&255].map(c=>f(c).toString(16).padStart(2,'0')).join('')};
+function emblem(a,size){const c=HUE[a.id]||'#ff4655',d=shade(c,.45),l=shade(c,1.35),id='e'+a.id;
+return `<svg viewBox="0 0 120 120" width="${size||56}" height="${size||56}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient><radialGradient id="${id}h" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#${id})"/><circle cx="60" cy="60" r="55" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/><ellipse cx="60" cy="30" rx="40" ry="24" fill="url(#${id}h)"/><g transform="translate(30 30) scale(2.5)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))"><path d="${GLY[a.id]||R[a.r].g}"/></g><circle cx="98" cy="98" r="15" fill="var(--${a.r})" stroke="#fff" stroke-width="2.5"/><g transform="translate(91 91) scale(.58)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${R[a.r].g}"/></g></svg>`}
+const roleIcon=r=>`<span class="rico" style="--c:var(--${r})"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--${r})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${R[r].g}"/></svg></span>`;
+const P=(d,f,o)=>`<path d="${d}" fill="${f}"${o?` opacity="${o}"`:''}/>`;
+const O=(x,y,r,f,o)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${o?` opacity="${o}"`:''}/>`;
+const SKY=(id,a,b)=>`<defs><linearGradient id="k${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="400" fill="url(#k${id})"/>`;
+const palm=(x,tr,fr)=>P(`M${x-4} 400Q${x+6} 330 ${x+2} 262h6Q${x+14} 330 ${x+6} 400Z`,tr)+P(`M${x+5} 262Q${x-25} 240 ${x-50} 262Q${x-20} 250 ${x+5} 268Q${x+35} 245 ${x+62} 258Q${x+30} 250 ${x+5} 262ZM${x+5} 262Q${x-10} 235 ${x-30} 228Q${x} 236 ${x+5} 262Q${x+20} 232 ${x+42} 226Q${x+15} 238 ${x+5} 262Z`,fr);
+const stars=n=>{let s='';for(let i=0;i<n;i++)s+=O((i*137)%800,(i*71)%170+6,(i%3)*.6+.8,'#fff',.5+(i%4)*.12);return s};
+const windows=(x0,x1,y0,y1)=>{let s='';for(let x=x0;x<x1;x+=18)for(let y=y0;y<y1;y+=22)if((x*7+y*3)%5<2)s+=`<rect x="${x}" y="${y}" width="8" height="10" fill="#ffd27a" opacity=".85"/>`;return s};
+const SC={
+abyss:()=>SKY('ab','#0b1320','#22344a')+stars(40)+P('M0 400V250L150 240 230 262 250 400Z','#2a3c50')+P('M800 400V236L640 230 560 255 540 400Z','#2a3c50')+P('M680 236V140h18v96Z','#3b5470')+O(689,135,8,'#ff4655')+P('M230 262 560 255v6l-330 8Z','#ff4655')+P('M0 330H800V400H0Z','#05080d',.7),
+bind:()=>SKY('bi','#ffd28a','#f39c5a')+O(610,110,52,'#fff1c9')+P('M80 400V210h260v190Z','#c56a3c')+P('M160 210a50 42 0 0 1 100 0Z','#d98a4e')+P('M120 400v-90a30 30 0 0 1 60 0v90ZM240 400v-90a30 30 0 0 1 60 0v90Z','#8a4526')+P('M0 400V330Q200 290 420 330T800 310V400Z','#e8b06a')+P('M300 400Q520 340 800 360V400Z','#d4954f'),
+corrode:()=>SKY('co','#b9d3e6','#f2dfc2')+P('M0 300H800V400H0Z','#7d9bb3')+P('M200 310 330 250 370 190 392 120 400 66 408 120 430 190 470 250 600 310Z','#5b5048')+P('M300 300v-30h30v30ZM350 280v-40h26v40ZM420 280v-40h26v40ZM470 300v-28h28v28Z','#7f6e5e')+P('M0 400V325Q400 305 800 325V400Z','#6d8aa1')+P('M0 400V355Q300 338 800 358V400Z','#d9c7a3'),
+haven:()=>SKY('ha','#ffe0b5','#ffb3a7')+O(160,120,40,'#fff6e0')+P('M0 300 120 170 210 240 330 110 450 230 560 140 680 250 800 180V400H0Z','#cdd9e6')+P('M0 340 160 250 300 320 460 240 620 320 800 260V400H0Z','#7d8fa6')+P('M330 400V300h140v100Z','#f3e3c3')+P('M310 302 400 255 490 302ZM340 266 400 234 460 266Z','#b23a48')+P('M385 400v-50h30v50Z','#6b2a33'),
+lotus:()=>SKY('lo','#ffe7a3','#a8dcc6')+P('M0 300Q150 200 300 280T600 250 800 270V400H0Z','#3f8f63')+P('M0 340Q200 280 420 330T800 310V400H0Z','#2f6b4f')+P('M0 360H800V400H0Z','#4aa3a2')+P('M400 290C424 325 424 350 400 362 376 350 376 325 400 290Z','#ff8fab')+P('M352 318C382 335 395 350 400 362 376 364 356 348 352 318ZM448 318C418 335 405 350 400 362 424 364 444 348 448 318Z','#ff6f91'),
+summit:()=>SKY('su','#ffd39b','#f08a6b')+O(560,150,62,'#fff0d0')+P('M60 400V180q0-30 30-30h20q30 0 30 30V400ZM700 400V220q0-20 20-20h30q20 0 20 20V400Z','#566878')+P('M200 400V120q0-25 25-25h30q25 0 25 25V400ZM600 400V160q0-25 25-25h30q25 0 25 25V400Z','#3b4a57')+P('M218 98V76h44v22Z','#7a2f2f')+P('M196 80 240 56 284 80ZM212 60 240 42 268 60Z','#b23a48')+P('M0 330Q200 300 400 330T800 320V400H0Z','#fff',.55)+P('M0 372Q250 350 500 372T800 362V400H0Z','#fff',.75),
+sunset:()=>SKY('sn','#ff7e5f','#feb47b')+O(400,260,95,'#ffd27a')+P('M0 400V300h60v-40h40v60h50v-90h40v90h60v-50h50v-30h30v80h70v-120h40v120h60v-60h50v60h60v-40h50v-30h40v70h50v-50h50V400Z','#3a2848')+palm(120,'#2a1d35','#2a1d35')+palm(690,'#2a1d35','#2a1d35'),
+ascent:()=>SKY('as','#cde7ff','#fff4e0')+P('M180 300H620L560 360H240Z','#8f7e6a')+P('M220 300V200h70v100ZM470 300V190h90v110Z','#e2c39f')+P('M300 300V170h60v130Z','#d9b48c')+P('M370 300V150h50v150Z','#e8cfae')+P('M430 300V110h30v190Z','#d0a57a')+P('M215 202 255 180 295 202ZM465 192 515 168 565 192ZM296 172 330 152 364 172ZM425 112 445 78 465 112Z','#b5483b')+P('M0 360Q100 322 200 350T400 340 600 355 800 340V400H0Z','#fff',.85),
+breeze:()=>SKY('br','#7fd8f7','#e9fbff')+P('M0 260H800V400H0Z','#1fb5c9')+P('M0 300Q200 290 400 300T800 295V400H0Z','#17a2b8')+P('M0 400V330Q300 300 560 330T800 320V400Z','#f6e3b4')+P('M520 330 600 250 680 330Z','#c9b28a')+palm(200,'#8b6b4a','#2e6b4a'),
+fracture:()=>SKY('fr','#ffb36b','#ff7b54')+P('M0 300 80 230h140l40 70Z','#c2663c',.7)+P('M120 400V220h230l20 40-15 140Z','#a0522d')+P('M445 400 430 260l20-40h230V400Z','#a0522d')+P('M370 260 385 400h45L430 260Z','#ffd166',.55)+'<path d="M140 210 690 200" stroke="#3a2418" stroke-width="2.5" fill="none"/>',
+icebox:()=>SKY('ic','#e6f6ff','#a9d6f5')+P('M0 400V250L120 200 260 240 380 180 520 230 640 190 800 240V400Z','#f4fbff')+P('M0 400V300L200 270 400 310 600 280 800 300V400Z','#cfe8f7')+P('M260 330h120v-50H260Z','#e63946')+P('M380 330h120v-50H380Z','#f4a261')+P('M320 280h120v-45H320Z','#2a9d8f')+'<path d="M60 140 760 210" stroke="#456" stroke-width="2" fill="none"/>',
+pearl:()=>SKY('pe','#0e6a8f','#06263a')+P('M300 0h60L250 400H150Z','#fff',.08)+P('M480 0h40l40 400H460Z','#fff',.06)+P('M100 400V300a80 80 0 0 1 160 0V400Z','#1c6e8c')+P('M480 400V280a100 100 0 0 1 200 0V400Z','#17617c')+P('M330 400V200h40v200Z','#1a5c75')+O(350,195,14,'#7fd1e8',.6)+[[120,90,6],[150,60,4],[620,120,7],[650,80,4],[420,140,5],[700,40,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#bfefff" stroke-width="1.5" opacity=".6"/>`).join(''),
+split:()=>SKY('sp','#141833','#e2566b')+stars(20)+P('M40 400V180h90v220ZM160 400V120h70v280ZM260 400V220h80v180ZM460 400V90h70v310ZM560 400V200h90v200ZM680 400V150h80v250Z','#1a1d38')+windows(50,130,190,390)+windows(170,230,130,390)+windows(470,530,100,390)+windows(690,760,160,390)+P('M565 210h80v22h-80Z','#ff4655')+P('M360 400V260h80v140Z','#262a4d')
+};
+function scene(m){return `<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration de ${m.n}">${(SC[m.id]||SC.bind)()}</svg>`}
+
+/* ---------- Images officielles (version en ligne seulement) ---------- */
+const REMOTE=(()=>{try{return window.top===window.self}catch(e){return false}})();
+const MEDIA='https://media.valorant-api.com/';
+const AU={"gekko": "e370fa57-4757-3604-3648-499e1f642d3f", "fade": "dade69b4-4f5a-8528-247b-219e5a1facd6", "breach": "5f8d3a7f-467b-97f3-062c-13acf203c006", "deadlock": "cc8b64c8-4b25-4ff9-6e7f-37b4da43d235", "tejo": "b444168c-4e35-8076-db47-ef9bf368f384", "raze": "f94c3b30-42be-e959-889c-5aa313dba261", "chamber": "22697a3d-45bf-8dd7-4fec-84a9e28c69d7", "kayo": "601dbbe7-43ce-be57-2a40-4abd24953621", "skye": "6f2a04ca-43e0-be17-7f36-b3908627744d", "cypher": "117ed9e3-49f3-6512-3ccf-0cada7e3823b", "sova": "320b2a48-4d9b-a075-30f1-1f93a9b638fa", "miks": "7c8a4701-4de6-9355-b254-e09bc2a34b72", "killjoy": "1e58de9c-4950-5125-93e9-a0aee9f98746", "harbor": "95b78ed7-4637-86d9-7e41-71ba8c293152", "vyse": "efba5359-4016-a1e5-7626-b1ae76895940", "viper": "707eab51-4836-f488-046a-cda6bf494859", "hush": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04", "phoenix": "eb93336a-449b-9c1b-0a54-a891f7921d69", "veto": "92eeef5d-43b5-1d4a-8d03-b3927a09034b", "astra": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf", "brimstone": "9f0d8ba9-4140-b941-57d3-a7ad57c6b417", "iso": "0e38b510-41a8-5780-5e8f-568b2a4f2d6c", "clove": "1dbf2edd-4729-0984-3115-daa5eed44993", "neon": "bb2a4828-46eb-8cd1-e765-15848195d751", "yoru": "7f94d92c-4234-0a36-9646-3a87eb8b5c89", "waylay": "df1cb487-4902-002e-5c17-d28e83e78588", "sage": "569fdd95-4d10-43ab-ca70-79becc718b46", "reyna": "a3bfb853-43b2-7238-a4f1-ad90e9e46bcc", "omen": "8e253930-4c05-31dd-1b6c-968525494517", "jett": "add6443a-41bd-e414-f6ad-e58d267f4e95"};const GC={"gekko": ["#371c5c", "#3a2656"], "fade": ["#1d2846", "#18344c"], "breach": ["#81331a", "#523a23"], "deadlock": ["#425495", "#221c3d"], "tejo": ["#80451b", "#ffffff"], "raze": ["#742e1e", "#2c5942"], "chamber": ["#20435b", "#372d2b"], "kayo": ["#1c2a69", "#1a1e4b"], "skye": ["#436a51", "#4f1413"], "cypher": ["#2f5078", "#3f3f6c"], "sova": ["#355285", "#101c47"], "miks": ["#462b75", "#344673"], "killjoy": ["#522162", "#413950"], "harbor": ["#275146", "#11434e"], "vyse": ["#492280", "#ffffff"], "viper": ["#1a5f46", "#2c4f5e"], "hush": ["#3d2c44", "#f47ac7"], "phoenix": ["#74321c", "#262423"], "veto": ["#1a5d65", "#0f1923"], "astra": ["#26146c", "#5210c6"], "brimstone": ["#363c4f", "#211d21"], "iso": ["#30336e", "#20155d"], "clove": ["#4b1d80", "#c347c7"], "neon": ["#413476", "#38328e"], "yoru": ["#222b67", "#261e4f"], "waylay": ["#482e61", "#0f1923"], "sage": ["#1f5148", "#102d23"], "reyna": ["#662d62", "#2f2664"], "omen": ["#433178", "#344673"], "jett": ["#25607a", "#0f1923"]};const MU={"ascent": "7eaecc1b-4337-bbf6-6ab9-04b8f06b3319", "split": "d960549e-485c-e861-8d71-aa9d1aed12a2", "fracture": "b529448b-4d60-346e-e89e-00a4c527a405", "bind": "2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba", "breeze": "2fb9a4fd-47b8-4e7d-a969-74b4046ebd53", "abyss": "224b0a95-48b9-f703-1bd8-67aca101a61f", "lotus": "2fe4ed3a-450a-948b-6d6b-e89a78e680a9", "sunset": "92584fbe-486a-b1b2-9faa-39b0f486b498", "pearl": "fd267378-4d1d-484f-ff52-77821ed10dc2", "summit": "756da597-416b-c0f2-f47b-afbdf28670bc", "icebox": "e2ad5c54-4114-a870-9641-8ea21279579a", "corrode": "1c18ab1f-420d-0d8b-71d0-77ad3c439115", "haven": "2bee0dc9-4ffe-519b-1cbd-7fbe763a6047"};
+const SLOT={C:'grenade',Q:'ability1',E:'ability2',X:'ultimate',P:'passive'};
+const aImg=(id,f)=>`${MEDIA}agents/${AU[id]}/${f}.png`;
+const mImg=(id,f)=>`${MEDIA}maps/${MU[id]}/${f}.png`;
+const useImg=id=>REMOTE&&!!AU[id];
+function avatar(a,size){size=size||56;if(!useImg(a.id))return emblem(a,size);return `<span class="av" style="--s:${size}px;--g1:${GC[a.id][0]};--g2:${GC[a.id][1]}">${emblem(a,size)}<img src="${aImg(a.id,'displayicon')}" alt="" loading="lazy" decoding="async"></span>`}
+function mapPic(m,f){return scene(m)+(REMOTE&&MU[m.id]?`<img class="mp" src="${mImg(m.id,f||'splash')}" alt="" loading="lazy" decoding="async">`:'')}
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG')t.remove()},true);
+function allImgs(){const u=[];A.forEach(a=>{if(!AU[a.id])return;u.push(aImg(a.id,'displayicon'),aImg(a.id,'fullportrait'));a.ab.forEach(b=>u.push(aImg(a.id,'abilities/'+SLOT[b[0]]+'/displayicon')))});M.forEach(m=>{if(MU[m.id])u.push(mImg(m.id,'splash'),mImg(m.id,'listviewicon'))});return u}
+let dl=null;
+async function cacheImgs(btn){if(dl||!('caches' in window))return;const list=allImgs();let n=0;dl=1;const c=await caches.open('carnet-img');
+const one=async u=>{try{if(await c.match(u)){n++;return}let r;try{r=await fetch(u,{mode:'cors'})}catch(e){r=await fetch(u,{mode:'no-cors'})}await c.put(u,r)}catch(e){}n++;if(btn)btn.textContent=`Téléchargement… ${n}/${list.length}`};
+const q=list.slice();await Promise.all(Array.from({length:6},async()=>{while(q.length)await one(q.shift())}));
+S.imgs=Date.now();save();dl=null;if(btn)btn.textContent='Images disponibles hors ligne ✓'}
+const RIOT='Carnet tactique a été créé dans le cadre de la politique « Legal Jibber Jabber » de Riot Games, avec des ressources appartenant à Riot Games. Riot Games n\'approuve ni ne sponsorise ce projet.';
+
+/* ---------- Cartes mémoire (Leitner) ---------- */
+const allCallouts=[];M.forEach(m=>Object.values(m.co).flat().forEach(c=>allCallouts.push([c,m.id])));
+const cnt={};allCallouts.forEach(([c])=>cnt[c]=(cnt[c]||0)+1);
+const uniqueCallouts=allCallouts.filter(([c])=>cnt[c]===1);
+const DECKS={
+cap:{n:'Capacités → agent',cards:()=>A.flatMap(a=>a.ab.map((b,i)=>({id:`cap:${a.id}:${i}`,f:b[1],fs:`Touche ${b[0]==='P'?'passif':b[0]}`,b:a.n,bs:b[2]})))},
+role:{n:'Agent → rôle',cards:()=>A.map(a=>({id:`role:${a.id}`,f:a.n,fs:'Quel rôle ?',b:R[a.r].n,bs:R[a.r].d}))},
+ult:{n:'Ultimes',cards:()=>A.map(a=>{const x=a.ab.find(b=>b[0]==='X');return{id:`ult:${a.id}`,f:a.n,fs:'Quel est son ultime ?',b:x[1],bs:x[2]}})},
+map:{n:'Maps',cards:()=>M.map(m=>({id:`map:${m.id}`,f:m.n,fs:'Lieu, sites, particularité ?',b:`${m.loc} · ${m.s} sites`,bs:m.mec}))},
+co:{n:'Callouts → map',cards:()=>uniqueCallouts.map(([c,mid])=>({id:`co:${mid}:${c}`,f:c,fs:'Sur quelle map ?',b:mapById[mid].n,bs:mapById[mid].loc}))}};
+function deckStats(k){const cs=DECKS[k].cards();const now=Date.now();let known=0,due=0;cs.forEach(c=>{const s=S.cards[c.id];if(s&&s.b>=3)known++;if(!s||s.due<=now)due++});return{t:cs.length,known,due}}
+
+/* ---------- Quiz ---------- */
+function weight(id){const s=S.st[id]||{ok:0,ko:0};return (s.ko*2+1)/(s.ok+1)}
+function wpick(items,idf){const w=items.map(x=>weight(idf(x)));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<items.length;i++){r-=w[i];if(r<=0)return items[i]}return items[items.length-1]}
+function opts(right,pool,n=4){return shuf([right,...shuf(pool.filter(x=>x!==right)).slice(0,n-1)])}
+const GEN={
+agents:[
+()=>{const a=wpick(A,a=>'role:'+a.id);return{id:'role:'+a.id,q:`Quel est le rôle de ${a.n} ?`,o:Object.values(R).map(r=>r.n),a:R[a.r].n,x:`${a.n} est ${R[a.r].n.toLowerCase()}. ${R[a.r].d}`}},
+()=>{const a=wpick(A.filter(a=>!/^Inconnue|Non/.test(a.o)),a=>'orig:'+a.id);const pool=[...new Set(A.map(x=>x.o).filter(o=>!/^Inconnue|Non/.test(o)))];return{id:'orig:'+a.id,q:`D'où vient ${a.n} ?`,o:opts(a.o,pool),a:a.o,x:`${a.n} vient de : ${a.o}.`}},
+()=>{const a=wpick(A,a=>'ult:'+a.id);const u=a.ab.find(b=>b[0]==='X');return{id:'ult:'+a.id,q:`Quel est l'ultime de ${a.n} ?`,o:opts(u[1],A.map(x=>x.ab.find(b=>b[0]==='X')[1])),a:u[1],x:`${u[1]} : ${u[2]}`}},
+()=>{const r=pick(Object.keys(R));const right=pick(A.filter(a=>a.r===r));return{id:'role:'+right.id,q:`Lequel de ces agents est ${R[r].n.toLowerCase()} ?`,o:opts(right.n,A.filter(a=>a.r!==r).map(a=>a.n)),a:right.n,x:`${right.n} est ${R[r].n.toLowerCase()}.`}}],
+cap:[
+()=>{const a=wpick(A,a=>'cap:'+a.id);const b=pick(a.ab);return{id:'cap:'+a.id,q:`Quel agent possède « ${b[1]} » ?`,o:opts(a.n,A.map(x=>x.n)),a:a.n,x:`${b[1]} (${b[0]==='P'?'passif':b[0]}) appartient à ${a.n} : ${b[2]}`}},
+()=>{const a=wpick(A,a=>'desc:'+a.id);const b=pick(a.ab);return{id:'desc:'+a.id,q:`« ${b[2]} » C'est quelle capacité ?`,o:opts(b[1],A.flatMap(x=>x.ab.map(y=>y[1]))),a:b[1],x:`C'est ${b[1]}, de ${a.n}.`}},
+()=>{const a=wpick(A,a=>'key:'+a.id);const b=pick(a.ab.filter(b=>b[0]!=='P'));return{id:'key:'+a.id,q:`Sur quelle touche se trouve « ${b[1]} » de ${a.n} ?`,o:['C','Q','E','X'],a:b[0],x:`${b[1]} est sur ${b[0]}.`}}],
+maps:[
+()=>{const m=wpick(M,m=>'loc:'+m.id);return{id:'loc:'+m.id,q:`Où se situe la map ${m.n} ?`,o:opts(m.loc,M.map(x=>x.loc)),a:m.loc,x:`${m.n} : ${m.loc}.`}},
+()=>{const m=wpick(M,m=>'mec:'+m.id);return{id:'mec:'+m.id,q:`Quelle map ? « ${m.mec} »`,o:opts(m.n,M.map(x=>x.n)),a:m.n,x:`C'est ${m.n}.`}},
+()=>{const [c,mid]=wpick(uniqueCallouts,x=>'co:'+x[1]+':'+x[0]);return{id:`co:${mid}:${c}`,q:`Sur quelle map trouve-t-on le callout « ${c} » ?`,o:opts(mapById[mid].n,M.map(x=>x.n)),a:mapById[mid].n,x:`« ${c} » est sur ${mapById[mid].n}.`}},
+()=>{const three=M.filter(m=>m.s===3);const r=pick(three);return{id:'sites3',q:'Laquelle de ces maps a trois sites ?',o:opts(r.n,M.filter(m=>m.s===2).map(m=>m.n)),a:r.n,x:`Haven et Lotus sont les deux maps à trois sites (A, B, C).`}},
+()=>{const r=pick(M.filter(m=>m.pool));return{id:'pool',q:'Laquelle de ces maps est dans le pool compétitif actuel ?',o:opts(r.n,M.filter(m=>!m.pool).map(m=>m.n)),a:r.n,x:`Pool actuel : ${M.filter(m=>m.pool).map(m=>m.n).join(', ')}.`}}],
+bases:[
+()=>({id:'b:win',q:'Combien de crédits rapporte un round gagné ?',o:['1 900','2 400','3 000','3 500'],a:'3 000',x:B[2][1]}),
+()=>({id:'b:max',q:'Combien de crédits peut-on avoir au maximum ?',o:['8 000','9 000','10 000','12 000'],a:'9 000',x:B[2][1]}),
+()=>({id:'b:kill',q:'Combien rapporte un kill ?',o:['100','200','300','500'],a:'200',x:B[2][1]}),
+()=>({id:'b:spike',q:'En combien de temps le Spike explose-t-il après le plant ?',o:['30 s','40 s','45 s','60 s'],a:'45 s',x:B[1][1]}),
+()=>({id:'b:def',q:'Combien de temps faut-il pour désamorcer le Spike ?',o:['5 s','7 s','8 s','10 s'],a:'7 s',x:B[1][1]}),
+()=>({id:'b:win13',q:'Combien de rounds faut-il gagner pour remporter un match ?',o:['12','13','15','16'],a:'13',x:B[0][1]}),
+()=>{const g=pick(GL);return{id:'gl:'+g[0],q:`Que veut dire « ${g[0]} » ?`,o:opts(g[1],GL.map(x=>x[1])),a:g[1],x:`${g[0]} : ${g[1]}`}}]};
+const QCAT={tout:'Tout',agents:'Agents',cap:'Capacités',maps:'Maps',bases:'Bases'};
+let Q=null;
+function newQuiz(cat){const gens=cat==='tout'?Object.values(GEN).flat():GEN[cat];const qs=[];const seen=new Set();let guard=0;
+while(qs.length<10&&guard++<200){const q=pick(gens)();if(seen.has(q.q))continue;seen.add(q.q);qs.push(q)}
+Q={cat,qs,i:0,score:0,ans:null}}
+
+
+/* ---------- Navigation ---------- */
+const NAV=[['accueil','Accueil','M3 11 12 3l9 8v10h-6v-6H9v6H3z'],['agents','Agents','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],['maps','Maps','M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14'],['quiz','Quiz','M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z'],['cartes','Cartes','M4 6h13v14H4zM7 3h13v14'],['bases','Bases','M4 4h12l4 4v12H4zM8 12h8M8 16h5']];
+const ico=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+document.getElementById('tabs').innerHTML=NAV.map(([h,n,p])=>`<a href="#${h}" data-s="${h}">${ico(p)}${n}</a>`).join('');
+document.getElementById('side').innerHTML=NAV.map(([h,n])=>`<a href="#${h}" data-s="${h}">${n}</a>`).join('');
+const app=document.getElementById('app');
+let flt={r:'all',q:''};let mapF='all';let FC=null;
+const ring=(pct,s)=>{const C=2*Math.PI*44;return `<svg viewBox="0 0 100 100" width="${s}" height="${s}" role="img" aria-label="Maîtrise ${pct} %"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="10"/><circle cx="50" cy="50" r="44" fill="none" stroke="#ff4655" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" opacity="${pct?1:0}" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" font-family="Chakra Petch,system-ui" font-weight="700" font-size="24" fill="currentColor">${pct}%</text></svg>`};
+
+function vHome(){const tot=Object.keys(DECKS).reduce((a,k)=>{const s=deckStats(k);a.t+=s.t;a.k+=s.known;return a},{t:0,k:0});
+const pct=Math.round(100*tot.k/tot.t);const last=S.quiz.slice(-5);const avg=last.length?Math.round(last.reduce((a,b)=>a+b.s,0)/last.length*10):null;
+return `<section class="hero"><div class="img">${mapPic(mapById.summit)}</div><div class="floaters">${['hush','miks','jett'].map(id=>`<a href="#agent-${id}" aria-label="${byId[id].n}">${avatar(byId[id],76)}</a>`).join('')}</div>
+<div class="card"><h1>Apprends Valorant, même sans réseau.</h1><p>Les 30 agents, les 13 maps et les bases du jeu, avec des quiz et des cartes mémoire qui reviennent sur ce que tu oublies.</p><div class="row"><a class="btn red" href="#quiz">Lancer un quiz</a><a class="btn alt" href="#cartes">Réviser les cartes</a></div></div></section>
+<div class="grid stats"><div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${ring(pct,64)}<p class="note" style="margin:0">${tot.k} cartes maîtrisées sur ${tot.t}</p></div><div class="card"><div class="stat">${S.streak.n||0}</div><p class="note" style="margin:6px 0 0">jour${S.streak.n>1?'s':''} d'affilée</p></div><div class="card"><div class="stat">${avg===null?'–':avg+'%'}</div><p class="note" style="margin:6px 0 0">moyenne des quiz</p></div></div>
+<div class="sec"><h2>Les 4 rôles</h2></div><div class="grid">${Object.entries(R).map(([k,r])=>`<a class="card" href="#agents" data-role="${k}"><div class="row">${roleIcon(k)}<h3 style="margin:0">${r.p}</h3><span class="tag ${k}">${A.filter(a=>a.r===k).length}</span></div><p class="note" style="margin-top:10px;font-size:15px">${r.d}</p></a>`).join('')}</div>
+<div class="sec"><h2>Nouveautés récentes</h2></div><div class="grid ags">${Object.entries(NEW).map(([id,d])=>{const a=byId[id];return `<a class="card ag" href="#agent-${id}">${avatar(a)}<span><b>${a.n}</b><span class="tag ${a.r}">${R[a.r].n}</span> <span class="note">${d}</span></span></a>`}).join('')}</div>
+<a class="card mapc" href="#map-summit" style="margin-top:14px"><div class="im" style="aspect-ratio:3/1">${mapPic(mapById.summit)}<span class="tag pool">Nouvelle map · juin 2026</span></div><div class="t"><b>Summit</b><span class="note">${mapById.summit.loc}</span></div></a>
+<p class="note" style="margin-top:24px">Données à jour au patch 13.11 (décembre 2026). Les capacités évoluent avec les patchs. ${REMOTE?RIOT:"Application de fans, sans lien avec l'éditeur du jeu ; illustrations originales."}</p>${REMOTE&&!S.imgs?`<div class="card" style="margin-top:14px"><b>Mode hors ligne complet</b><p class="note" style="margin:4px 0 10px">Télécharge une fois les portraits et les visuels des maps (environ 30 Mo) pour les avoir sans réseau.</p><button class="btn red" data-dl>Télécharger les images</button></div>`:''}`}
+
+function agentList(){const list=A.filter(a=>(flt.r==='all'||a.r===flt.r)&&(!flt.q||(a.n+' '+a.ab.map(b=>b[1]).join(' ')).toLowerCase().includes(flt.q.toLowerCase())));
+return list.map(a=>`<a class="card ag" href="#agent-${a.id}">${avatar(a)}<span><b>${a.n}</b><span class="tag ${a.r}">${R[a.r].n}</span></span></a>`).join('')||'<p>Aucun résultat.</p>'}
+function vAgents(){return `<h1>Agents</h1><p class="note">${A.length} agents. Touche un agent pour voir ses capacités.</p>
+<input type="search" id="q" placeholder="Chercher un agent ou une capacité" value="${esc(flt.q)}" aria-label="Recherche">
+<div class="chips" role="group" aria-label="Filtrer par rôle"><button data-r="all" aria-pressed="${flt.r==='all'}">Tous</button>${Object.entries(R).map(([k,r])=>`<button data-r="${k}" aria-pressed="${flt.r===k}">${r.p}</button>`).join('')}</div>
+<div class="grid ags" id="list">${agentList()}</div>`}
+
+function vAgent(a){const c=HUE[a.id];return `<a class="back card" href="#agents">‹ Agents</a><div class="ahero"><div class="card big">${useImg(a.id)?`<div class="portrait" style="--g1:${GC[a.id][0]};--g2:${GC[a.id][1]}">${emblem(a,220)}<img src="${aImg(a.id,'fullportrait')}" alt="${a.n}" decoding="async"></div>`:emblem(a,220)}<h1>${a.n}</h1><p><span class="tag ${a.r}">${R[a.r].n}</span></p><p class="note">Origine : ${a.o}${NEW[a.id]?' · sorti '+NEW[a.id]:''}</p><p style="font-size:15px;margin:0">${R[a.r].d}</p></div>
+<div><h2>Capacités</h2><div class="abil" style="--c1:${shade(c,1.25)};--c2:${shade(c,.6)}">${a.ab.map(b=>`<div class="card"><span class="key ${b[0]}">${useImg(a.id)?`<img src="${aImg(a.id,'abilities/'+SLOT[b[0]]+'/displayicon')}" alt="" loading="lazy">`:''}<em>${b[0]==='P'?'P':b[0]}</em></span><div><h3>${b[1]}</h3><p>${b[2]}</p></div></div>`).join('')}</div>
+<div class="row" style="margin-top:18px"><a class="btn red" href="#quiz" data-cat="cap">Quiz capacités</a><a class="btn alt" href="#cartes" data-deck="cap">Cartes capacités</a></div></div></div>`}
+
+function vMaps(){const list=M.filter(m=>mapF==='all'||(mapF==='pool'?m.pool:!m.pool));
+return `<h1>Maps</h1><p class="note">13 maps. ${M.filter(m=>m.pool).length} sont dans le pool compétitif actuel.</p>
+<div class="chips" role="group" aria-label="Filtrer les maps"><button data-m="all" aria-pressed="${mapF==='all'}">Toutes</button><button data-m="pool" aria-pressed="${mapF==='pool'}">Pool compétitif</button><button data-m="out" aria-pressed="${mapF==='out'}">Hors pool</button></div>
+<div class="grid">${list.map(m=>`<a class="card mapc" href="#map-${m.id}"><div class="im">${mapPic(m,'splash')}${m.pool?'<span class="tag pool">Compétitif</span>':''}</div><div class="t"><b>${m.n}</b><span class="note">${m.loc} · ${m.s} sites</span></div></a>`).join('')}</div>`}
+
+function vMap(m){return `<a class="back card" href="#maps">‹ Maps</a><div class="mhero">${mapPic(m)}<div class="card"><h1>${m.n}</h1><div class="row">${m.pool?'<span class="tag pool">Pool compétitif</span>':'<span class="tag">Hors pool</span>'}<span class="tag">${m.s} sites</span><span class="tag">${m.loc}</span></div></div></div>
+<div class="card" style="margin-bottom:22px;border-color:rgba(255,70,85,.6)"><h3>À retenir</h3><p style="margin:0">${m.mec}</p></div>
+<h2>Callouts principaux</h2><div class="co">${Object.entries(m.co).map(([z,l])=>`<div class="card"><h3>${z==='Autres'?'Autres':z.length<=1?'Site '+z:z}</h3><ul>${l.map(c=>`<li>${c}</li>`).join('')}</ul></div>`).join('')}</div>
+<p class="note" style="margin-top:14px">Les noms de callouts varient un peu selon les équipes ; ceux-ci sont les plus courants.</p>
+<div class="row"><a class="btn red" href="#quiz" data-cat="maps">Quiz maps</a><a class="btn alt" href="#cartes" data-deck="co">Cartes callouts</a></div>`}
+
+function vQuiz(){if(!Q)return `<h1>Quiz</h1><p>10 questions. Les questions que tu rates reviennent plus souvent.</p><div class="grid">${Object.entries(QCAT).map(([k,n])=>`<button class="card" data-start="${k}" style="text-align:start;min-height:92px"><b style="font-family:var(--head);font-size:22px">${n}</b><p class="note" style="margin:4px 0 0">${k==='tout'?'Un peu de tout':k==='cap'?'Qui fait quoi, et sur quelle touche':k==='maps'?'Lieux, mécaniques, callouts':k==='bases'?'Économie, Spike, vocabulaire':'Rôles, origines, ultimes'}</p></button>`).join('')}</div>
+${S.quiz.length?`<div class="sec"><h2>Derniers scores</h2></div><div class="card steps">${S.quiz.slice(-6).reverse().map(r=>`<div><span>${QCAT[r.c]}</span><b>${r.s}/10</b><div class="bar"><i style="width:${r.s*10}%"></i></div></div>`).join('')}</div>`:''}`;
+if(Q.i>=Q.qs.length)return `<div class="quiz card" style="text-align:center;padding:32px 20px">${ring(Q.score*10,140)}<h1 style="margin-top:12px">${Q.score}/10</h1><p>${Q.score>=9?'Excellent, tu maîtrises.':Q.score>=6?'Bien joué, encore un peu de révision.':'Continue : les questions ratées reviendront plus souvent.'}</p><div class="row" style="justify-content:center"><button class="btn red" data-start="${Q.cat}">Rejouer</button><button class="btn alt" data-reset>Changer de thème</button></div></div>`;
+const q=Q.qs[Q.i];const done=Q.ans!==null;
+return `<div class="quiz"><div class="prog"><span>${QCAT[Q.cat]} · question ${Q.i+1}/10</span><span>Score ${Q.score}</span></div><div class="bar"><i style="width:${Q.i*10}%"></i></div>
+<p class="q">${esc(q.q)}</p><div class="opts">${q.o.map((o,i)=>`<button data-o="${i}" ${done?'disabled':''} class="${done?(o===q.a?'good':(i===Q.ans?'bad':'')):''}">${esc(o)}</button>`).join('')}</div>
+${done?`<div class="card" style="margin-top:16px"><b>${q.o[Q.ans]===q.a?'Bonne réponse.':'Raté.'}</b> ${esc(q.x)}</div><div class="row" style="margin-top:14px"><button class="btn red" data-next>${Q.i===9?'Voir le score':'Question suivante'}</button></div>`:''}
+<div class="row" style="margin-top:20px"><button class="btn alt" data-reset>Quitter</button></div></div>`}
+
+function vCards(){if(!FC)return `<h1>Cartes mémoire</h1><p>Retourne la carte, puis dis si tu savais. Les cartes connues reviennent de moins en moins souvent.</p><div class="grid">${Object.entries(DECKS).map(([k,d])=>{const s=deckStats(k);return `<button class="card" data-deck="${k}" style="text-align:start"><b style="font-family:var(--head);font-size:22px">${d.n}</b><p class="note" style="margin:4px 0 10px">${s.due} à revoir · ${s.known}/${s.t} maîtrisées</p><div class="bar"><i style="width:${100*s.known/s.t}%"></i></div></button>`}).join('')}</div>`;
+const c=FC.list[FC.i];if(!c)return `<div class="fc card" style="text-align:center;padding:32px 20px"><h1>Session terminée</h1><p>${FC.ok} sues sur ${FC.list.length}. Les autres reviendront vite.</p><div class="row" style="justify-content:center"><button class="btn red" data-deck="${FC.k}">Encore</button><button class="btn alt" data-fcq>Autres paquets</button></div></div>`;
+return `<div class="fc"><div class="prog"><span>${DECKS[FC.k].n}</span><span>${FC.i+1}/${FC.list.length}</span></div>
+<button class="flip ${FC.flip?'on':''}" data-flip aria-label="Retourner la carte"><div class="in"><div class="face"><small>${esc(c.fs)}</small><span class="t">${esc(c.f)}</span><small>Touche pour retourner</small></div><div class="face b"><span class="t">${esc(c.b)}</span><small>${esc(c.bs)}</small></div></div></button>
+${FC.flip?`<div class="two"><button class="btn alt" data-k="0">À revoir</button><button class="btn red" data-k="1">Je savais</button></div>`:`<div class="two"><button class="btn alt" data-flip style="grid-column:1/-1">Voir la réponse</button></div>`}
+<div class="row" style="margin-top:18px"><button class="btn alt" data-fcq>Quitter</button></div></div>`}
+
+function vBases(){return `<h1>Les bases</h1><p>Ce qu'il faut savoir avant de lancer une partie classée.</p><div class="grid">${B.map(([t,d])=>`<div class="card"><h3>${t}</h3><p style="margin:0">${d}</p></div>`).join('')}</div>
+<div class="sec"><h2>Crédits gagnés par round</h2></div><div class="card steps">${[['1re défaite',1900],['2e défaite d\'affilée',2400],['3e et suivantes',2900],['Victoire',3000]].map(([l,v])=>`<div><span>${l}</span><b>${v.toLocaleString('fr-FR').replace(/\s/g,' ')}</b><div class="bar"><i style="width:${v/30}%"></i></div></div>`).join('')}</div>
+<div class="sec"><h2>Les rôles</h2></div><div class="grid">${Object.entries(R).map(([k,r])=>`<div class="card"><div class="row">${roleIcon(k)}<h3 style="margin:0">${r.n}</h3></div><p style="margin:10px 0 0">${r.d}</p></div>`).join('')}</div>
+<div class="sec"><h2>Vocabulaire</h2></div><div class="card"><dl class="gl">${GL.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl></div>
+<div class="row" style="margin-top:18px"><button class="btn red" data-start="bases">Quiz des bases</button></div>
+${REMOTE?`<div class="card" style="margin-top:22px"><b>Images hors ligne</b><p class="note" style="margin:4px 0 10px">${S.imgs?'Déjà téléchargées. Tu peux relancer pour récupérer les nouveautés.':'Portraits des agents et visuels des maps, environ 30 Mo.'}</p><button class="btn alt" data-dl>${S.imgs?'Mettre à jour les images':'Télécharger les images'}</button><p class="note" style="margin:12px 0 0">${RIOT}</p></div>`:''}
+<p class="note" style="margin-top:18px">Tes progrès sont gardés sur cet appareil. <button class="btn alt" data-wipe style="min-height:36px;padding:4px 14px;font-size:13px">Effacer mes progrès</button></p>`}
+
+const root=document.documentElement;
+function render(){const h=(location.hash||'#accueil').slice(1);let sec=h,html,aura='rgba(255,70,85,0)';
+if(h.startsWith('agent-')&&byId[h.slice(6)]){sec='agents';const a=byId[h.slice(6)];html=vAgent(a);aura=HUE[a.id]+'66'}
+else if(h.startsWith('map-')&&mapById[h.slice(4)]){sec='maps';html=vMap(mapById[h.slice(4)])}
+else html=({agents:vAgents,maps:vMaps,quiz:vQuiz,cartes:vCards,bases:vBases}[h]||(sec='accueil',vHome))();
+root.style.setProperty('--aura',aura);
+app.innerHTML=html;document.querySelectorAll('[data-s]').forEach(a=>a.dataset.s===sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));}
+function go(h){if(location.hash==='#'+h)render();else location.hash=h}
+
+function startDeck(k){const now=Date.now();const cs=DECKS[k].cards();const due=cs.filter(c=>!S.cards[c.id]||S.cards[c.id].due<=now);
+const list=shuf(due.length?due:cs).sort((a,b)=>((S.cards[a.id]||{b:0}).b)-((S.cards[b.id]||{b:0}).b)).slice(0,15);FC={k,list:shuf(list),i:0,flip:false,ok:0};touch()}
+const GAP=[0,6e4*10,864e5,3*864e5,7*864e5,21*864e5];
+
+app.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+if(d.role){flt.r=d.role;flt.q=''}
+if(d.r){flt.r=d.r;render();return}
+if(d.m){mapF=d.m;render();return}
+if(d.start||d.cat){e.preventDefault();newQuiz(d.start||d.cat);touch();go('quiz');scrollTo(0,0);return}
+if(d.o!==undefined&&Q&&Q.ans===null){Q.ans=+d.o;const q=Q.qs[Q.i];const ok=q.o[Q.ans]===q.a;if(ok)Q.score++;const s=S.st[q.id]||{ok:0,ko:0};ok?s.ok++:s.ko++;S.st[q.id]=s;save();render();return}
+if(d.next!==undefined){Q.i++;Q.ans=null;if(Q.i>=Q.qs.length){S.quiz.push({c:Q.cat,s:Q.score,t:Date.now()});S.quiz=S.quiz.slice(-30);save()}render();scrollTo(0,0);return}
+if(d.reset!==undefined){Q=null;render();return}
+if(d.deck){e.preventDefault();startDeck(d.deck);go('cartes');return}
+if(d.flip!==undefined){FC.flip=!FC.flip;render();return}
+if(d.k!==undefined){const c=FC.list[FC.i];const s=S.cards[c.id]||{b:0};s.b=d.k==='1'?Math.min(s.b+1,5):0;s.due=Date.now()+GAP[s.b];S.cards[c.id]=s;if(d.k==='1')FC.ok++;save();FC.i++;FC.flip=false;render();return}
+if(d.fcq!==undefined){FC=null;render();return}
+if(d.dl!==undefined){cacheImgs(t);return}
+if(d.wipe!==undefined){if(t.dataset.sure){S={st:{},cards:{},quiz:[],streak:{d:'',n:0}};save();render()}else{t.dataset.sure=1;t.textContent='Confirmer l\'effacement'}return}
+});
+app.addEventListener('input',e=>{if(e.target.id==='q'){flt.q=e.target.value;document.getElementById('list').innerHTML=agentList()}});
+addEventListener('keydown',e=>{if(location.hash==='#quiz'&&Q&&Q.i<Q.qs.length){if(Q.ans===null&&/^[1-4]$/.test(e.key)){app.querySelector(`[data-o="${e.key-1}"]`)?.click()}else if(Q.ans!==null&&e.key==='Enter'){e.preventDefault();app.querySelector('[data-next]')?.click()}}
+if(location.hash==='#cartes'&&FC&&FC.list[FC.i]){if(e.key===' '){e.preventDefault();FC.flip=!FC.flip;render()}else if(FC.flip&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){app.querySelector(`[data-k="${e.key==='ArrowRight'?1:0}"]`)?.click()}}});
+addEventListener('hashchange',()=>{render();if(!/^#(quiz|cartes)$/.test(location.hash))scrollTo(0,0)});
+render();
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
