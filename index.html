@@ -808,14 +808,16 @@ const roleImg=k=>`${MEDIA}agents/roles/${ROLEU[k]}/displayicon.png`;
 const vi=(fb,url)=>fb+(REMOTE&&url?`<img src="${url}" alt="" loading="lazy" decoding="async">`:'');
 const rankFb=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 9 17 21H7L3 9z" fill="${c}" opacity=".9"/><path d="M12 6 17 10 15 17H9L7 10z" fill="#0f1923" opacity=".35"/></svg>`;
 const rg=(k,s)=>`<span class="rg" style="--c:var(--${k});--z:${s||20}px">${vi(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${R[k].g}"/></svg>`,roleImg(k))}</span>`;
-const GCOL={gun:'#b3122a',mode:'#ff4655',rank:'#2a7f75',gear:'#3b4754',cross:'#6b3fd6',coins:'#c98a12',agents:'#2a5bd7',duo:'#0f8f84',bolt:'#8a3fd6',cal:'#d4801a',patch:'#5b6b7a',chart:'#c8102e',aim:'#7a2f2f'};
+const GCOL={star:'#e0a100',gun:'#b3122a',mode:'#ff4655',rank:'#2a7f75',gear:'#3b4754',cross:'#6b3fd6',coins:'#c98a12',agents:'#2a5bd7',duo:'#0f8f84',bolt:'#8a3fd6',cal:'#d4801a',patch:'#5b6b7a',chart:'#c8102e',aim:'#7a2f2f'};
 const GUIDES=[
 ['armes','Armes','Prix, dégâts et quoi acheter à chaque round','gun','Jouer',1],
 ['economie','Calculateur d\'économie','Acheter ou économiser ? L\'app te le dit','coins','Jouer',1],
+['choix','Quel agent jouer ?','5 questions pour trouver les agents faits pour toi','star','Jouer',1],
 ['roles','Ton rôle en partie','Quoi faire en attaque et en défense selon ton rôle','agents','Jouer',0],
 ['duos','Duos et contres','Les agents qui vont bien ensemble, et comment gêner les autres','duo','Jouer',0],
 ['ultimes','Points d\'ultime','Combien de points pour l\'ultime de chaque agent','bolt','Jouer',0],
 ['suivi','Suivi de tes parties','Note tes parties et vois tes stats par agent et par map','chart','Progresser',1],
+['objectif','Objectif de rang','Choisis ton rang visé et suis ta progression','rank','Progresser',1],
 ['recul','Guide du recul','Comment tirer avec chaque arme : tap, rafale, spray','aim','Jouer',0],
 ['lineups','Lineups','Placer ses capacités au bon endroit, avec des vidéos','cross','Progresser',0],
 ['routine','Routine d\'entraînement','Un programme sur 7 jours avec des cases à cocher','cal','Progresser',1],
@@ -1007,6 +1009,46 @@ ${st}${G.length?`<div class="sec"><h2>Par agent</h2></div><div class="g pad step
 function strat(m){const st=STRAT[m.id];if(!st)return '';const sites=Object.keys(st).filter(k=>k!=='tip');
 return `<div class="sec"><h2>Stratégies</h2></div><div class="g pad key-note" style="margin-bottom:10px"><p class="small" style="margin:0"><b>Clé de la map :</b> ${st.tip}</p></div><div class="strats">${sites.map(z=>`<div class="g pad st"><h3><span class="zl">${z}</span>Site ${z}</h3><div class="st2"><div><h4>${ic('play',14)}Attaque</h4><p class="small">${st[z][0]}</p></div><div><h4>${ic('rank',14)}Défense</h4><p class="small">${st[z][1]}</p></div></div></div>`).join('')}</div>`}
 
+/* ---------- Quel agent jouer, objectif de rang ---------- */
+const AGT={brimstone:[1,'s h p',"Fumées simples à placer depuis la carte : idéal pour débuter en contrôleur."],viper:[3,'s t p',"Murs et fumées toxiques pour tenir un site, mais il faut préparer ses placements."],omen:[2,'s m',"Fumées et téléportation : il surprend les ennemis par des angles inattendus."],killjoy:[1,'t i e',"Ses gadgets tiennent un site à sa place : parfaite pour défendre."],cypher:[2,'t i p',"Pièges et caméra : le roi de l'info et des contournements."],sova:[3,'i p',"Flèche de reconnaissance et drone : beaucoup d'info, avec des lineups à apprendre."],sage:[1,'h t e',"Soigne, ressuscite et bloque un passage avec son mur : utile dans toutes les parties."],phoenix:[1,'a f h e',"Flashs et soins sur lui-même : un duelliste simple et autonome."],jett:[3,'a m',"Très mobile, faite pour les joueurs qui visent bien et prennent des risques."],reyna:[2,'a m e',"Se soigne ou devient intouchable après un kill : parfaite pour porter une partie seul."],raze:[2,'a m',"Explosifs pour nettoyer les coins et entrer vite sur un site."],breach:[2,'f i',"Flashs et étourdissements à travers les murs pour ouvrir un site."],skye:[2,'f i h e',"Flashs guidés, infos et soins d'équipe : très complète."],yoru:[3,'a m p',"Feintes et téléportations : très fort, mais technique."],astra:[3,'s p',"Elle contrôle toute la map depuis le plan astral : il faut beaucoup réfléchir."],kayo:[1,'f i e',"Flash et couteau qui coupe les capacités ennemies : simple et efficace."],chamber:[2,'t m',"Sentinelle pour bons tireurs, avec son propre pistolet et son sniper."],neon:[2,'a m',"Vitesse et glissade : l'entrée la plus rapide du jeu."],fade:[2,'i f',"Révèle et aveugle les ennemis : un initiateur polyvalent."],harbor:[2,'s p',"Murs d'eau pour couper de grandes lignes de vue."],gekko:[1,'f i e',"Créatures réutilisables, et il peut planter ou désamorcer à distance."],deadlock:[2,'t e',"Murs et filets pour bloquer les entrées."],iso:[2,'a e',"Fait pour les duels : bouclier et 1 contre 1 forcé."],clove:[1,'s a h e',"Fumées même après sa mort, et elle peut se relever : contrôleur agressif."],vyse:[2,'t p',"Pièges de métal qui aveuglent et désarment."],tejo:[2,'i p',"Missiles guidés et drone : un initiateur qui agit à distance."],waylay:[3,'a m',"Ultra rapide : elle entre et ressort d'un site en un éclair."],veto:[2,'t m',"Neutralise les gadgets ennemis et se téléporte : une sentinelle moderne."],miks:[2,'s h',"Fumées instantanées, soins et boost pour un allié."],hush:[3,'a m p',"Le dash le plus long du jeu et beaucoup de techniques à maîtriser."]};
+const PKQ=[
+['Comment aimes-tu jouer ?',[['Entrer en premier et chercher les kills',{a:3}],['Préparer l\'entrée de l\'équipe (flashs, infos)',{f:3,i:1}],['Bloquer la vue avec des fumées',{s:3}],['Défendre un site et surveiller les flancs',{t:3}]]],
+['Ta visée, honnêtement ?',[['Je débute',{h:1,t:1,s:1,e:1}],['Correcte',{}],['Très bonne',{a:2,m:1}]]],
+['Qu\'est-ce qui te plaît le plus ?',[['Aider mes coéquipiers (soins, boosts)',{h:3}],['Faire des actions spectaculaires',{m:3,a:1}],['Savoir où sont les ennemis',{i:3}],['Préparer des pièges et des plans',{p:2,t:1}]]],
+['Combien de touches veux-tu apprendre ?',[['Le moins possible : simple et efficace',1],['Un peu de réflexion, ça me va',2],['J\'aime les agents techniques',3]]],
+['Tu joues surtout…',[['Seul, avec des inconnus',{e:2,h:1}],['Avec des amis',{f:1,s:1,i:1}]]]];
+let PK=[];
+function pickAgents(){const sc={};A.forEach(a=>{const g=AGT[a.id];if(!g)return;const tg=g[1].split(' ');let s=0;PK.forEach((o,qi)=>{const w=PKQ[qi][1][o][1];if(typeof w==='number')s-=Math.abs(g[0]-w)*2;else for(const k in w)if(tg.includes(k))s+=w[k]});sc[a.id]=s});return Object.keys(sc).sort((x,y)=>sc[y]-sc[x]).slice(0,3)}
+function vPick(){const qi=PK.length;
+if(qi>=PKQ.length){const top=pickAgents();return `<div class="pagehead"><h1>Tes agents</h1></div><p class="mute">D'après tes réponses, voici les 3 agents à essayer en premier.</p>
+<div class="duos">${top.map((id,i)=>{const a=byId[id];return `<div class="g pad duo"><a class="dh" href="#agent-${id}">${avatar(a,56)}<b>${i?'':'Meilleur choix : '}${a.n}<span class="tiny mute" style="display:block;font-weight:500">${R[a.r].n}</span></b></a><p class="small" style="margin:8px 0 10px">${AGT[id][2]}</p><button class="btn s g" data-fav="${id}" style="width:100%">${ic('star',18)}${(S.fav||[]).includes(id)?'Dans mes agents':'Ajouter à mes agents'}</button></div>`}).join('')}</div>
+<div class="two" style="max-width:560px;margin-top:16px"><button class="btn p" data-pkreset>${ic('swap')}Recommencer</button><a class="btn s g" href="#roles">${ic('agents')}Les rôles</a></div>`}
+const [q,os]=PKQ[qi];return `<div class="pagehead"><h1>Quel agent jouer ?</h1></div><p class="mute">5 questions sur ta façon de jouer, puis 3 agents conseillés.</p>
+<div class="g qcard" style="margin-top:14px"><div class="cat">Question ${qi+1}/${PKQ.length}</div><p class="q">${q}</p></div>
+<div class="opts">${os.map(([t],i)=>`<button class="opt g" data-pk="${i}"><span class="l">${'ABCD'[i]}</span>${t}</button>`).join('')}</div>
+${qi?`<button class="btn s g" data-pkback style="margin-top:14px">${ic('back')}Question précédente</button>`:''}`}
+const isComp=x=>x.mo===GMODES[0]||/^Comp/.test(x.mo||'');
+const TIERS=RANKS.flatMap((r,i)=>i<RANKS.length-1?[1,2,3].map(d=>r[0]+' '+d):[r[0]]);
+const RRW=20,RRL=18;
+function vGoal(){const g=S.goal;const sel=(id,v)=>`<select id="${id}">${TIERS.map((t,i)=>`<option value="${i}"${i===v?' selected':''}>${t}</option>`).join('')}</select>`;
+const form=`<div class="g pad eco"><div class="flds"><label class="fld"><span>Ton rang actuel</span>${sel('o-c',g?g.c:6)}</label><label class="fld"><span>Tes RR actuels (0 à 99)</span><input id="o-r" inputmode="numeric" value="${g?g.r:0}"></label><label class="fld"><span>Rang visé</span>${sel('o-t',g?g.t:9)}</label></div>
+<button class="btn p" data-goalsave style="margin-top:14px;width:100%">${ic('check')}${g?'Mettre à jour mon rang':'Fixer mon objectif'}</button><p class="small ko-msg" id="o-err" style="margin:8px 0 0"></p></div>`;
+let body='';
+if(g){const need=Math.max(0,(g.t-g.c)*100-g.r);const G=games().filter(x=>x.t>=g.s&&isComp(x));const w=G.filter(x=>x.r==='V').length,l=G.filter(x=>x.r==='D').length;const est=w*RRW-l*RRL;const pct=need?Math.max(0,Math.min(100,Math.round(100*est/need))):100;const left=Math.max(0,need-est);
+const by=k=>{const o={};games().filter(x=>isComp(x)).forEach(x=>(o[x[k]]=o[x[k]]||[]).push(x));return Object.entries(o).filter(([,v])=>v.length>=3).map(([id,v])=>[id,wr(v),v.length]).sort((a,b)=>b[1]-a[1])};
+const ba=by('a'),bm=by('m');const tips=[];
+if(ba.length)tips.push(`Ton meilleur agent en classé : <b>${byId[ba[0][0]]?byId[ba[0][0]].n:'?'}</b> (${ba[0][1]} % de victoires). Joue-le quand tu veux gagner des RR.`);
+if(bm.length>1)tips.push(`Map à travailler : <b>${mapById[bm[bm.length-1][0]]?mapById[bm[bm.length-1][0]].n:'?'}</b> (${bm[bm.length-1][1]} % de victoires). Révise ses callouts et ses stratégies.`);
+if(!G.length)tips.push('Enregistre tes parties classées dans le Suivi (mode Compétition) : la progression se met à jour toute seule.');
+tips.push('Objectif de la semaine : 3 victoires de plus que de défaites, soit environ +60 RR.');
+body=`<div class="g pad" style="margin-top:14px"><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-family:var(--head);font-size:20px">${TIERS[g.c]} → ${TIERS[g.t]}</b><span class="mute small">${need} RR à gagner</span></div>
+<div class="bar" style="margin:12px 0 8px"><i style="width:${pct}%"></i></div><span class="small">${need?`${pct} % fait · encore environ <b>${Math.ceil(left/RRW)} victoires</b> de plus que de défaites`:'Objectif atteint, bravo ! Fixe-toi le rang suivant.'}</span></div>
+<div class="tiles2"><div class="g pad"><span class="tiny mute">Victoires</span><b>${w}</b></div><div class="g pad"><span class="tiny mute">Défaites</span><b>${l}</b></div><div class="g pad"><span class="tiny mute">RR estimés</span><b>${est>0?'+':''}${est}</b></div></div>
+<div class="sec"><h2>Conseils</h2></div><ul class="tips g pad">${tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+<p class="tiny mute foot">Estimation : environ +${RRW} RR par victoire et -${RRL} par défaite, à partir de tes parties classées notées depuis le ${new Date(g.s).toLocaleDateString('fr-FR')}. Ton vrai RR est dans le jeu : mets-le à jour ici de temps en temps.</p>`}
+return `<div class="pagehead"><h1>Objectif de rang</h1></div><p class="mute">Choisis le rang que tu vises. L'app suit ta progression avec les parties classées de ton Suivi.</p>${form}${body}
+<div class="two" style="max-width:560px;margin-top:16px"><a class="btn p" href="#suivi">${ic('chart')}Noter une partie</a><a class="btn s g" href="#rangs">${ic('rank')}Les rangs</a></div>`}
+
 /* ---------- Quiz ciblés ---------- */
 function scoped(cat){if(cat.startsWith('agent:')){const a=byId[cat.slice(6)];const act=a.ab.filter(b=>b[0]!=='P');return [
 ()=>{const b=pick(act);return{id:'cap:'+a.id,q:`Quelle capacité de ${a.n} est sur ${b[0]} ?`,o:shuf(act.map(x=>x[1])),a:b[1],x:`${b[1]} (${b[0]}) : ${b[2]}`}},
@@ -1042,7 +1084,7 @@ function toast(m){let t=document.getElementById('toast');if(!t){t=document.creat
 /* ---------- Rendu ---------- */
 function header(sec,h){let left;
 if(sec==='session'){left=`<button class="ib g" data-close aria-label="Fermer la session">${ic('close')}</button><span class="hdtitle">${Q&&h==='quiz'?'Quiz · '+esc(catName(Q.cat)):FC?(FC.k==='mix'?'Révision du jour':DECKS[FC.k].n):''}</span>`}
-else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups|economie|ultimes|duos|roles|routine|patchs|suivi|recul)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Retour : ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
+else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups|economie|ultimes|duos|roles|routine|patchs|suivi|recul|choix|objectif)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Retour : ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
 else left=`<a class="brand" href="#accueil"><svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0f1923"/><path d="M0 400 512 330v182H0z" fill="#ff4655" opacity=".08"/><path d="M104 118 190 118 286 356 243 412Z" fill="#ff4655"/><path d="M408 118 322 118 268 252 311 322Z" fill="#ff4655"/><path d="M256 132 284 166 256 200 228 166Z" fill="#ece8e1"/></svg>Carnet tactique</a>`;
 hd.innerHTML=left+`<nav class="side g" aria-label="Sections">${TABS.map(([t,n])=>`<a href="#${t}" ${t===sec?'aria-current="page"':''}>${n}</a>`).join('')}</nav><a class="lang" href="en.html${location.hash}" hreflang="en" lang="en" aria-label="English version">EN</a>`}
 function render(nav){const h=(location.hash||'#accueil').slice(1);let sec=h,html,aura='transparent';
@@ -1050,7 +1092,7 @@ if(h.startsWith('agent-')&&byId[h.slice(6)]){sec='agents';const a=byId[h.slice(6
 else if(h.startsWith('map-')&&mapById[h.slice(4)]){sec='maps';html=vMap(mapById[h.slice(4)])}
 else if(h==='quiz'&&Q){sec='session';html=vQuiz()}
 else if(h==='cartes'&&FC){sec='session';html=vCards()}
-else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='economie'){sec='bases';html=vEco()}else if(h==='suivi'){sec='bases';html=vTracker()}else if(h==='recul'){sec='bases';html=vWeapons()}else if(h==='ultimes'){sec='bases';html=vUlts()}else if(h==='duos'){sec='bases';html=vDuos()}else if(h==='roles'){sec='bases';html=vRolePlay()}else if(h==='routine'){sec='bases';html=vRoutine()}else if(h==='patchs'){sec='bases';html=vPatchs()}else if(h==='lineups'){sec='bases';html=vLineups()}
+else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='economie'){sec='bases';html=vEco()}else if(h==='suivi'){sec='bases';html=vTracker()}else if(h==='recul'){sec='bases';html=vWeapons()}else if(h==='choix'){sec='bases';html=vPick()}else if(h==='objectif'){sec='bases';html=vGoal()}else if(h==='ultimes'){sec='bases';html=vUlts()}else if(h==='duos'){sec='bases';html=vDuos()}else if(h==='roles'){sec='bases';html=vRolePlay()}else if(h==='routine'){sec='bases';html=vRoutine()}else if(h==='patchs'){sec='bases';html=vPatchs()}else if(h==='lineups'){sec='bases';html=vLineups()}
 else if(h==='agents')html=vAgents();else if(h==='maps')html=vMaps();else if(h==='bases')html=vBases();
 else if(h==='reviser'||h==='quiz'||h==='cartes'){sec='reviser';html=vReviser()}
 else{sec='accueil';html=vHome()}
@@ -1084,10 +1126,16 @@ if(d.k!==undefined){answerCard(d.k==='1');return}
 if(d.dl!==undefined){cacheImgs(t);return}
 if(d.plan!==undefined){planHide=!planHide;const y=scrollY;render(false);scrollTo(0,y);return}
 if(d.pt!==undefined){t.classList.toggle('on');return}
-if(d.fav){S.fav=favs();const i=S.fav.indexOf(d.fav);i<0?S.fav.push(d.fav):S.fav.splice(i,1);save();t.setAttribute('aria-pressed',i<0);toast(i<0?'Ajouté à Mes agents':'Retiré de Mes agents');return}
+if(d.fav){S.fav=favs();const i=S.fav.indexOf(d.fav);i<0?S.fav.push(d.fav):S.fav.splice(i,1);save();t.setAttribute('aria-pressed',i<0);toast(i<0?'Ajouté à Mes agents':'Retiré de Mes agents');if(location.hash==='#choix'){const y=scrollY;render(false);scrollTo(0,y)}return}
 if(d.rt){S.rt=S.rt||{};S.rt[d.rt]=!S.rt[d.rt];if(!S.rt[d.rt])delete S.rt[d.rt];save();const y=scrollY;render(false);scrollTo(0,y);return}
 if(d.rtreset!==undefined){S.rt={};save();render(false);return}
 if(d.res){GF.r=d.res;app.querySelectorAll('[data-res]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+if(d.pk){PK.push(+d.pk);render(false);scrollTo(0,0);return}
+if(d.pkback!==undefined){PK.pop();render(false);return}
+if(d.pkreset!==undefined){PK=[];render(false);scrollTo(0,0);return}
+if(d.goalsave!==undefined){const c=+document.getElementById('o-c').value,tg=+document.getElementById('o-t').value,rv=document.getElementById('o-r').value.trim(),r=rv===''?0:Math.round(+rv);const er=document.getElementById('o-err');
+if(isNaN(r)||r<0||r>99){er.textContent='Les RR vont de 0 à 99.';return}if(tg<=c){er.textContent='Choisis un rang visé au-dessus de ton rang actuel.';return}
+S.goal={c,r,t:tg,s:Date.now()};save();render(false);toast('Objectif enregistré');return}
 if(d.addgame!==undefined){const er=document.getElementById('g-err');if(!GF.a||!GF.m||!GF.r){er.textContent='Choisis au moins l\'agent, la map et le résultat.';return}const n=v=>v===''||isNaN(+v)?null:Math.max(0,Math.round(+v));
 games().push({t:Date.now(),a:GF.a,m:GF.m,mo:GF.mo,r:GF.r,sc:GF.sc.slice(0,10),k:n(GF.k),d:n(GF.d),as:n(GF.as),n:GF.n.slice(0,140)});if(S.games.length>500)S.games=S.games.slice(-500);save();Object.assign(GF,{r:'',k:'',d:'',as:'',sc:'',n:''});render(false);toast('Partie enregistrée');return}
 if(d.delgame){if(t.dataset.sure){S.games=games().filter(g=>String(g.t)!==d.delgame);save();const y=scrollY;render(false);scrollTo(0,y)}else{t.dataset.sure=1;t.style.color='var(--red)';toast('Touche encore pour supprimer')}return}
