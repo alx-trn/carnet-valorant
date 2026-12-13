@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tactical Notebook Valorant</title>
+<meta name="claude:search" content="Offline learning app for Valorant: 30 agents with roles and abilities, 13 maps with callouts and strategies, weapons and recoil, economy, ranks, settings, lineups, game tracker, quizzes and flashcards.">
+<meta name="theme-color" content="#e9e6e0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1017" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Carnet Valo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f1eee8,#0e1318);--s1:light-dark(#ffffff,#171e25);--s2:light-dark(#e9e4db,#202932);--s3:light-dark(#ddd6ca,#2a3540);
+--line:light-dark(#d9d2c6,#2b3642);--ink:light-dark(#10161c,#ece8e1);--mute:light-dark(#56606a,#97a3ae);
+--red:#ff4655;--red2:#e0283b;--redink:light-dark(#c8102e,#ff6b77);--ok:light-dark(#0b7a55,#3ddc97);--ko:light-dark(#c8102e,#ff6b77);
+--D:#ff4655;--I:light-dark(#0f8f84,#2ec4b6);--C:light-dark(#6b55e0,#a596ff);--S:light-dark(#2563d9,#5b9bff);
+--head:"Chakra Petch",system-ui,sans-serif;--tab:64px;--cut:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--head);line-height:1.06;margin:0 0 .35em}
+h1{font-size:clamp(32px,6.5vw,48px)}h2{font-size:clamp(22px,3.6vw,28px)}h3{font-size:19px}
+p{margin:0 0 .8em}
+button,input,textarea{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+input::-webkit-search-cancel-button,input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+.i{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;width:1.25em;height:1.25em;flex:none}
+.mute{color:var(--mute)}.small{font-size:14px}.tiny{font-size:13px}
+/* surfaces pleines, coin coupé */
+.g{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:6px;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.g.flat{clip-path:none}
+.pad{padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack{display:grid;gap:10px}
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 20px;font-weight:700;font-size:16px;line-height:1.2;border-radius:4px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));transition:background-color .15s,transform .1s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px}
+.btn.p{background:var(--red);color:#fff}
+.btn.s{background:var(--s2);color:var(--ink);border:0}
+.btn.s.g{border:0}
+.btn.w{width:100%}
+@media(hover:hover){.btn.p:hover{background:var(--red2)}.btn.s:hover{background:var(--s3)}.acard:hover,.mcard:hover,.qtile:hover,.tile:hover{border-color:var(--red)}}
+.ib{width:44px;height:44px;display:inline-grid;place-items:center;flex:none;border-radius:4px;background:var(--s2);color:var(--ink)}
+.ib.g{border:0;clip-path:none}
+.ib svg{width:22px;height:22px}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:3px;background:var(--s2);color:var(--ink)}
+.chip.D{background:color-mix(in srgb,var(--D) 22%,var(--s1))}.chip.I{background:color-mix(in srgb,var(--I) 24%,var(--s1))}
+.chip.C{background:color-mix(in srgb,var(--C) 24%,var(--s1))}.chip.S{background:color-mix(in srgb,var(--S) 24%,var(--s1))}
+.chip.red{background:var(--red);color:#fff}
+.chip.dark{background:#0e1318;color:#fff}
+/* en-head */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+.top.g{clip-path:none;border-width:0 0 1px;border-radius:0}
+.top .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:10px;height:58px}
+.brand{font-family:var(--head);font-weight:700;font-size:19px;display:flex;gap:10px;align-items:center;margin-inline-end:auto}
+.hdtitle{font-family:var(--head);font-weight:700;font-size:18px;margin-inline-end:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side{display:none}
+.lang{flex:none;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.04em;padding:6px 9px;border:1px solid var(--line);color:var(--mute);border-radius:4px}.lang:hover{color:var(--ink);border-color:var(--mute)}
+@media (max-width:360px){.btn{padding:12px;font-size:15px;gap:6px}}
+/* onglets */
+nav.tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--s1);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav.tabs.g{clip-path:none;border-radius:0;border-width:1px 0 0}
+nav.tabs .ind{display:none}
+nav.tabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--tab);font-size:11.5px;font-weight:600;color:var(--mute)}
+nav.tabs a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a[aria-current]{color:var(--redink)}
+nav.tabs a[aria-current]::before{content:"";position:absolute;top:-1px;left:28%;right:28%;height:3px;background:var(--red)}
+body.focus nav.tabs{display:none}
+main{max-width:1240px;margin:auto;padding:18px max(16px,env(safe-area-inset-right)) calc(var(--tab) + 28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+body.focus main{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+@media(min-width:900px){nav.tabs{display:none}.side{display:flex;gap:2px}.side.g{clip-path:none;border:0;background:none}
+ .side a{padding:8px 14px;color:var(--mute);font-weight:600;font-size:15px;border-radius:4px}
+ .side a[aria-current]{color:var(--ink);background:var(--s2)}
+ main{padding-bottom:56px}body.focus .side{display:none}}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pagehead h1{margin:0}
+.sec{margin:28px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}.sec h2{margin:0}
+.sec a{color:var(--redink);font-weight:600;font-size:15px}
+/* accueil */
+.today{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden;padding:0}
+.today .pic{position:relative;min-height:260px;background:var(--s2)}
+.today .pic>svg,.today .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.today .box{padding:22px;display:flex;flex-direction:column;justify-content:center}
+.today .box.g{clip-path:none;border:0;background:none}
+.today .box h1{font-size:clamp(28px,5vw,40px)}
+.today .chip.dark{position:absolute;top:12px;left:12px;z-index:1}
+@media(max-width:700px){.today{grid-template-columns:1fr}.today .pic{min-height:0;aspect-ratio:16/8}}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;text-align:start}
+.tile svg.ring{grid-row:span 2}
+.tile b{font-family:var(--head);font-size:18px;line-height:1.1;overflow-wrap:anywhere}
+@media(max-width:420px){.tile{padding:12px;gap:2px 10px}.tile svg.ring{width:46px;height:46px}.tile b{font-size:16px}}
+.hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hscroll>*{flex:none;scroll-snap-align:start}
+.hscroll::-webkit-scrollbar{display:none}
+/* agents */
+.agrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+@media(max-width:420px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.acard{display:block;overflow:hidden;padding:0;content-visibility:auto;contain-intrinsic-size:auto 230px}
+.hscroll .acard{width:148px}
+.art{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--g2),var(--g1))}
+.acard .art{aspect-ratio:1}
+.art>svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62%;height:auto}
+.art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art:has(>img)>svg{display:none}
+.acard .lab{padding:10px 12px 12px}
+.acard .lab.g{clip-path:none;border:0;border-radius:0;background:none}
+.acard .lab b{display:block;font-family:var(--head);font-size:18px;line-height:1.1;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search{display:flex;align-items:center;gap:8px;padding:0 6px 0 14px;margin-bottom:12px}
+.search.g{clip-path:none}
+.search svg{width:20px;height:20px;color:var(--mute)}
+.search input{flex:1;min-height:50px;border:0;background:none;font-size:16px;outline:none}
+.search .ib{width:38px;height:38px;background:none}
+.seg{display:flex;gap:4px;overflow-x:auto;margin-bottom:16px;scrollbar-width:none;padding:0;background:none}
+.seg.g{clip-path:none;border:0;background:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 14px;border-radius:4px;font-weight:600;font-size:15px;color:var(--mute);background:var(--s1);border:1px solid var(--line)}
+.seg button svg{width:18px;height:18px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button[aria-pressed=true] svg{stroke:currentColor}
+.seg .n{font-size:12px;opacity:.7}
+/* fiche agent */
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+@media(max-width:820px){.dgrid{grid-template-columns:1fr}}
+.dhero{overflow:hidden;padding:0}
+.dhero .art{height:clamp(300px,50vh,480px)}
+.dhero .art>img{object-fit:cover;object-position:50% 0}
+.dhero .art>svg{width:min(220px,50%)}
+.dhero .lab{padding:16px 18px}
+.dhero .lab.g{clip-path:none;border:0;border-radius:0;background:var(--s1)}
+.dhero .lab h1{margin:0 0 8px}
+.navarrows{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between}
+.navarrows .ib{background:rgba(14,19,24,.7);color:#fff}
+.abil{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px}
+.key{position:relative;width:54px;height:54px;display:grid;place-items:center;border-radius:4px;font-family:var(--head);font-size:22px;font-weight:700;color:#fff;background:var(--c2)}
+.key.X{background:var(--red)}
+.key img{width:34px;height:34px;object-fit:contain}
+.key em{font-style:normal}
+.key:has(img) em{position:absolute;right:-5px;bottom:-5px;font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:3px;background:var(--ink);color:var(--bg)}
+.abil h3{margin:1px 0 4px;font-size:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.abil p{margin:0;color:var(--mute);font-size:15px}
+/* maps */
+.mgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.mcard{display:block;overflow:hidden;padding:0;content-visibility:auto;contain-intrinsic-size:auto 170px}
+.mpic{position:relative;aspect-ratio:7/2;overflow:hidden;background:var(--s2)}
+.mpic>svg,.mpic img.mp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mcard .lab{padding:10px 14px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mcard .lab.g{clip-path:none;border:0;border-radius:0;background:none}
+.mcard .lab b{font-family:var(--head);font-size:21px;line-height:1.1;display:block}
+.mcard .chip.red{position:absolute;top:8px;left:8px}
+.mhero{position:relative;overflow:hidden;padding:0;margin-bottom:12px}
+.mhero .shot{position:relative;aspect-ratio:16/8;max-height:420px;width:100%}
+.mhero .shot>svg,.mhero .shot img.mp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mhero .lab{padding:16px 18px}
+.mhero .lab.g{clip-path:none;border:0;border-radius:0;background:none}
+.mhero .lab h1{margin:0 0 8px}
+.zones{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.zone{padding:16px}
+.zone h3{display:flex;align-items:center;gap:10px}
+.zl{width:32px;height:32px;border-radius:3px;display:grid;place-items:center;font-family:var(--head);color:#fff;font-size:16px;background:var(--red)}
+.zl.m{background:#2a5bd7}.zl.o{background:#56606a}
+.zone ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.zone li{padding:4px 10px;border-radius:3px;font-size:15px;background:var(--s2)}
+.key-note{border-left:4px solid var(--red)}
+/* réviser */
+.qgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.qtile{padding:14px 16px;text-align:start;display:grid;grid-template-columns:46px minmax(0,1fr);gap:2px 14px;align-items:center;width:100%}
+.qtile .ic{grid-row:span 2;width:46px;height:46px;border-radius:4px;display:grid;place-items:center;color:#fff;background:var(--b)}
+.qtile .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.qtile b{font-family:var(--head);font-size:19px;line-height:1.1}
+.qtile span{font-size:14px;color:var(--mute)}
+.bar{display:block;height:6px;border-radius:2px;background:var(--s2);overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.qtile .bar{grid-column:1/-1;margin-top:8px}
+/* session */
+.sess{max-width:680px;margin:auto}
+.dots{display:grid;grid-auto-flow:column;gap:4px;margin:4px 0 16px}
+.dots i{height:5px;border-radius:1px;background:var(--s3)}
+.dots i.ok{background:var(--ok)}.dots i.ko{background:var(--ko)}.dots i.cur{background:var(--ink)}
+.qcard{padding:20px;margin-bottom:12px}
+.qcard .cat{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.q{font-family:var(--head);font-size:clamp(22px,4.6vw,30px);line-height:1.2;margin:0}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;text-align:start;min-height:58px;padding:10px 16px 10px 12px;font-size:17px;font-weight:500;width:100%}
+.opt .l{width:34px;height:34px;border-radius:3px;display:grid;place-items:center;font-family:var(--head);font-weight:700;background:var(--s2)}
+.opt .l svg{width:18px;height:18px;stroke-width:3}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--s1))}.opt.good .l{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 12%,var(--s1))}.opt.bad .l{background:var(--ko);color:#fff}
+.opt:disabled:not(.good):not(.bad){opacity:.5}
+.fb{margin-top:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.fb .badge{width:32px;height:32px;border-radius:3px;display:grid;place-items:center;color:#fff}
+.fb .badge svg{width:20px;height:20px;stroke-width:3}
+.fb.ok{border-color:var(--ok)}.fb.ko{border-color:var(--ko)}
+.fb.ok .badge{background:var(--ok)}.fb.ko .badge{background:var(--ko)}
+.fb b{display:block;margin-bottom:2px}
+.dock{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));margin-top:14px;z-index:5}
+.result{text-align:center;padding:26px 20px}
+.mist{text-align:start;padding:14px 16px}
+.mist b{display:block}
+.deckwrap{position:relative;max-width:520px;margin:auto}
+.flip{cursor:pointer;-webkit-user-select:none;user-select:none;width:100%;height:clamp(280px,48vh,400px);perspective:1200px;display:block;touch-action:pan-y;position:relative;z-index:2}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .4s ease;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:6px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;background:var(--s1);border:1px solid var(--line)}
+.face.b{transform:rotateY(180deg);background:var(--red);border-color:var(--red);color:#fff}
+.face .t{font-family:var(--head);font-size:clamp(26px,6vw,36px);line-height:1.12}
+.face small{color:var(--mute);font-size:15px}.face.b small{color:#fff;font-size:16px;max-width:36ch}
+.face .hint{position:absolute;bottom:14px;left:0;right:0;font-size:13px;color:var(--mute)}
+.ghost{position:absolute;left:5%;right:5%;top:10px;height:clamp(280px,48vh,400px);z-index:1;transform:scale(.97);background:var(--s2);border:0;clip-path:none}
+.stamp{position:absolute;top:20px;padding:5px 12px;border-radius:3px;font-weight:700;font-family:var(--head);font-size:20px;opacity:0;z-index:3;pointer-events:none;border:3px solid}
+.stamp.yes{right:20px;color:var(--ok);border-color:var(--ok)}.stamp.no{left:20px;color:var(--ko);border-color:var(--ko)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.two .btn{white-space:nowrap;padding-inline:12px;font-size:15.5px;overflow:hidden;text-overflow:ellipsis}
+.steps{display:grid;gap:12px}
+.steps div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}.steps .bar{grid-column:1/-1}
+dl.gl{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:10px 18px;margin:0}
+dl.gl dt{font-weight:700}dl.gl dd{margin:0;color:var(--mute)}
+@media(max-width:520px){dl.gl{grid-template-columns:1fr;gap:2px}dl.gl dd{margin-bottom:10px}}
+.rico{width:42px;height:42px;border-radius:4px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 18%,var(--s1))}
+.empty{padding:28px;text-align:center}
+.foot{margin-top:26px}
+.av{position:relative;display:block;flex:none;width:var(--s);height:var(--s)}
+.av svg,.av img{position:absolute;inset:0;width:100%;height:100%;border-radius:4px}
+textarea.code{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:12px;border-radius:4px;border:1px solid var(--line);color:var(--ink);background:var(--s2);margin:10px 0;resize:vertical}
+.ok-msg{color:var(--ok);font-weight:600}.ko-msg{color:var(--ko);font-weight:600}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;padding:12px 18px;font-weight:600;max-width:90vw;text-align:center;background:var(--ink);color:var(--bg);border-radius:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* guides */
+nav.tabs a svg,.side svg,.qtile .ic svg{stroke-linejoin:miter;stroke-linecap:square}
+.rg{width:var(--z);height:var(--z);flex:none;display:inline-grid;place-items:center;position:relative;background:var(--c);clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.rg>svg{width:70%;height:70%;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:square;stroke-linejoin:miter}
+.rg>img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain}
+.rg:has(>img)>svg{display:none}
+.seg .rg{margin-right:2px}
+.qtile .ic .rg{background:none;clip-path:none}
+.vi{position:relative;display:grid;place-items:center;flex:none}
+.vi>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.vi:has(>img)>svg{visibility:hidden}
+.guides{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));margin-top:16px}
+.modes{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:16px}
+.mode{padding:16px 18px}
+.mode.star{border-color:var(--red);box-shadow:inset 3px 0 0 var(--red)}
+.mh{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.mh .vi{width:54px;height:54px;background:#1a2430;color:#fff;clip-path:polygon(0 0,100% 0,100% 74%,74% 100%,0 100%)}
+.mh .vi>svg{width:26px;height:26px}
+.mh .vi>img{inset:9px;width:36px;height:36px}
+.mh h3{margin:0 0 6px;font-family:var(--head);font-size:21px;line-height:1.1}
+.mh .row{gap:6px}
+.tips{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.tips li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.45}
+.tips li::before{content:"";position:absolute;left:2px;top:.5em;width:8px;height:8px;background:var(--red);transform:rotate(45deg)}
+.ranks{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 6px;margin-top:16px;text-align:center}
+.rk{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rk .vi{width:54px;height:54px;margin-bottom:4px}
+.rk .vi>svg{width:44px;height:44px}
+.rk b{font-family:var(--head);font-size:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:700}
+.jumps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.jumps .chip{cursor:pointer;padding:7px 12px;font-size:14px;border:1px solid var(--line)}
+.set{padding:16px 18px;margin-top:14px;scroll-margin-top:80px}
+.set h2{display:flex;align-items:center;gap:10px;font-size:22px;margin:0 0 6px}
+.set h2 .i{color:var(--red)}
+.set dl{margin:0}
+.set dl>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:4px 16px;padding:11px 0;border-top:1px solid var(--line)}
+.set dl>div:first-child{border-top:0}
+.set dt{font-weight:600;font-size:15px}
+.set dd{margin:0;display:flex;flex-direction:column;gap:3px}
+.set dd b{color:var(--redink);font-size:15px}
+.set dd span{font-size:13.5px;color:var(--mute);line-height:1.4}
+@media(max-width:560px){.set dl>div{grid-template-columns:1fr}}
+.xh{display:flex;align-items:center;gap:12px;margin:6px 0 8px}
+.xh svg{width:60px;height:60px;background:#5a6b70;flex:none}
+.weaps{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.weap{padding:14px 16px}
+.wtop{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
+.wtop h3{margin:0;font-family:var(--head);font-size:22px;line-height:1}
+.price{font-weight:700;color:var(--redink);font-size:15px}
+.wimg{flex:1;max-width:170px;height:52px;display:flex;align-items:center;justify-content:flex-end}
+.wimg img{max-width:100%;max-height:52px;object-fit:contain;filter:brightness(0) invert(var(--inv,0))}
+@media(prefers-color-scheme:dark){.wimg img{--inv:1;filter:none}}
+.dmg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 8px}
+.dmg span{background:var(--s2);padding:6px 8px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center}
+.dmg b{font-family:var(--head);font-size:20px;color:var(--ink);line-height:1.1}
+.wst{gap:6px;margin-bottom:8px}
+.weap p{margin:0}
+.buys{display:grid;gap:14px}
+.buys h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px;font-size:17px}
+.tgl{cursor:pointer;border:1px solid var(--line);padding:6px 12px;font-size:13.5px}
+.tgl[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.plan{position:relative;aspect-ratio:1;max-width:620px;margin:0 auto;background:#121a22;overflow:hidden}
+.plan>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.9}
+.pt{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:0;height:0}
+.pt::before{content:"";position:absolute;width:6px;height:6px;background:#ff4655;transform:rotate(45deg)}
+.pt span{position:absolute;top:4px;white-space:nowrap;font-size:clamp(8.5px,1.9vw,12px);font-weight:700;color:#fff;background:rgba(15,25,35,.78);padding:1px 4px;line-height:1.3;pointer-events:none}
+.pt.sp::before{background:#3ad6c0}
+.plan.hide .pt span{display:none}
+.plan.hide .pt::after{content:"";position:absolute;width:30px;height:30px}
+.plan.hide .pt.on span{display:block;background:#ff4655}
+.comp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
+.cm{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.cm b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cm .tiny{font-size:11px}
+@media(max-width:420px){.cm .av,.cm>svg{--s:48px!important;width:48px;height:48px}}
+.lu{margin-top:14px}
+.lu h3{display:flex;align-items:center;gap:8px;margin:0}
+.lu h3 .i{color:var(--red)}
+.lus{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.lurow{display:flex;gap:14px;align-items:flex-start}
+.lurow b{font-family:var(--head);font-size:19px}
+.where{display:flex;align-items:center;gap:6px;color:var(--redink);font-weight:600;margin:0 0 6px}
+.vls{display:flex;flex-wrap:wrap;gap:6px}.vl{padding:6px 10px;border:1px solid var(--line);color:var(--ink)}.vl .i{color:var(--red)}@media(hover:hover){.vl:hover{border-color:var(--red)}}.fh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fav .i{width:22px;height:22px}
+.fav[aria-pressed=true]{color:#f5c542}
+.fav[aria-pressed=true] .i{fill:#f5c542;stroke:#f5c542}
+.eco .flds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.fld input,.fld select{font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);background:var(--s2);color:var(--ink);border-radius:4px;width:100%;min-height:46px}
+.eco-res{margin-top:16px;padding:14px 16px;border-left:3px solid var(--red);background:var(--s2)}
+.eco-res b{display:block;font-family:var(--head);font-size:26px;line-height:1.1;color:var(--redink)}
+.ults,.duos{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.ul{display:flex;align-items:center;gap:12px}
+.ul>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.ul b{font-family:var(--head);font-size:18px}
+.pts{color:var(--red);font-size:9px;letter-spacing:1px;white-space:nowrap}
+.dh{display:flex;align-items:center;gap:8px}
+.dh b{font-family:var(--head);font-size:18px;margin-left:6px}
+.plus{font-weight:800;color:var(--red);font-size:20px}
+.rp{margin-top:12px}
+.rp .row{flex-wrap:nowrap;gap:14px}
+.rp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:14px}
+.rp2 h3{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:16px}
+.rp2 h3 .i{color:var(--red)}
+.days{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));margin-top:12px}
+.day h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.day.now{border-color:var(--red)}
+.chk{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:start;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4;cursor:pointer;color:var(--ink)}
+.chk .bx{flex:none;width:22px;height:22px;border:2px solid var(--line);display:grid;place-items:center;border-radius:3px;color:transparent;margin-top:-1px}
+.chk[aria-pressed=true]{color:var(--mute);text-decoration:line-through}
+.chk[aria-pressed=true] .bx{background:var(--red);border-color:var(--red);color:#fff}
+.patch{margin-top:12px}
+.patch h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.patch.now{border-color:var(--red)}
+.hscroll .acard{content-visibility:visible}.how{margin-top:6px!important;padding-top:8px;border-top:1px solid var(--line)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.res .btn[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.tiles2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tiles2>div{display:flex;flex-direction:column;padding:12px 14px}
+.tiles2 b{font-family:var(--head);font-size:26px}
+.glist{display:grid;gap:8px}
+.gm{display:flex;align-items:center;gap:12px;padding:10px 12px}
+.gm>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gr{flex:none;width:34px;height:34px;display:grid;place-items:center;font-weight:800;color:#fff;background:#5b6b7a}
+.gm.V .gr{background:#1f9e6e}.gm.D .gr{background:#c8102e}
+.strats{display:grid;gap:10px}
+.st h3{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.st2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.st2 h4{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--redink)}
+.st2 p{margin:0}
+</style>
+</head>
+<body>
+<header class="top g"><div class="in" id="hd"></div></header>
+<main id="app"><h1>Tactical Notebook</h1><p>Loading…</p></main>
+<nav class="tabs g" aria-label="Navigation" id="tabs"></nav>
+<script>
+{
+const R={
+D:{n:'Duelist',p:'Duelists',d:"Goes onto site first, looks for opening kills and creates space for the team.",g:'M4 20 20 4M14 4h6v6'},
+I:{n:'Initiator',p:'Initiators',d:"Sets up the entry: reveals enemy positions, blinds or stuns so duelists can enter safely.",g:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'},
+C:{n:'Controller',p:'Controllers',d:"Cuts lines of sight with smokes and walls, to take or hold a site and slow rotations.",g:'M6 18a4 4 0 0 1 0-8 6 6 0 0 1 11.6-1.5A4.5 4.5 0 1 1 18 18z'},
+S:{n:'Sentinel',p:'Sentinels',d:"Locks down an area with traps and gadgets, watches flanks and slows enemy pushes.",g:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z'}};
+
+const A=[
+['brimstone','Brimstone','C','USA',[['C','Stim Beacon',"Places a beacon that speeds up fire rate and movement of nearby allies."],['Q','Incendiary',"Throws an incendiary grenade that creates a fire zone on the ground."],['E','Sky Smoke',"Places up to 3 long-range smokes from the tactical map."],['X','Orbital Strike',"Laser strike on an area chosen on the map: huge damage."]]],
+['viper','Viper','C','USA',[['C','Snake Bite',"Acid vial: an area that deals damage and makes enemies fragile."],['Q','Poison Cloud',"Emitter that creates a toggleable gas cloud, uses fuel."],['E','Toxic Screen',"Long line of emitters forming a gas wall across the map."],['X',"Viper's Pit","Huge toxic cloud around her: enemies see poorly and lose health."]]],
+['omen','Omen','C','Unknown',[['C','Shrouded Step',"Short teleport to a nearby point."],['Q','Paranoia',"Shadow projectile that goes through walls and nearsights (reduced vision)."],['E','Dark Cover',"Long-range sphere smokes, even through walls."],['X','From the Shadows',"Teleports anywhere on the map."]]],
+['killjoy','Killjoy','S','Germany',[['C','Nanoswarm',"Hidden grenade to activate: a nanobot swarm that deals damage."],['Q','Alarmbot',"Bot that hunts nearby enemies and makes them vulnerable."],['E','Turret',"Turret that shoots enemies in a 180° cone."],['X','Lockdown',"After a delay, detains all enemies in a large area."]]],
+['cypher','Cypher','S','Morocco',[['C','Trapwire',"Wire stretched between two walls: reveals and restrains the enemy who crosses it."],['Q','Cyber Cage',"Cage that creates a small smoke screen and slows those who cross."],['E','Spycam',"Remote camera that can fire a tracking dart."],['X','Neural Theft',"On an enemy corpse: reveals the location of all living enemies."]]],
+['sova','Sova','I','Russia',[['C','Owl Drone',"Pilotable drone that can tag an enemy with a dart."],['Q','Shock Bolt',"Electric arrow that explodes and deals damage on impact."],['E','Recon Bolt',"Sonar arrow that reveals enemies in its line of sight."],['X',"Hunter's Fury","Three energy blasts that go through walls along the whole map."]]],
+['sage','Sage','S','China',[['C','Barrier Orb',"Solid ice wall to block a path."],['Q','Slow Orb',"Ice zone that heavily slows anyone crossing it."],['E','Healing Orb',"Heals an ally, or herself more slowly."],['X','Resurrection',"Revives a dead ally with full health."]]],
+['phoenix','Phoenix','D','United Kingdom',[['C','Blaze',"Wall of fire that blocks vision, hurts enemies and heals him."],['Q','Hot Hands',"Fire ball on the ground: damages enemies, heals him."],['E','Curveball',"Flash that curves left or right."],['X','Run It Back',"Places a marker; if he dies during the ult, he comes back to it with full health."]]],
+['jett','Jett','D','South Korea',[['C','Cloudburst',"Small thrown smoke that can be curved."],['Q','Updraft',"Vertical boost to gain height."],['E','Tailwind',"Quick dash in the direction of movement, recharged by 2 kills."],['X','Blade Storm',"Very accurate throwing knives, recharged with each kill."]]],
+['reyna','Reyna','D','Mexico',[['C','Leer',"Destructible eye that blinds enemies who look at it."],['Q','Devour',"Consumes a killed enemy’s soul to heal beyond 100 HP."],['E','Dismiss',"Consumes a soul to become intangible and reposition."],['X','Empress',"Frenzy: higher fire rate, souls consumed automatically."]]],
+['raze','Raze','D','Brazil',[['C','Boom Bot',"Bot that rushes straight ahead and explodes on the enemy it spots."],['Q','Blast Pack',"Sticky explosive pack: damage or propulsion (satchel)."],['E','Paint Shells',"Cluster grenade with sub-munitions."],['X','Showstopper',"Rocket launcher: one rocket with big area damage."]]],
+['breach','Breach','I','Sweden',[['C','Aftershock',"Charge through a wall: several explosions that flush enemies out."],['Q','Flashpoint',"Flash that goes through a wall."],['E','Fault Line',"Seismic wave in a line that stuns (concussion)."],['X','Rolling Thunder',"Giant cone quake that stuns and knocks up."]]],
+['skye','Skye','I','Australia',[['C','Regrowth',"Heals nearby allies."],['Q','Trailblazer',"Pilotable Tasmanian tiger that pounces and stuns."],['E','Guiding Light',"Steerable hawk that bursts into a flash."],['X','Seekers',"Three trackers head to the 3 closest enemies and nearsight them."]]],
+['yoru','Yoru','D','Japan',[['C','Fakeout',"Decoy that mimics his footsteps and blinds the enemy who hits it."],['Q','Blindside',"Flash that bounces off a surface."],['E','Gatecrash',"Sends out a portal then teleports to it."],['X','Dimensional Drift',"Enters another dimension: invisible and invulnerable."]]],
+['astra','Astra','C','Ghana',[['C','Gravity Well',"Star that pulls enemies in then makes them vulnerable."],['Q','Nova Pulse',"Star that stuns after a short delay."],['E','Nebula',"Star that becomes a smoke; can be dissipated into a fake smoke."],['X','Cosmic Divide',"Infinite wall that blocks bullets and muffles sound across the map."]]],
+['kayo','KAY/O','I','Unknown (robot)',[['C','FRAG/ment',"Grenade that sticks to the ground and explodes several times."],['Q','FLASH/drive',"Thrown flash that can be overcharged for a faster pop."],['E','ZERO/point',"Suppressing knife: hit enemies can’t use their abilities."],['X','NULL/cmd',"Suppression pulses around him; if he goes down, an ally can revive him."]]],
+['chamber','Chamber','S','France',[['C','Trademark',"Trap that slows the detected enemy."],['Q','Headhunter',"Very accurate heavy pistol, bought per bullet."],['E','Rendezvous',"Teleport anchor to get back to safety."],['X','Tour De Force',"Sniper rifle that kills in one shot and slows around the target."]]],
+['neon','Neon','D','Philippines',[['C','Fast Lane',"Two parallel energy walls to cover a passage."],['Q','Relay Bolt',"Bolt that bounces once and stuns on impact."],['E','High Gear',"Electric sprint, with a slide."],['X','Overdrive',"Very accurate electric beam while she runs at full speed."]]],
+['fade','Fade','I','Turkey',[['C','Prowler',"Creature that follows trails and nearsights the enemy it reaches."],['Q','Seize',"Orb that holds in place and deafens enemies in the area."],['E','Haunt',"Eye that reveals enemies in its line of sight."],['X','Nightfall',"Wave that marks, deafens and decays the enemies hit."]]],
+['harbor','Harbor','C','India',[['C','Storm Surge',"Explosive tether that nearsights and slows after a delay."],['Q','High Tide',"Water screen moving along the ground, blocks vision and slows; can be steered."],['E','Cove',"Water smoke that can be reactivated as a bullet shield."],['X','Reckoning',"Forward surge that nearsights and slows the enemies hit."]]],
+['gekko','Gekko','I','USA',[['C','Mosh Pit',"Creature that explodes in a big damage area."],['Q','Wingman',"Companion that stuns, or plants and defuses the Spike."],['E','Dizzy',"Creature that blinds the enemies it sees."],['X','Thrash',"Pilotable creature that detains enemies."]]],
+['deadlock','Deadlock','S','Norway',[['C','Barrier Mesh',"Disc that deploys cross-shaped barriers to block a passage."],['Q','Sonic Sensor',"Sensor that stuns noisy enemies."],['E','GravNet',"Grenade that forces enemies to crouch and slows them."],['X','Annihilation',"Nanowire that captures an enemy and drags them: dead if not freed."]]],
+['iso','Iso','D','China',[['C','Contingency',"Energy wall that moves forward and blocks bullets."],['Q','Undercut',"Projectile that goes through walls and makes enemies fragile."],['E','Double Tap',"After a kill, an orb to shoot gives a shield that absorbs one hit."],['X','Kill Contract',"Pulls an enemy into an arena for a 1v1 duel."]]],
+['clove','Clove','C','Scotland',[['C','Pick-Me-Up',"On an enemy she helped kill: speed and temporary health."],['Q','Meddle',"Fragment that applies decay (temporary health loss)."],['E','Ruse',"Smokes placed from the map, usable even after her death."],['X','Not Dead Yet',"After death, comes back into play; must get a kill or assist to stay."]]],
+['vyse','Vyse','S','Unknown',[['C','Razorvine',"Hidden metal brambles that slow and hurt."],['Q','Shear',"Metal wall that pops up behind a passing enemy."],['E','Arc Rose',"Flower placed on a surface, even through a wall, that blinds."],['X','Steel Garden',"Disarms enemies in the area: primary weapons jam."]]],
+['tejo','Tejo','I','Colombia',[['C','Stealth Drone',"Stealth drone that reveals and suppresses spotted enemies."],['Q','Special Delivery',"Sticky grenade that stuns (concussion)."],['E','Guided Salvo',"Missiles guided to points chosen on the map."],['X','Armageddon',"Line strike chosen on the map: waves of explosions."]]],
+['waylay','Waylay','D','Thailand',[['C','Saturate',"Light cluster that hinders (slows fire and movement) on impact."],['Q','Lightspeed',"One or two quick dashes; the first can go upward."],['E','Refract',"Beacon: reactivating it brings her back, invulnerable while traveling."],['X','Convergent Paths',"Beam that, after a delay, hinders enemies in a line and speeds her up."]]],
+['veto','Veto','S','Senegal',[['C','Crosscut',"Places a vortex; aiming at it teleports him there."],['Q','Chokehold',"Slime trap that deafens and weakens those who cross it."],['E','Interceptor',"Phage that neutralizes nearby enemy utility (grenades, gadgets)."],['X','Evolution',"Mutation: regeneration, boosted combat and immunity to debuffs."]]],
+['miks','Miks','C','Unconfirmed',[['C','M-Pulse',"Device that alternates between a stunning wave and a wave that heals allies."],['Q','Harmonize',"Stim shared with an ally, recharged when one of you gets a kill."],['E','Waveform',"Smokes marked on the map that appear instantly."],['X','Bassquake',"Charged sound wave that pushes back, deafens and slows."]]],
+['hush','Hush','D','China',[['C','Flow',"Anchor that pulls her toward it: the longest dash in the game."],['Q','Flashbulb',"Flash to throw, or prime then redirect toward her crosshair."],['E','Displacement',"Gravity projectile that pulls players to its center; recharged by 2 kills."],['X','Suspension',"Guided orb that lifts enemies and disarms them."],['P','Telekinesis',"Passive: grabs weapons, the Spike or switches from a distance, in line of sight."]]]
+].map(([id,n,r,o,ab])=>({id,n,r,o,ab}));
+const NEW={tejo:'Jan 2025',waylay:'Mar 2025',veto:'2025',miks:'Mar 2026',hush:'Oct 2026'};
+
+const M=[
+['abyss','Abyss',"Facility hanging over the void",2,1,"No walls at the edges: falling into the void means death. Careful with jumps and dashes.",{A:['A Main','A Bridge','A Tower','A Secret','A Vent'],Mid:['Mid Bend','Mid Library','Mid Catwalk'],B:['B Main','B Nest','B Danger','B Tower']}],
+['bind','Bind','Morocco (Rabat)',2,1,"No mid: two one-way teleporters let you move quickly from one site to the other.",{A:['A Short','A Lamps','A Bath','A Heaven','A Truck'],B:['B Long','B Hookah','B Garden','B Elbow','B Window'],Other:['Teleporter A','Teleporter B','CT']}],
+['corrode','Corrode','France (inspired by Mont-Saint-Michel)',2,1,"Very thin walls: wallbangs matter a lot. Reworked in patch 13.08 (shorter defender paths, half-wall at Mid Stairs).",{A:['A Lobby','A Main','A Yard','A Elbow','A Pocket','A Link'],Mid:['Bottom Mid','Mid Stairs','Mid Window','Top Mid'],B:['B Lobby','B Main','B Tower','B Elbow','B Link']}],
+['haven','Haven','Bhutan (Thimphu)',3,1,"Three sites (A, B, C): the defense is stretched and rotations are long.",{A:['A Long','A Sewer','A Heaven','A Lobby'],B:['B Main','B Back','B Window'],C:['C Long','C Garage','C Cubby','C Lobby'],Mid:['Mid Courtyard','Mid Doors']}],
+['lotus','Lotus','India (Western Ghats)',3,1,"Three sites, rotating doors, a destructible wall on A side and a silent drop to C.",{A:['A Main','A Rubble','A Tree','A Root','A Drop'],B:['B Main','B Upper','B Pillars'],C:['C Main','C Mound','C Waterfall','C Hall','C Bend']}],
+['summit','Summit','China (monastery inspired by Zhangjiajie)',2,1,"Switch-activated reactive walls: once closed, they stay closed all round, cut lines of sight and kill anyone underneath.",{A:['A Main','Garden','A Link','A Wall','CT','Boxes'],Mid:['Double Box','Mid Wall','B Link'],B:['B Main','Triples','Plant','Close Box','B Wall','B Tower']}],
+['sunset','Sunset','USA (Los Angeles)',2,1,"Classic three-lane map with a heavily contested mid that leads to both sites.",{A:['A Main','A Elbow','A Lobby','A Alley'],Mid:['Mid Courtyard','Mid Tiles','Mid Top'],B:['B Main','B Market','B Boba']}],
+['ascent','Ascent','Italy (Venice)',2,0,"Mechanical doors that can be closed on each site, and a big open mid.",{A:['A Main','A Wine','A Tree','A Heaven','A Garden'],Mid:['Mid Market','Mid Pizza','Mid Catwalk','Mid Courtyard'],B:['B Main','B Boathouse','B Stairs','B Lane']}],
+['breeze','Breeze','Caribbean (Bermuda Triangle)',2,0,"Very open, with long sightlines: ideal ground for the Operator.",{A:['A Hall','A Cave','A Shop','A Pyramids','A Bridge'],Mid:['Mid Pillar','Mid Nest','Mid Wood Doors'],B:['B Main','B Tunnel','B Elbow','B Back']}],
+['fracture','Fracture','USA (New Mexico)',2,0,"Attackers spawn on both sides of the map; a zipline links the two halves.",{A:['A Main','A Dish','A Rope','A Hall','A Drop'],B:['B Main','B Arcade','B Tower','B Tree','B Canteen','B Generator']}],
+['icebox','Icebox','Russia (Arctic)',2,0,"Ziplines and lots of verticality; the Spike is often planted in the Yellow container on B.",{A:['A Belt','A Nest','A Pipes','A Rafters','A Screens'],Mid:['Mid Boiler','Mid Blue','Mid Kitchen'],B:['B Yellow','B Green','B Snowman','B Orange','B Cubby']}],
+['pearl','Pearl','Portugal (Lisbon, under the sea)',2,0,"Underwater city with no map gimmick: it’s all about positioning.",{A:['A Main','A Art','A Flowers','A Secret','A Restaurant'],Mid:['Mid Plaza','Mid Shops','Mid Connector','Mid Doors'],B:['B Main','B Hall','B Tower','B Club','B Link']}],
+['split','Split','Japan (Tokyo)',2,0,"Ropes to climb up high; sites are very easy to defend.",{A:['A Main','A Ramps','A Heaven','A Screens','A Rafters','A Elbow'],Mid:['Mid Mail','Mid Vent','Mid Top'],B:['B Main','B Heaven','B Garage','B Rafters','B Alley']}]
+].map(([id,n,loc,s,pool,mec,co])=>({id,n,loc,s,pool,mec,co}));
+
+const B=[
+['Format','A match is won at 13 rounds. Each half is 12 rounds, then you swap sides. At 12-12: overtime, you need a 2-round lead.'],
+['Spike','Once planted, the Spike explodes after 45 seconds. Defusing takes 7 seconds, and progress is saved halfway (3.5 s).'],
+['Credits','Max 9,000. Round won: 3,000. Round lost: 1,900, then 2,400, then 2,900 for consecutive losses. Kill: 200. Spike plant: 300 for each attacker.'],
+['Ultimate','Ult points come from kills, deaths, planting, defusing and orbs placed on the map.']
+];
+const GL=[['Eco','Round where you buy almost nothing to save money.'],['Force buy','Buying with everything you have despite a weak economy.'],['Full buy','Weapons, armor and abilities, all of it.'],['Entry','The first player to enter the site.'],['Trade','Killing the enemy who just took down a teammate.'],['Lurk','Playing alone far from the group to hit from behind.'],['Rotate','Switching sites to help on defense.'],['Stack','Putting more defenders than usual on one site.'],['Retake','Taking a site back after the enemy plant.'],['Post-plant','Position to hold once the Spike is planted.'],['Crossfire','Two players covering the same angle from two directions.'],['Peek','Stepping out from an angle to see and shoot.'],['Jiggle peek','Very short peek to gather info without risk.'],['Default','Starting attack setup to gather info everywhere.'],['Execute','Coordinated site take with all abilities.'],['Lineup','Precise spot to throw an ability to the right place.'],['Callout','Name given to an area of the map to communicate quickly.'],['Nearsight','Reduced vision at short range (nearsight).'],['Hinder','Slows firing, reloading and movement (hinder).']];
+
+/* ---------- Modes, rangs, paramètres ---------- */
+const MODES=[
+['comp','Competitive','96bd3920-4f36-d026-2b28-c683eb0bcac5','30-45 min','5v5 · ranked',"Unrated rules, but every win or loss moves your rank. Unlocked at account level 20.",["Warm up for 10 minutes (Range then Deathmatch) before your first game.","Play 2 or 3 agents you master, no more. Ranked isn’t the place to discover an agent.","Call out what you see: number of enemies, location, HP left. Info is worth a kill.","Stop after 2 losses in a row: frustration loses the next one.","Play as a duo or trio with friends of your level: communication wins rounds."],1],
+['unrated','Unrated','96bd3920-4f36-d026-2b28-c683eb0bcac5','30-40 min','5 vs 5',"Full match to 13 rounds, with no effect on your rank. All maps, attack then defense.",["This is the mode to learn a new agent or a new map.","Test your lineups and smokes in a real game, without pressure.","Focus on one goal per game: the minimap, the economy, or your crosshair placement."]],
+['swift','Swiftplay','5d0f264b-4ebe-cc63-c147-809e1374484b','10-15 min','5v5 · fast',"Short version of standard mode: first team to 5 rounds wins, with a faster economy.",["Perfect when you’re short on time, or to try an agent before unrated.","Each round counts a lot more: play safe at the start of the half."]],
+['spike','Spike Rush','e921d1e6-416b-c31f-1291-74930c330b7b','8-12 min','5v5 · fun',"All attackers carry a Spike, weapons are random and orbs give bonuses. First team to 4 rounds.",["Good for practicing with weapons you never buy.","Abilities are free: learn to place them fast."]],
+['dm','Deathmatch','a8790ec5-4237-f2f0-e93b-08a8e89865b2','7-9 min','Free for all',"Guns only: no abilities, instant respawn. First to 40 kills or best score when time runs out.",["The best aim warm-up: play Vandal or Phantom, headshots only.","Work on your crosshair placement (at head height) and stopping before you shoot.","Ignore the score: it’s practice, not a win."]],
+['tdm','Team Deathmatch','e086db66-47fd-e791-ca81-06a645ac7661','8-10 min','5 vs 5',"Two teams, dedicated maps, abilities that recharge. First team to 100 kills.",["Ideal for practicing a new agent’s abilities over and over.","Weapons change in stages: learn to play with each one."]],
+['esc','Intensification','a4ed6518-4741-6dcb-35bd-f884aecdc859','7-9 min','5 vs 5',"Each kill moves your team along a list of 12 weapons. The first team to finish level 12 wins.",["Good for discovering every weapon in the game, even the least played."]],
+['skir','Skirmish','0e9805d8-4af6-5ffb-f467-55806a6bc484','5-10 min','1v1, 2v2 or 3v3',"Quick small duels on small maps, with custom options.",["The ideal mode to practice duels with a friend.","Work on your angle peeks and ability timing."]],
+['premier','Premier','','1 match / week','Fixed team',"Team competitive mode: you create or join a team, play scheduled matches every week in a division, then playoffs.",["You need a regular team with shared availability.","Prepare the map of the week together: roles, comps and strategies."]],
+['range','The Range','e2dc3878-4fe5-d132-28f8-3d8c259efcc6','Free','Solo',"The shooting range: every agent and weapon, bots, and plant and defuse drills.",["10-minute routine: 3 min of bots on Hard, 3 min of moving shots, then your lineups.","Test every ability of an agent before playing it."]]
+];
+const RANKS=[['Iron',3,'#868986'],['Bronze',6,'#a5855d'],['Silver',9,'#bbc2c2'],['Or',12,'#eccf56'],['Platinum',15,'#59a9b6'],['Diamond',18,'#b489c4'],['Ascendant',21,'#6ae2af'],['Immortal',24,'#bb3d65'],['Radiant',27,'#ffffaa']];
+const RANKUUID='03621f52-342b-cf4e-4f86-9350a49c6d04';
+const RANKRULES=[
+['Unlocking ranked','You need account level 20. Your first matches are placement matches.'],
+['25 tiers','9 ranks, from Iron to Radiant. Each rank has 3 tiers (Gold 1, Gold 2, Gold 3), except Radiant.'],
+['Rank Rating (RR)','From Iron to Ascendant, you need 100 RR to go up a tier. A win gives RR, a loss takes some away.'],
+['Hidden MMR','The game also calculates a hidden level (MMR). If it’s higher than your rank, you gain more RR per win.'],
+['Protection','At tier 1 of a rank (Gold 1, Platinum 1…), you get protection: it takes several losses at 0 RR before you drop.'],
+['Immortal and Radiant','Thresholds depend on the region. Radiant is reserved for the best on the regional leaderboard.'],
+['Season','The 2026 season is split into 6 acts. At the start of each act, your rank is recalculated a little.']];
+const PARTY=[['Iron or Bronze','Silver'],['Silver','Or'],['Or','Platinum'],['Platinum and up','1 rank apart (e.g. Platinum 2 with Diamond 2 max)']];
+const SETS=[
+['Mouse','mouse',"How fast your crosshair moves when you move the mouse.","Settings › General › Mouse",[
+['Sensitivity','Between 0.25 and 0.5 (with an 800 DPI mouse)',"The lower it is, the slower your crosshair moves: it’s more precise. You need a big arm movement to turn around. DPI is set in your mouse software."],
+['Scoped sensitivity multiplier','1',"The crosshair keeps the same speed when you look through a scope."],
+['Raw input buffer','On',"The game reads your mouse directly, without Windows altering your movements."],
+['Pointer precision (in Windows)','Off',"Uncheck it in Windows (Settings › Mouse). Otherwise speed changes with how fast you move and you can’t build habits."]]],
+['Crosshair','cross',"The small cross in the middle of the screen that shows where you aim.","Settings › Crosshair",[
+['Color','Cyan, green or yellow',"These colors stand out on every map."],
+['Outlines','On, opacity 0.5',"A thin black outline keeps the crosshair visible on light walls."],
+['Center dot','Off',"A simple cross hides less of the enemy’s head."],
+['Inner lines','Length 4, thickness 2, offset 2',"A small thin cross: easy to place on a head."],
+['Outer lines','Off',"They clutter the screen without helping."],
+['Movement and firing error','Off',"Otherwise the cross spreads when you move or shoot, which doesn’t really show where bullets go."]]],
+['Minimap','maps',"The small map at the top left, where you see teammates and spotted enemies.","Settings › General › Minimap",[
+['Rotation','Fixed',"The map always stays the same way up instead of turning with you: you memorize it faster."],
+['Keep player centered','Off',"You see the whole map, not just the area around you."],
+['Size','1,1',"Big enough to see well, without hiding the game."],
+['Zoom','0,9',"The whole map fits in the frame."],
+['Show map region names','Always',"Callouts show on the minimap: the best way to learn them while playing."]]],
+['Graphics','gear',"Image quality. Fewer effects = smoother game and more visible enemies.","Settings › Video",[
+['Display mode','Fullscreen',"The game responds faster than in a window."],
+['NVIDIA Reflex (if NVIDIA card)','On + Boost',"Reduces the small delay between your click and what you see on screen."],
+['Multithreaded rendering','On',"Uses your processor better: more frames per second."],
+['Material, texture and detail quality','Low',"The game runs better and the image is sharper, without useless details."],
+['Vignette, Bloom, Distortion, Shadows','Off',"These are decorative visual effects that sometimes hide enemies."],
+['Anti-aliasing','MSAA 2x',"Smooths jagged edges without slowing things down much."],
+['Vertical sync (VSync)','Off',"It adds image delay."],
+['Improve clarity','On',"Distant enemies stand out more."]]],
+['Audio','sound',"What you hear. In Valorant, sound tells you where enemies are.","Settings › Audio",[
+['HRTF','On (with headphones)',"3D sound: you hear whether a step comes from behind, above or below."],
+['Music volume','Very low or muted',"Footsteps stay clearly audible."],
+['Voice chat','Push to talk',"Your mic only turns on when you press a key: no background noise for the team."]]],
+['Accessibility and gameplay','eye',"Options that make enemies easier to see.","Settings › General › Accessibility",[
+['Enemy highlight color','Yellow (Deuteranopia)',"Enemy outlines turn yellow instead of red: easier to see on red or orange walls."],
+['Aim (right click)','Hold',"You stay scoped as long as you hold right click."],
+['Show blood and corpses','Off',"Less on screen, fewer distractions."],
+['Stats (Video › Stats)','FPS and latency as text',"You can tell whether lag comes from your PC (low FPS) or your connection (high latency)."]]],
+['Keys','keys',"Your keyboard keys for each action.","Settings › Controls",[
+['Abilities','Keep C, Q, E, X',"These are the keys everyone talks about: keep them to learn faster."],
+['Walk','Shift',"You move without making footstep noise."],
+['Crouch','Ctrl',"Your shots are more accurate when crouched."],
+['Jump','Space + mouse wheel down',"Easier to jump at the right moment."],
+['Ping','Default key',"Shows a spot to your team in one click, faster than describing it."]]]];
+const PLAN={"ascent":[["A Tree",39.8,29.5],["A Lobby",60.3,25.9],["A Main",48.4,20.1],["A Window",24.1,29.2],["A Site",35.0,14.2],["Attacker spawn",81.7,56.9],["B Lobby",71.7,67.8],["B Main",40.5,71.2],["B Boat House",27.0,88.7],["Mid Bottom",39.7,49.5],["B Site",28.5,73.7],["Mid Catwalk",52.5,41.1],["Mid Cubby",45.5,33.6],["Defender spawn",13.2,43.4],["A Garden",28.5,30.9],["Mid Market",29.8,49.7],["Mid Courtyard",49.3,48.8],["Mid Link",51.4,61.7],["Mid Pizza",30.6,44.7],["A Rafters",23.9,14.4],["Mid Top",66.5,38.0],["A Wine",48.6,5.8]],"split":[["A Back",22.9,12.5],["A Lobby",65.0,16.6],["A Main",49.2,20.8],["A Rafters",35.4,27.4],["A Ramps",47.2,36.0],["A Screens",15.0,25.7],["A Sewer",65.8,31.8],["A Site",31.5,18.4],["A Tower",31.6,33.6],["Attacker spawn",84.7,54.9],["B Alley",21.3,78.8],["B Back",26.4,94.0],["B Link",65.7,70.0],["B Garage",54.2,86.8],["B Rafters",36.9,74.7],["B Site",35.4,86.7],["B Stairs",31.5,61.5],["B Tower",43.0,68.4],["B Lobby",68.7,79.7],["Defender spawn",14.3,53.0],["Mid Bottom",61.6,54.8],["Mid Mail",46.7,60.7],["Mid Top",48.4,54.0],["Mid Vent",42.6,45.1]],"fracture":[["Bridge",49.8,12.6],["B Bench",33.1,26.1],["B Arcade",23.1,36.2],["B Tower",12.0,44.2],["B Site",9.3,51.8],["B Generator",29.3,50.4],["B Link",34.3,43.8],["B Canteen",31.2,60.1],["A Link",65.9,48.7],["Defender spawn",50.4,44.2],["B Main",14.0,69.0],["B Tree",23.6,76.9],["B Tunnel",24.0,57.9],["A Hall",71.7,76.1],["A Door",70.8,70.3],["A Rope",63.9,63.8],["A Main",82.6,69.7],["A Site",82.0,52.2],["A Drop",77.7,43.0],["A Dish",66.6,27.5],["A Gate",67.9,14.5],["Attacker spawn",48.3,81.7]],"bind":[["A Exit",92.4,52.2],["A Link",51.8,59.2],["A Lobby",76.3,60.7],["A Short",62.4,49.7],["A Site",73.4,33.3],["A Teleporter",60.6,41.1],["Attacker spawn",58.2,95.8],["B Exit",47.3,44.1],["B Hall",28.5,20.2],["B Link",42.2,59.2],["B Fountain",25.9,62.9],["B Long",19.3,51.5],["B Short",39.7,53.0],["B Site",29.2,31.2],["B Teleporter",15.1,43.5],["B Window",32.3,44.7],["A Bath",83.9,43.0],["Cave",59.2,73.6],["A Cubby",58.7,46.0],["Defender spawn",51.7,10.4],["B Elbow",15.8,30.6],["B Garden",24.7,42.8],["A Lamps",58.2,33.9],["A Tower",72.8,20.8]],"breeze":[["Mid Hall",63.9,53.5],["A Bridge",71.2,24.5],["Defender spawn",71.2,21.0],["Arches",37.4,17.5],["Mid Wood Doors",64.4,49.5],["Mid Pillar",49.8,54.1],["Mid Top",50.2,40.1],["Mid Nest",48.4,22.8],["B Window",17.3,67.7],["B Main",15.4,58.5],["B Elbow",26.2,50.6],["B Site",7.0,38.2],["B Tunnel",36.4,38.2],["A Ramp",65.6,32.2],["B Back",6.8,30.5],["B Wall",25.5,23.5],["Mid Cannon",33.6,63.0],["Mid Bottom",49.8,72.3],["A Lobby",70.3,92.1],["A Shop",76.3,68.3],["A Site",90.8,49.5],["A Pyramids",84.7,46.9],["Attacker spawn",43.4,87.3]],"abyss":[["A Bridge",47.0,3.8],["A Link",30.2,27.3],["A Lobby",77.5,23.7],["A Main",63.4,19.2],["A Site",48.4,15.2],["Attacker spawn",90.1,42.3],["A Tower",49.0,25.5],["Mid Bend",58.7,63.8],["B Link",31.0,66.2],["B Lobby",82.6,79.6],["B Main",62.4,86.0],["B Nest",67.4,90.3],["Mid Bottom",54.7,53.2],["B Site",40.5,85.8],["Mid Catwalk",54.3,45.1],["B Danger",55.7,97.4],["Defender spawn",7.3,42.3],["Mid Library",45.1,52.6],["A Secret",18.8,19.4],["A Security",25.9,10.3],["Mid Top",30.8,43.7],["B Tower",29.8,81.8],["A Vent",47.4,36.2]],"lotus":[["A Top",81.8,25.1],["A Drop",89.3,23.3],["A Site",85.5,36.1],["A Hut",85.5,34.8],["A Tree",85.5,47.5],["A Door",82.9,51.4],["A Main",75.4,53.7],["A Rubble",80.9,60.1],["A Root",69.2,60.1],["A Lobby",66.6,72.4],["C Lobby",34.1,81.7],["B Pillars",50.3,66.1],["B Main",45.1,56.7],["C Door",32.9,57.1],["B Site",50.3,45.9],["A Link",60.5,48.5],["B Upper",56.4,36.5],["C Waterfall",31.1,43.4],["C Link",35.6,37.7],["A Stairs",73.3,32.3],["C Mound",34.1,64.0],["C Main",22.8,53.5],["C Bend",7.5,51.0],["C Site",14.8,43.7],["C Hall",14.8,34.9],["C Gravel",32.9,27.4],["Defender spawn",57.7,22.0],["Attacker spawn",51.1,81.7]],"sunset":[["B Boba",12.6,34.4],["Mid Tiles",53.1,65.6],["B Market",23.5,53.1],["B Site",4.4,56.2],["B Main",5.9,67.2],["B Lobby",29.7,78.1],["Mid Bottom",34.2,65.6],["Mid Courtyard",40.6,56.2],["A Lobby",65.6,65.6],["A Main",67.2,54.7],["A Link",73.4,34.4],["A Site",75.0,43.8],["A Elbow",82.8,50.0],["A Alley",78.1,25.0],["Defender spawn",34.5,21.9],["Mid Top",34.4,36.0],["Attacker spawn",46.9,98.6]],"pearl":[["B Hall",9.4,33.1],["Mid Doors",52.7,54.9],["Mid Connector",62.1,44.4],["Water",62.1,30.7],["Defender spawn",51.0,5.1],["A Flowers",67.6,19.3],["A Secret",77.9,10.0],["A Dugout",93.7,31.8],["A Site",91.5,40.0],["Records",36.6,21.6],["Mid Top",53.7,75.4],["B Tunnel",31.2,21.6],["B Tower",25.8,25.0],["A Main",77.9,41.9],["A Restaurant",70.0,57.0],["B Link",43.4,56.5],["A Art",74.6,56.0],["A Link",77.6,44.4],["Mid Plaza",45.5,70.2],["Mid Shops",36.7,85.4],["B Club",36.7,85.4],["B Ramp",18.4,78.0],["B Main",13.9,60.0],["B Site",25.8,46.4],["B Screen",9.0,42.8],["Attacker spawn",43.4,95.9]],"summit":[["Mid Bottom",48.4,41.6],["Mid Top",53.7,67.7],["A Lobby",69.4,74.1],["A Main",69.4,56.6],["A Garden",79.2,40.3],["A Site",91.7,40.3],["A Art",79.2,26.5],["A Cave",95.7,26.5],["A Hall",69.2,26.5],["A Link",65.1,36.0],["B Lobby",28.9,59.5],["Defender spawn",51.1,7.3],["Mid Window",48.4,32.6],["B Gym",28.0,19.0],["B Trophy",32.3,29.8],["B Tower",15.6,21.6],["B Drop",5.3,24.0],["B Site",15.1,33.8],["B Link",33.1,41.6],["Mid Fountain",51.1,55.3],["Mid Bend",63.6,49.3],["Mid Tiles",36.5,60.7],["B Main",18.6,49.1],["Attacker spawn",4.0,89.6]],"icebox":[["B Garage",35.8,39.5],["A Belt",39.9,82.3],["A Nest",52.5,78.3],["A Pipes",49.3,74.7],["A Rafters",76.6,76.9],["A Screen",70.0,67.2],["A Site",69.1,76.5],["Attacker spawn",14.0,58.7],["B Yellow",45.8,15.7],["B Back",76.8,28.7],["B Cubby",39.0,22.9],["B Green",41.0,33.7],["B Hall",68.0,28.3],["B Hut",77.7,40.7],["B Kitchen",70.5,46.5],["B Orange",58.3,35.0],["B Site",64.6,18.0],["B Snowman",74.5,14.3],["B Snow Pile",64.0,43.2],["B Tube",55.2,47.0],["Defender spawn",97.0,57.5],["Mid Blue",53.0,50.8],["Mid Boiler",67.1,54.8],["Mid Pallet",58.8,62.5],["B Fence",71.9,27.9]],"corrode":[["A Crane",24.3,20.3],["A Elbow",38.1,10.9],["A Link",45.3,37.5],["A Lobby",70.8,19.7],["A Main",61.2,8.5],["A Pocket",47.0,10.9],["A Site",39.8,25.8],["Attacker spawn",92.3,50.2],["A Yard",47.0,19.7],["B Arch",21.8,71.7],["B Elbow",32.1,89.1],["B Link",39.8,59.0],["B Lobby",72.0,61.7],["B Main",57.9,69.0],["Mid Bottom",53.8,49.1],["B Site",44.4,69.0],["B Tower",32.1,74.6],["Defender spawn",12.4,49.9],["Mid Stairs",42.3,49.1],["Mid Window",30.9,49.1],["Mid Top",39.8,49.1]],"haven":[["A Garden",74.2,41.0],["A Link",29.0,32.4],["A Lobby",62.4,38.5],["A Long",57.6,17.7],["A Sewer",50.0,38.4],["A Site",40.2,17.0],["Attacker spawn",89.5,51.2],["B Back",29.4,49.5],["B Site",40.1,50.1],["C Link",34.3,64.9],["C Lobby",66.4,76.6],["C Long",64.4,89.4],["C Garage",49.3,62.9],["C Window",41.9,64.3],["C Site",41.8,82.1],["C Cubby",60.1,80.2],["Defender spawn",14.0,42.2],["Mid Doors",62.4,63.1],["Mid Courtyard",59.0,50.6],["Mid Window",67.6,49.6],["A Tower",30.8,13.9]]};
+const WEAP=[["Classic","29a0cfab-485b-f5d5-779a-b59f85e204a8",0,"Pistols",78,26,22,6.8,12,"Low","Free weapon. Good on right click (burst) at very close range."],["Shorty","42da8ccc-40d5-affc-beec-15aa47b42eda",300,"Pistols",22,11,9,3,2,"Low","Pocket shotgun: to hold a very close angle on an eco."],["Frenzy","44d4e95c-4157-0037-81b2-17841bf2e8e3",450,"Pistols",78,26,22,10,15,"Low","Full auto: dangerous up close, on pistol round or eco."],["Ghost","1baa85b4-4c70-1284-64bb-6481dfc3bb4e",500,"Pistols",105,30,26,6.8,13,"Medium","The best all-round pistol: accurate, silenced, one headshot kills an unarmored enemy."],["Bandit","410b2e0b-4ceb-1321-1727-20858f7f3477",600,"Pistols",152,39,33,5.1,8,"Medium","Accurate single-shot pistol: one headshot kills up close."],["Sheriff","e336c6b8-418d-9340-d77f-7a9e4cfe0702",800,"Pistols",160,55,47,4,6,"High","Powerful revolver: one headshot kills. For good aimers."],["Stinger","f7e1b454-4ad4-1063-ec0a-159e56b58941",1100,"SMGs",68,27,23,16,20,"Low","Cheap SMG that fires very fast: good on a force buy at short range."],["Spectre","462080d1-4035-2937-7c09-27aa2a5c27a7",1600,"SMGs",78,26,22,13.3,30,"Low","The best SMG: very good up close and at mid range, with a silencer."],["Bucky","910be174-449b-c412-ab22-d0873436b21b",850,"Shotguns",34,17,14,1.1,5,"Low","Cheap shotgun to hold a corner on defense."],["Judge","ec845bf4-4f79-ddda-a3da-0db3774b2794",1850,"Shotguns",34,17,14,3.5,5,"Low","Automatic shotgun: excellent to defend a tight site."],["Bulldog","ae3de142-4d85-2547-dd26-4e90bed35cf7",2050,"Rifles",116,35,30,10,24,"Medium","Affordable rifle with burst when aiming: a decent force buy."],["Guardian","4ade7faa-4cf1-8376-95ef-39884480959b",2250,"Rifles",195,65,49,5.2,12,"High","Powerful semi-auto: one headshot kills even with a helmet, ideal at long range."],["Vandal","9c82e19d-4575-0200-1a81-3eacf00cf872",2900,"Rifles",160,40,34,9.8,25,"Medium","One headshot kills at any distance: the king of long-range duels."],["Warden","8db0a1bf-4a50-832a-4566-faaaa6d250ca",2900,"Rifles",200,50,42,7,18,"High","2× scoped rifle with good wall penetration: one headshot kills, an alternative to the Vandal at range."],["Phantom","ee8e8d15-496b-07ac-e5f6-8fae5d4c7b1a",2900,"Rifles",156,39,33,11,30,"Medium","Silenced rifle that fires fast, less recoil: best at short and mid range and through smokes."],["Marshal","c4883e50-4494-202c-3ec3-6b8a9284f00b",950,"Snipers",202,101,86,1.5,5,"Medium","Light, cheap sniper: ideal on an eco along a long line."],["Outlaw","5f0aaf7a-4289-3998-d5ff-eb9a5cf7ef5c",2400,"Snipers",238,140,119,2.8,2,"High","2-shot sniper: kills with one body shot then a second, cheaper than the Operator."],["Operator","a03b24d3-4319-996d-0f8c-94bbfba1dfc7",4700,"Snipers",255,150,120,0.6,5,"High","The ultimate sniper: kills with one body shot. Very expensive, play it on long lines."],["Ares","55d8a0f4-4274-ca67-fe2c-06ab45efdf58",1600,"Machine guns",75,30,26,13,50,"High","Machine gun: shoots through walls, good to block a passage."],["Odin","63e6c2b6-4a8e-869c-3d4c-e38355226584",3200,"Machine guns",95,38,32,12,100,"High","Heavy machine gun: spam through walls and smokes to defend."]];
+const WCAT=["Pistols", "SMGs", "Shotguns", "Rifles", "Snipers", "Machine guns"];
+const BUYS=[
+['Pistol round','800 credits',"First round of each half. Classic + light shield (400), or Ghost/Sheriff without shield, plus one ability."],
+['Eco','Under 2,000',"You buy almost nothing (Classic, Sheriff or Shorty) to afford a big buy next round. The whole team must eco together."],
+['Force buy','Everything you have',"Risky buy after a loss: Spectre, Bulldog or Judge + light shield. Useful when the next round is decisive."],
+['Full buy','3,900 or more',"Vandal or Phantom (2,900) + heavy shield (1,000) + all your abilities. If possible, keep enough to rebuy next round."],
+['Bonus','After a kill',"If you survive with your weapon, keep it: you save for next round. You can also ask a rich teammate to buy you a weapon (a “drop”)."]];
+const ARMOR=[['Light shield',400,'+25 HP'],['Heavy shield',1000,'+50 HP']];
+const COMPS={
+abyss:[['jett','kayo','sova','omen','cypher'],"A single fast duelist, two initiators to clear the many corners, Omen for smokes and Cypher to watch.","Astra or Harbor instead of Omen."],
+bind:[['raze','yoru','skye','viper','brimstone'],"Two controllers to close both sites (Viper wall, Brimstone post-plant) and two aggressive duelists.","A sentinel (Cypher) instead of Yoru in ranked."],
+corrode:[['waylay','fade','kayo','omen','veto'],"A very fast duelist, two initiators for info, and Veto who uses the many corners to hold a site.","Sage instead of an initiator for a stronger defense."],
+haven:[['neon','phoenix','sova','omen','killjoy'],"Three sites: you need pressure everywhere. Two duelists, Sova for info, Omen for smokes and Killjoy to lock down.","Viper instead of Phoenix for a slower game."],
+lotus:[['raze','fade','omen','viper','killjoy'],"Raze clears small corners, Fade reveals enemies, Omen and Viper cut the many sightlines of the three sites.","Gekko instead of Fade, or Cypher instead of Killjoy."],
+sunset:[['raze','fade','gekko','omen','cypher'],"Tight map: Raze and Gekko to take Mid, Fade for info, Omen for smokes and Cypher to watch flanks.","Neon instead of Raze."],
+summit:[['jett','sova','kayo','omen','cypher'],"Recent map: a balanced, classic comp is safest, with one duelist, two initiators, one controller and one sentinel.","Swap based on the agents your team masters."],
+ascent:[['jett','sova','kayo','omen','killjoy'],"The classic Ascent comp: Sova and KAY/O for info, Omen for Mid smokes, Killjoy to hold a site.","Cypher instead of Killjoy."],
+breeze:[['neon','sova','kayo','viper','chamber'],"Long sightlines: Viper is a must for her wall, Chamber for the Operator, Sova and KAY/O for info.","Jett instead of Neon, or Cypher instead of Chamber."],
+fracture:[['raze','neon','breach','brimstone','cypher'],"Attackers come from both sides: two fast duelists, Breach to stun through walls, Brimstone for smokes.","Killjoy instead of Cypher."],
+icebox:[['jett','sova','gekko','viper','killjoy'],"Viper cuts long lines with her wall, Sova reveals sites, Killjoy holds the site, Jett takes high ground.","Harbor instead of Viper."],
+pearl:[['neon','fade','kayo','astra','killjoy'],"Neon rushes through narrow corridors, Fade and KAY/O give info and cut abilities, Astra controls the whole map.","Jett or Waylay instead of Neon."],
+split:[['waylay','fade','viper','omen','sage'],"Tight vertical map: two controllers to cut Mid and the sites, Sage to slow pushes.","Raze or Yoru instead of Waylay, Chamber instead of Sage."]};
+const LINEUP_INTRO=[
+['What is a lineup?',"A lineup is a precise spot to stand and a precise point to aim at so an ability always lands in the same place. For example, firing a Sova arrow from your spawn to reveal a whole site."],
+['Why it’s useful',"You place your ability without showing yourself. The most useful ones are for after the plant: you stop the defuse from a safe spot."],
+['The method',"1. Stand against a fixed marker (a wall corner, a crate). 2. Aim at a landmark (an edge, a lamp). 3. Always throw the same way (standing, jumping, running). 4. Note where it lands and adjust."],
+['Practice',"Start a custom game (Custom in the Play menu), enable cheats and infinite abilities, then repeat each lineup 10 times. Learn 2 per site, no more at first."]];
+const LINEUPS={
+sova:[['Q','E'],"Recon arrows to reveal a site at the start of the round, and Shock Bolt to stop the defuse. The number of bounces (0 to 2) and the charge change the trajectory."],
+viper:[['C','Q','E'],"Snake Bite on the Spike to stop the defuse. Poison Cloud and Toxic Screen always go in the same place to cut the same sightlines."],
+brimstone:[['Q'],"Incendiary on the Spike after the plant, from a hidden spot. Her Sky Smokes are placed on the map, no lineup needed."],
+killjoy:[['C'],"Hidden Nanoswarm on the plant or defuse spot, triggered at the right time. Thrown from afar, it can also stop the defuse."],
+kayo:[['C','E'],"FRAG/ment (molly) on the Spike after the plant, and ZERO/point knife thrown from afar to cut a site’s abilities."],
+gekko:[['C'],"Mosh Pit on the Spike: its area is big, a rough lineup is enough."],
+fade:[['C','Q'],"Prowler and Seize thrown at a precise corner to reveal or catch a hidden enemy."],
+breach:[['C','Q','X'],"Aftershock and Flashpoint go through walls: learn which wall to use to hit a corner or the Spike."],
+raze:[['C','E'],"Paint Shells (grenade) on the Spike or into a corner. The Boom Bot goes down a corridor to reveal."],
+sage:[['C','Q'],"The wall and the slow orb always go in the same place to block an entry or allow a safe plant."],
+cypher:[['C','Q','E'],"Not really lineups but setups: wires and camera always placed in the same spot on each site. Throwing the cage from afar lets you smoke an entry."],
+deadlock:[['Q','E'],"Sonic Sensor and GravNet are thrown at a precise passage to block an entry."],
+tejo:[['E','X'],"His salvos are aimed on the tactical map: choose in advance the points to strike after the plant."],
+astra:[['C','Q','E'],"Stars are placed on the astral map: remember the right smoke spots for each site."],
+clove:[['E'],"Ruse smokes placed from the tactical map, even after her death: learn the right spots per site."],
+harbor:[['Q','E'],"Cove and High Tide are thrown at precise landmarks to close an entry."],
+vyse:[['C','Q','E'],"Razorvine, Shear and Arc Rose are placed on precise walls to trap an entry."]};
+
+
+/* ---------- État ---------- */
+const KEY='ct.v1';
+let S={st:{},cards:{},quiz:[],streak:{d:'',n:0}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function touch(){const t=today();if(S.streak.d===t)return;const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();S.streak={d:t,n:S.streak.d===ys?S.streak.n+1:1};save()}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const byId=Object.fromEntries(A.map(a=>[a.id,a]));const mapById=Object.fromEntries(M.map(m=>[m.id,m]));
+
+
+
+/* ---------- Visuels originaux ---------- */
+const HUE={brimstone:'#e07a3f',viper:'#6fcf4a',omen:'#5b4bd8',killjoy:'#f2c94c',cypher:'#b9b2a0',sova:'#4a90e2',sage:'#3cc9bb',phoenix:'#ff7a2f',jett:'#7cc8f5',reyna:'#b04cff',raze:'#ff9f1c',breach:'#e55934',skye:'#5fb84a',yoru:'#3d5afe',astra:'#8e5cf7',kayo:'#7f8ea0',chamber:'#d4af37',neon:'#33b5ff',fade:'#7b4a8e',harbor:'#1fa2a8',gekko:'#a8d94a',deadlock:'#9fb0c2',iso:'#7a5cff',clove:'#e86fb0',vyse:'#8f9aa6',tejo:'#d9a441',waylay:'#ff6fd8',veto:'#43b597',miks:'#ff4f8b',hush:'#4fc8de'};
+const GLY={brimstone:'M12 2v4M12 18v4M2 12h4M18 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',viper:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11zM9 15a3 3 0 0 0 3 3',omen:'M4 21c0-10 4-17 8-17s8 7 8 17M9 13h.01M15 13h.01',killjoy:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1',cypher:'M2 14h20M5 14l2-7h10l2 7M8 18h8',sova:'M4 20 20 4M20 4h-7M20 4v7M7 20H4v-3',sage:'M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17',phoenix:'M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8 0 4 3 7 7 7z',jett:'M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7',reyna:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 8c1.2 1.5 1.2 6.5 0 8-1.2-1.5-1.2-6.5 0-8z',raze:'M12 2l2 6 6-2-4 5 5 4h-6l1 7-4-5-4 5 1-7H3l5-4-4-5 6 2z',breach:'M2 12h4l2-5 3 10 3-12 3 9 2-2h3',skye:'M5 19C5 10 10 4 20 4c0 10-6 15-15 15zM5 19l8-8',yoru:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 4l16 16',astra:'M12 2l2.6 6.6L21 9l-5 4.6L17.5 21 12 17l-5.5 4L8 13.6 3 9l6.4-.4z',kayo:'M14 3l7 7-9 9-4 1 1-4zM5 19l-2 2',chamber:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 1v6M12 17v6M1 12h6M17 12h6',neon:'M13 2 4 14h7l-1 8 9-12h-7z',fade:'M3 21c3-6 4-12 9-18 5 6 6 12 9 18M8.5 14h.01M15.5 14h.01M10 18h4',harbor:'M2 14c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 19c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 9c3 0 3-3 6-3s3 3 6 3 3-3 6-3',gekko:'M5 18c-2-6 2-12 7-12s9 6 7 12zM9 12h.01M15 12h.01M7 6 5 3M17 6l2-3',deadlock:'M12 2l9 5v10l-9 5-9-5V7zM3 7l18 10M21 7 3 17M12 2v20',iso:'M12 2 3 7v10l9 5 9-5V7zM12 8l5 3v4l-5 3-5-3v-4z',clove:'M12 7v13M12 10C9 4 3 4 4 9c1 4 5 4 8 3M12 10c3-6 9-6 8-1-1 4-5 4-8 3M12 13c-3 0-6 2-5 5s4 1 5-2M12 13c3 0 6 2 5 5s-4 1-5-2',vyse:'M12 12a4 4 0 1 1 4-4 4 4 0 0 1-4 4zM12 12v10M12 17l-4-3M12 15l4-2',tejo:'M3 21l6-6M14 4l6 6-8 8-6-6zM14 4l5-1-1 5',waylay:'M12 3 21 20H3zM1 10h7M16 13l7-2M16 15l7 2',veto:'M12 12a2 2 0 1 1 2-2 4 4 0 1 1-4-4 6 6 0 1 1-6 6 8 8 0 1 1 8 8',miks:'M3 10v4M7 7v10M11 4v16M15 8v8M19 11v2',hush:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM2 12c0-2.2 4.5-4 10-4s10 1.8 10 4-4.5 4-10 4S2 14.2 2 12z'};
+const shade=(h,k)=>{const n=parseInt(h.slice(1),16);const f=c=>Math.max(0,Math.min(255,Math.round(c*k)));return '#'+[n>>16,n>>8&255,n&255].map(c=>f(c).toString(16).padStart(2,'0')).join('')};
+function emblem(a,size){const c=HUE[a.id]||'#ff4655',d=shade(c,.45),l=shade(c,1.35),id='e'+a.id;
+return `<svg viewBox="0 0 120 120" width="${size||56}" height="${size||56}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient><radialGradient id="${id}h" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#${id})"/><circle cx="60" cy="60" r="55" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/><ellipse cx="60" cy="30" rx="40" ry="24" fill="url(#${id}h)"/><g transform="translate(30 30) scale(2.5)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${GLY[a.id]||R[a.r].g}"/></g><circle cx="98" cy="98" r="15" fill="var(--${a.r})" stroke="#fff" stroke-width="2.5"/><g transform="translate(91 91) scale(.58)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${R[a.r].g}"/></g></svg>`}
+const roleIcon=r=>rg(r,42);
+const P=(d,f,o)=>`<path d="${d}" fill="${f}"${o?` opacity="${o}"`:''}/>`;
+const O=(x,y,r,f,o)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${o?` opacity="${o}"`:''}/>`;
+const SKY=(id,a,b)=>`<defs><linearGradient id="k${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="400" fill="url(#k${id})"/>`;
+const palm=(x,tr,fr)=>P(`M${x-4} 400Q${x+6} 330 ${x+2} 262h6Q${x+14} 330 ${x+6} 400Z`,tr)+P(`M${x+5} 262Q${x-25} 240 ${x-50} 262Q${x-20} 250 ${x+5} 268Q${x+35} 245 ${x+62} 258Q${x+30} 250 ${x+5} 262ZM${x+5} 262Q${x-10} 235 ${x-30} 228Q${x} 236 ${x+5} 262Q${x+20} 232 ${x+42} 226Q${x+15} 238 ${x+5} 262Z`,fr);
+const stars=n=>{let s='';for(let i=0;i<n;i++)s+=O((i*137)%800,(i*71)%170+6,(i%3)*.6+.8,'#fff',.5+(i%4)*.12);return s};
+const windows=(x0,x1,y0,y1)=>{let s='';for(let x=x0;x<x1;x+=18)for(let y=y0;y<y1;y+=22)if((x*7+y*3)%5<2)s+=`<rect x="${x}" y="${y}" width="8" height="10" fill="#ffd27a" opacity=".85"/>`;return s};
+const SC={
+abyss:()=>SKY('ab','#0b1320','#22344a')+stars(40)+P('M0 400V250L150 240 230 262 250 400Z','#2a3c50')+P('M800 400V236L640 230 560 255 540 400Z','#2a3c50')+P('M680 236V140h18v96Z','#3b5470')+O(689,135,8,'#ff4655')+P('M230 262 560 255v6l-330 8Z','#ff4655')+P('M0 330H800V400H0Z','#05080d',.7),
+bind:()=>SKY('bi','#ffd28a','#f39c5a')+O(610,110,52,'#fff1c9')+P('M80 400V210h260v190Z','#c56a3c')+P('M160 210a50 42 0 0 1 100 0Z','#d98a4e')+P('M120 400v-90a30 30 0 0 1 60 0v90ZM240 400v-90a30 30 0 0 1 60 0v90Z','#8a4526')+P('M0 400V330Q200 290 420 330T800 310V400Z','#e8b06a')+P('M300 400Q520 340 800 360V400Z','#d4954f'),
+corrode:()=>SKY('co','#b9d3e6','#f2dfc2')+P('M0 300H800V400H0Z','#7d9bb3')+P('M200 310 330 250 370 190 392 120 400 66 408 120 430 190 470 250 600 310Z','#5b5048')+P('M300 300v-30h30v30ZM350 280v-40h26v40ZM420 280v-40h26v40ZM470 300v-28h28v28Z','#7f6e5e')+P('M0 400V325Q400 305 800 325V400Z','#6d8aa1')+P('M0 400V355Q300 338 800 358V400Z','#d9c7a3'),
+haven:()=>SKY('ha','#ffe0b5','#ffb3a7')+O(160,120,40,'#fff6e0')+P('M0 300 120 170 210 240 330 110 450 230 560 140 680 250 800 180V400H0Z','#cdd9e6')+P('M0 340 160 250 300 320 460 240 620 320 800 260V400H0Z','#7d8fa6')+P('M330 400V300h140v100Z','#f3e3c3')+P('M310 302 400 255 490 302ZM340 266 400 234 460 266Z','#b23a48')+P('M385 400v-50h30v50Z','#6b2a33'),
+lotus:()=>SKY('lo','#ffe7a3','#a8dcc6')+P('M0 300Q150 200 300 280T600 250 800 270V400H0Z','#3f8f63')+P('M0 340Q200 280 420 330T800 310V400H0Z','#2f6b4f')+P('M0 360H800V400H0Z','#4aa3a2')+P('M400 290C424 325 424 350 400 362 376 350 376 325 400 290Z','#ff8fab')+P('M352 318C382 335 395 350 400 362 376 364 356 348 352 318ZM448 318C418 335 405 350 400 362 424 364 444 348 448 318Z','#ff6f91'),
+summit:()=>SKY('su','#ffd39b','#f08a6b')+O(560,150,62,'#fff0d0')+P('M60 400V180q0-30 30-30h20q30 0 30 30V400ZM700 400V220q0-20 20-20h30q20 0 20 20V400Z','#566878')+P('M200 400V120q0-25 25-25h30q25 0 25 25V400ZM600 400V160q0-25 25-25h30q25 0 25 25V400Z','#3b4a57')+P('M218 98V76h44v22Z','#7a2f2f')+P('M196 80 240 56 284 80ZM212 60 240 42 268 60Z','#b23a48')+P('M0 330Q200 300 400 330T800 320V400H0Z','#fff',.55)+P('M0 372Q250 350 500 372T800 362V400H0Z','#fff',.75),
+sunset:()=>SKY('sn','#ff7e5f','#feb47b')+O(400,260,95,'#ffd27a')+P('M0 400V300h60v-40h40v60h50v-90h40v90h60v-50h50v-30h30v80h70v-120h40v120h60v-60h50v60h60v-40h50v-30h40v70h50v-50h50V400Z','#3a2848')+palm(120,'#2a1d35','#2a1d35')+palm(690,'#2a1d35','#2a1d35'),
+ascent:()=>SKY('as','#cde7ff','#fff4e0')+P('M180 300H620L560 360H240Z','#8f7e6a')+P('M220 300V200h70v100ZM470 300V190h90v110Z','#e2c39f')+P('M300 300V170h60v130Z','#d9b48c')+P('M370 300V150h50v150Z','#e8cfae')+P('M430 300V110h30v190Z','#d0a57a')+P('M215 202 255 180 295 202ZM465 192 515 168 565 192ZM296 172 330 152 364 172ZM425 112 445 78 465 112Z','#b5483b')+P('M0 360Q100 322 200 350T400 340 600 355 800 340V400H0Z','#fff',.85),
+breeze:()=>SKY('br','#7fd8f7','#e9fbff')+P('M0 260H800V400H0Z','#1fb5c9')+P('M0 300Q200 290 400 300T800 295V400H0Z','#17a2b8')+P('M0 400V330Q300 300 560 330T800 320V400Z','#f6e3b4')+P('M520 330 600 250 680 330Z','#c9b28a')+palm(200,'#8b6b4a','#2e6b4a'),
+fracture:()=>SKY('fr','#ffb36b','#ff7b54')+P('M0 300 80 230h140l40 70Z','#c2663c',.7)+P('M120 400V220h230l20 40-15 140Z','#a0522d')+P('M445 400 430 260l20-40h230V400Z','#a0522d')+P('M370 260 385 400h45L430 260Z','#ffd166',.55)+'<path d="M140 210 690 200" stroke="#3a2418" stroke-width="2.5" fill="none"/>',
+icebox:()=>SKY('ic','#e6f6ff','#a9d6f5')+P('M0 400V250L120 200 260 240 380 180 520 230 640 190 800 240V400Z','#f4fbff')+P('M0 400V300L200 270 400 310 600 280 800 300V400Z','#cfe8f7')+P('M260 330h120v-50H260Z','#e63946')+P('M380 330h120v-50H380Z','#f4a261')+P('M320 280h120v-45H320Z','#2a9d8f')+'<path d="M60 140 760 210" stroke="#456" stroke-width="2" fill="none"/>',
+pearl:()=>SKY('pe','#0e6a8f','#06263a')+P('M300 0h60L250 400H150Z','#fff',.08)+P('M480 0h40l40 400H460Z','#fff',.06)+P('M100 400V300a80 80 0 0 1 160 0V400Z','#1c6e8c')+P('M480 400V280a100 100 0 0 1 200 0V400Z','#17617c')+P('M330 400V200h40v200Z','#1a5c75')+O(350,195,14,'#7fd1e8',.6)+[[120,90,6],[150,60,4],[620,120,7],[650,80,4],[420,140,5],[700,40,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#bfefff" stroke-width="1.5" opacity=".6"/>`).join(''),
+split:()=>SKY('sp','#141833','#e2566b')+stars(20)+P('M40 400V180h90v220ZM160 400V120h70v280ZM260 400V220h80v180ZM460 400V90h70v310ZM560 400V200h90v200ZM680 400V150h80v250Z','#1a1d38')+windows(50,130,190,390)+windows(170,230,130,390)+windows(470,530,100,390)+windows(690,760,160,390)+P('M565 210h80v22h-80Z','#ff4655')+P('M360 400V260h80v140Z','#262a4d')
+};
+function scene(m){return `<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of ${m.n}">${(SC[m.id]||SC.bind)()}</svg>`}
+
+/* ---------- Images officielles (version en ligne seulement) ---------- */
+const REMOTE=(()=>{try{return window.top===window.self}catch(e){return false}})();
+const MEDIA='https://media.valorant-api.com/';
+const AU={"gekko": "e370fa57-4757-3604-3648-499e1f642d3f", "fade": "dade69b4-4f5a-8528-247b-219e5a1facd6", "breach": "5f8d3a7f-467b-97f3-062c-13acf203c006", "deadlock": "cc8b64c8-4b25-4ff9-6e7f-37b4da43d235", "tejo": "b444168c-4e35-8076-db47-ef9bf368f384", "raze": "f94c3b30-42be-e959-889c-5aa313dba261", "chamber": "22697a3d-45bf-8dd7-4fec-84a9e28c69d7", "kayo": "601dbbe7-43ce-be57-2a40-4abd24953621", "skye": "6f2a04ca-43e0-be17-7f36-b3908627744d", "cypher": "117ed9e3-49f3-6512-3ccf-0cada7e3823b", "sova": "320b2a48-4d9b-a075-30f1-1f93a9b638fa", "miks": "7c8a4701-4de6-9355-b254-e09bc2a34b72", "killjoy": "1e58de9c-4950-5125-93e9-a0aee9f98746", "harbor": "95b78ed7-4637-86d9-7e41-71ba8c293152", "vyse": "efba5359-4016-a1e5-7626-b1ae76895940", "viper": "707eab51-4836-f488-046a-cda6bf494859", "hush": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04", "phoenix": "eb93336a-449b-9c1b-0a54-a891f7921d69", "veto": "92eeef5d-43b5-1d4a-8d03-b3927a09034b", "astra": "41fb69c1-4189-7b37-f117-bcaf1e96f1bf", "brimstone": "9f0d8ba9-4140-b941-57d3-a7ad57c6b417", "iso": "0e38b510-41a8-5780-5e8f-568b2a4f2d6c", "clove": "1dbf2edd-4729-0984-3115-daa5eed44993", "neon": "bb2a4828-46eb-8cd1-e765-15848195d751", "yoru": "7f94d92c-4234-0a36-9646-3a87eb8b5c89", "waylay": "df1cb487-4902-002e-5c17-d28e83e78588", "sage": "569fdd95-4d10-43ab-ca70-79becc718b46", "reyna": "a3bfb853-43b2-7238-a4f1-ad90e9e46bcc", "omen": "8e253930-4c05-31dd-1b6c-968525494517", "jett": "add6443a-41bd-e414-f6ad-e58d267f4e95"};const GC={"gekko": ["#371c5c", "#3a2656"], "fade": ["#1d2846", "#18344c"], "breach": ["#81331a", "#523a23"], "deadlock": ["#425495", "#221c3d"], "tejo": ["#80451b", "#ffffff"], "raze": ["#742e1e", "#2c5942"], "chamber": ["#20435b", "#372d2b"], "kayo": ["#1c2a69", "#1a1e4b"], "skye": ["#436a51", "#4f1413"], "cypher": ["#2f5078", "#3f3f6c"], "sova": ["#355285", "#101c47"], "miks": ["#462b75", "#344673"], "killjoy": ["#522162", "#413950"], "harbor": ["#275146", "#11434e"], "vyse": ["#492280", "#ffffff"], "viper": ["#1a5f46", "#2c4f5e"], "hush": ["#3d2c44", "#f47ac7"], "phoenix": ["#74321c", "#262423"], "veto": ["#1a5d65", "#0f1923"], "astra": ["#26146c", "#5210c6"], "brimstone": ["#363c4f", "#211d21"], "iso": ["#30336e", "#20155d"], "clove": ["#4b1d80", "#c347c7"], "neon": ["#413476", "#38328e"], "yoru": ["#222b67", "#261e4f"], "waylay": ["#482e61", "#0f1923"], "sage": ["#1f5148", "#102d23"], "reyna": ["#662d62", "#2f2664"], "omen": ["#433178", "#344673"], "jett": ["#25607a", "#0f1923"]};const MU={"ascent": "7eaecc1b-4337-bbf6-6ab9-04b8f06b3319", "split": "d960549e-485c-e861-8d71-aa9d1aed12a2", "fracture": "b529448b-4d60-346e-e89e-00a4c527a405", "bind": "2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba", "breeze": "2fb9a4fd-47b8-4e7d-a969-74b4046ebd53", "abyss": "224b0a95-48b9-f703-1bd8-67aca101a61f", "lotus": "2fe4ed3a-450a-948b-6d6b-e89a78e680a9", "sunset": "92584fbe-486a-b1b2-9faa-39b0f486b498", "pearl": "fd267378-4d1d-484f-ff52-77821ed10dc2", "summit": "756da597-416b-c0f2-f47b-afbdf28670bc", "icebox": "e2ad5c54-4114-a870-9641-8ea21279579a", "corrode": "1c18ab1f-420d-0d8b-71d0-77ad3c439115", "haven": "2bee0dc9-4ffe-519b-1cbd-7fbe763a6047"};
+const SLOT={C:'grenade',Q:'ability1',E:'ability2',X:'ultimate',P:'passive'};
+const aImg=(id,f)=>`${MEDIA}agents/${AU[id]}/${f}.png`;
+const mImg=(id,f)=>`${MEDIA}maps/${MU[id]}/${f}.png`;
+const useImg=id=>REMOTE&&!!AU[id];
+function avatar(a,size){size=size||56;if(!useImg(a.id))return emblem(a,size);return `<span class="av" style="--s:${size}px;--g1:${GC[a.id][0]};--g2:${GC[a.id][1]}">${emblem(a,size)}<img src="${aImg(a.id,'displayicon')}" alt="" loading="lazy" decoding="async"></span>`}
+function mapPic(m,f){return scene(m)+(REMOTE&&MU[m.id]?`<img class="mp" src="${mImg(m.id,f||'splash')}" alt="" loading="lazy" decoding="async">`:'')}
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG')t.remove()},true);
+function allImgs(){const u=[];A.forEach(a=>{if(!AU[a.id])return;u.push(aImg(a.id,'displayicon'),aImg(a.id,'fullportrait'));a.ab.forEach(b=>u.push(aImg(a.id,'abilities/'+SLOT[b[0]]+'/displayicon')))});M.forEach(m=>{if(MU[m.id])u.push(mImg(m.id,'splash'),mImg(m.id,'listviewicon'))});Object.keys(ROLEU).forEach(k=>u.push(roleImg(k)));MODES.forEach(m=>m[2]&&u.push(modeImg(m[2])));RANKS.forEach(r=>u.push(rankImg(r[1])));WEAP.forEach(w=>u.push(wImg(w[1])));M.forEach(m=>MU[m.id]&&u.push(mImg(m.id,'displayicon')));return u}
+let dl=null;
+async function cacheImgs(btn){if(dl||!('caches' in window))return;const list=allImgs();let n=0;dl=1;const c=await caches.open('carnet-img');
+const one=async u=>{try{if(await c.match(u)){n++;return}let r;try{r=await fetch(u,{mode:'cors'})}catch(e){r=await fetch(u,{mode:'no-cors'})}await c.put(u,r)}catch(e){}n++;if(btn)btn.textContent=`Downloading… ${n}/${list.length}`};
+const q=list.slice();await Promise.all(Array.from({length:6},async()=>{while(q.length)await one(q.shift())}));
+S.imgs=Date.now();save();dl=null;if(btn)btn.textContent='Images available offline ✓'}
+const RIOT='Tactical Notebook was created under Riot Games’ “Legal Jibber Jabber” policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.';
+
+
+/* ---------- Flashcards (Leitner) ---------- */
+const allCallouts=[];M.forEach(m=>Object.values(m.co).flat().forEach(c=>allCallouts.push([c,m.id])));
+const cnt={};allCallouts.forEach(([c])=>cnt[c]=(cnt[c]||0)+1);
+const uniqueCallouts=allCallouts.filter(([c])=>cnt[c]===1);
+const DECKS={
+cap:{n:'Abilities → agent',cards:()=>A.flatMap(a=>a.ab.map((b,i)=>({id:`cap:${a.id}:${i}`,f:b[1],fs:`Key ${b[0]==='P'?'passive':b[0]}`,b:a.n,bs:b[2]})))},
+role:{n:'Agent → role',cards:()=>A.map(a=>({id:`role:${a.id}`,f:a.n,fs:'Which role?',b:R[a.r].n,bs:R[a.r].d}))},
+ult:{n:'Ultimates',cards:()=>A.map(a=>{const x=a.ab.find(b=>b[0]==='X');return{id:`ult:${a.id}`,f:a.n,fs:'What is their ultimate?',b:x[1],bs:x[2]}})},
+map:{n:'Maps',cards:()=>M.map(m=>({id:`map:${m.id}`,f:m.n,fs:'Location, sites, feature?',b:`${m.loc} · ${m.s} sites`,bs:m.mec}))},
+co:{n:'Callouts → map',cards:()=>uniqueCallouts.map(([c,mid])=>({id:`co:${mid}:${c}`,f:c,fs:'Which map?',b:mapById[mid].n,bs:mapById[mid].loc}))}};
+function deckStats(k){const cs=DECKS[k].cards();const now=Date.now();let known=0,due=0;cs.forEach(c=>{const s=S.cards[c.id];if(s&&s.b>=3)known++;if(!s||s.due<=now)due++});return{t:cs.length,known,due}}
+
+
+/* ---------- Quiz ---------- */
+function weight(id){const s=S.st[id]||{ok:0,ko:0};return (s.ko*2+1)/(s.ok+1)}
+function wpick(items,idf){const w=items.map(x=>weight(idf(x)));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<items.length;i++){r-=w[i];if(r<=0)return items[i]}return items[items.length-1]}
+function opts(right,pool,n=4){return shuf([right,...shuf(pool.filter(x=>x!==right)).slice(0,n-1)])}
+const GEN={
+agents:[
+()=>{const a=wpick(A,a=>'role:'+a.id);return{id:'role:'+a.id,q:`What is the role of ${a.n}?`,o:Object.values(R).map(r=>r.n),a:R[a.r].n,x:`${a.n} is a ${R[a.r].n.toLowerCase()}. ${R[a.r].d}`}},
+()=>{const a=wpick(A.filter(a=>!/^Inconnue|Non/.test(a.o)),a=>'orig:'+a.id);const pool=[...new Set(A.map(x=>x.o).filter(o=>!/^Inconnue|Non/.test(o)))];return{id:'orig:'+a.id,q:`Where is this agent from: ${a.n}?`,o:opts(a.o,pool),a:a.o,x:`${a.n} is from ${a.o}.`}},
+()=>{const a=wpick(A,a=>'ult:'+a.id);const u=a.ab.find(b=>b[0]==='X');return{id:'ult:'+a.id,q:`What is the ultimate of ${a.n}?`,o:opts(u[1],A.map(x=>x.ab.find(b=>b[0]==='X')[1])),a:u[1],x:`${u[1]}: ${u[2]}`}},
+()=>{const r=pick(Object.keys(R));const right=pick(A.filter(a=>a.r===r));return{id:'role:'+right.id,q:`Which of these agents is ${R[r].n.toLowerCase()}?`,o:opts(right.n,A.filter(a=>a.r!==r).map(a=>a.n)),a:right.n,x:`${right.n} is a ${R[r].n.toLowerCase()}.`}}],
+cap:[
+()=>{const a=wpick(A,a=>'cap:'+a.id);const b=pick(a.ab);return{id:'cap:'+a.id,q:`Which agent has “${b[1]}”?`,o:opts(a.n,A.map(x=>x.n)),a:a.n,x:`${b[1]} (${b[0]==='P'?'passive':b[0]}) belongs to ${a.n}: ${b[2]}`}},
+()=>{const a=wpick(A,a=>'desc:'+a.id);const b=pick(a.ab);return{id:'desc:'+a.id,q:`“${b[2]}”: which ability is it?`,o:opts(b[1],A.flatMap(x=>x.ab.map(y=>y[1]))),a:b[1],x:`It’s ${b[1]}, from ${a.n}.`}},
+()=>{const a=wpick(A,a=>'key:'+a.id);const b=pick(a.ab.filter(b=>b[0]!=='P'));return{id:'key:'+a.id,q:`Which key is “${b[1]}” for ${a.n}?`,o:['C','Q','E','X'],a:b[0],x:`${b[1]} is on ${b[0]}.`}}],
+maps:[
+()=>{const m=wpick(M,m=>'loc:'+m.id);return{id:'loc:'+m.id,q:`Where is the map ${m.n}?`,o:opts(m.loc,M.map(x=>x.loc)),a:m.loc,x:`${m.n}: ${m.loc}.`}},
+()=>{const m=wpick(M,m=>'mec:'+m.id);return{id:'mec:'+m.id,q:`Which map? “${m.mec}”`,o:opts(m.n,M.map(x=>x.n)),a:m.n,x:`It’s ${m.n}.`}},
+()=>{const [c,mid]=wpick(uniqueCallouts,x=>'co:'+x[1]+':'+x[0]);return{id:`co:${mid}:${c}`,q:`On which map do you find the callout “${c}”?`,o:opts(mapById[mid].n,M.map(x=>x.n)),a:mapById[mid].n,x:`“${c}” is on ${mapById[mid].n}.`}},
+()=>{const three=M.filter(m=>m.s===3);const r=pick(three);return{id:'sites3',q:'Which of these maps has three sites?',o:opts(r.n,M.filter(m=>m.s===2).map(m=>m.n)),a:r.n,x:`Haven and Lotus are the two maps with three sites (A, B, C).`}},
+()=>{const r=pick(M.filter(m=>m.pool));return{id:'pool',q:'Which of these maps is in the current competitive pool?',o:opts(r.n,M.filter(m=>!m.pool).map(m=>m.n)),a:r.n,x:`Current pool: ${M.filter(m=>m.pool).map(m=>m.n).join(', ')}.`}}],
+bases:[
+()=>({id:'b:win',q:'How many credits does a won round give?',o:['1 900','2 400','3 000','3 500'],a:'3 000',x:B[2][1]}),
+()=>({id:'b:max',q:'What is the maximum number of credits?',o:['8 000','9 000','10 000','12 000'],a:'9 000',x:B[2][1]}),
+()=>({id:'b:kill',q:'How much is a kill worth?',o:['100','200','300','500'],a:'200',x:B[2][1]}),
+()=>({id:'b:spike',q:'How long after the plant does the Spike explode?',o:['30 s','40 s','45 s','60 s'],a:'45 s',x:B[1][1]}),
+()=>({id:'b:def',q:'How long does it take to defuse the Spike?',o:['5 s','7 s','8 s','10 s'],a:'7 s',x:B[1][1]}),
+()=>({id:'b:win13',q:'How many rounds do you need to win a match?',o:['12','13','15','16'],a:'13',x:B[0][1]}),
+()=>{const w=pick(WEAP.filter(w=>w[2]));return{id:'w:'+w[0],q:`How much does this cost: ${w[0]}?`,o:opts(nf(w[2])+' ¢',[...new Set(WEAP.filter(x=>x[2]&&x[2]!==w[2]).map(x=>nf(x[2])+' ¢'))]),a:nf(w[2])+' ¢',x:`${w[0]}: ${w[10]}`}},
+()=>{const w=pick(WEAP.filter(w=>w[2]));return{id:'wc:'+w[0],q:`Which category is this weapon in: ${w[0]}?`,o:opts(w[3],WCAT),a:w[3],x:`${w[0]}: ${w[3]}.`}},
+()=>{const a=pick(A.filter(a=>ULT[a.id]));return{id:'u:'+a.id,q:`How many ult points does this agent need: ${a.n}?`,o:['6','7','8','9'],a:String(ULT[a.id]),x:`${a.n}: ${ULT[a.id]} points.`}},
+()=>({id:'b:lvl',q:'At what account level can you play Competitive?',o:['10','15','20','30'],a:'20',x:RANKRULES[0][1]}),
+()=>({id:'b:tiers',q:'How many tiers does each rank have (except Radiant)?',o:['2','3','4','5'],a:'3',x:RANKRULES[1][1]}),
+()=>({id:'b:rr',q:'How much RR to go up a tier (Iron to Ascendant)?',o:['50','80','100','150'],a:'100',x:RANKRULES[2][1]}),
+()=>({id:'b:top',q:'What is the highest rank?',o:['Immortal','Ascendant','Radiant','Diamond'],a:'Radiant',x:'Order: '+RANKS.map(r=>r[0]).join(', ')+'.'}),
+()=>{const i=1+Math.random()*7|0;return{id:'b:order',q:`Which rank comes right after ${RANKS[i][0]}?`,o:opts(RANKS[i+1][0],RANKS.map(r=>r[0]).filter(n=>n!==RANKS[i][0])),a:RANKS[i+1][0],x:'Order: '+RANKS.map(r=>r[0]).join(', ')+'.'}},
+()=>({id:'b:four',q:'How many players can NOT queue ranked together?',o:['2','3','4','5'],a:'4',x:'With 4, ranked is impossible. With 5, all ranks are allowed with less RR.'}),
+()=>({id:'b:swift',q:'In Swiftplay, how many rounds do you need to win?',o:['4','5','7','13'],a:'5',x:MODES[2][5]}),
+()=>({id:'b:rush',q:'In Spike Rush, how many rounds do you need to win?',o:['3','4','5','7'],a:'4',x:MODES[3][5]}),
+()=>({id:'b:tdm',q:'In Team Deathmatch, how many kills to win?',o:['40','50','100','150'],a:'100',x:MODES[5][5]}),
+()=>({id:'b:warm',q:'Which mode is best to warm up your aim?',o:['Deathmatch','Spike Rush','Intensification','Premier'],a:'Deathmatch',x:MODES[4][5]}),
+()=>({id:'b:sens',q:'A low mouse sensitivity makes aiming…',o:['More precise','Faster','Slower to load','Less smooth'],a:'More precise',x:SETS[0][4][0][2]}),
+()=>({id:'b:mm',q:'Which minimap setting helps learn callouts?',o:['Show map region names','Keep player centered','Rotation','Maximum zoom'],a:'Show map region names',x:SETS[2][4][4][2]}),
+()=>({id:'b:hrtf',q:'What is HRTF for in audio?',o:['Locate enemies better','Lower the music','Reduce lag','Talk to the team'],a:'Locate enemies better',x:SETS[4][4][0][2]}),
+()=>{const g=pick(GL);return{id:'gl:'+g[0],q:`What does “${g[0]}” mean?`,o:opts(g[1],GL.map(x=>x[1])),a:g[1],x:`${g[0]}: ${g[1]}`}}]};
+const QCAT={tout:'Everything',agents:'Agents',cap:'Abilities',maps:'Maps',bases:'Basics and ranked'};
+let Q=null;
+
+
+
+
+/* ---------- Interface ---------- */
+const I={home:'M12 2 3 9v12h6v-6h6v6h6V9z',agents:'M8 3h8l1 5-5 5-5-5zM3 22l2-6 7 3 7-3 2 6',maps:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17',rev:'M12 2v5M12 17v5M2 12h5M17 12h5M12 8l4 4-4 4-4-4z',book:'M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5',chart:'M3 21h18M6 17V11M11 17V6M16 17v-8M21 17V9',aim:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 1v6M12 17v6M1 12h6M17 12h6',star:'M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z',coins:'M12 3 20 7v4l-8 4-8-4V7zM4 11v4l8 4 8-4v-4M12 7v0',duo:'M8 4h4l1 4-3 3-3-3zM14 6h4l1 4-3 3-3-3zM2 21l2-6 6 2 6-2 6 2 2 6',cal:'M4 5h16v16H4zM4 10h16M9 3v4M15 3v4M8 14l2 2 4-4',patch:'M4 3h11l5 5v13H4zM8 12h8M8 16h8M8 8h4',gun:'M2 8h17l3 2v2h-9l-1 2H9l-1 4H4l1-6H2z',mode:'M4 4h16v16H4zM4 9h16M9 9v11M12 14l3 2-3 2z',rank:'M12 2 21 8 18 20H6L3 8zM12 7l4 3-1.5 5h-5L8 10z',gear:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',mouse:'M7 4h10v12a5 5 0 0 1-10 0zM12 4v6M7 10h10',cross:'M12 2v6M12 16v6M2 12h6M16 12h6',sound:'M3 9h4l5-4v14l-5-4H3zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',keys:'M3 6h18v12H3zM7 10h2M11 10h2M15 10h2M8 14h8',
+back:'M15 5l-7 7 7 7',prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',close:'M6 6l12 12M18 6 6 18',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',check:'M5 12.5 10 17 19 7',x:'M7 7l10 10M17 7 7 17',play:'M7 4v16l13-8z',cards:'M4 7h12v13H4zM8 4h12v13',quiz:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.3M12 17h.01',bolt:'M13 2 4 14h7l-1 8 9-12h-7z',flame:'M12 22c4 0 7-3 7-7 0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8 0 4 3 7 7 7z',dl:'M12 3v12M7 10l5 5 5-5M4 20h16',share:'M12 3v13M7 8l5-5 5 5M5 13v7h14v-7',swap:'M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7',pin:'M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'};
+const ic=(k,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:''} aria-hidden="true"><path d="${I[k]}"/></svg>`;
+const TABS=[['accueil','Home','home'],['agents','Agents','agents'],['maps','Maps','maps'],['reviser','Review','rev'],['bases','Guide','book']];
+const tabs=document.getElementById('tabs'),hd=document.getElementById('hd'),app=document.getElementById('app'),root=document.documentElement;
+tabs.innerHTML='<span class="ind"></span>'+TABS.map(([h,n,k])=>`<a href="#${h}" data-s="${h}">${ic(k)}${n}</a>`).join('');
+let flt={r:'all',q:''},mapF='all',FC=null;const scrollMem={};let lastHash='';
+const ring=(pct,s,stroke)=>{const C=2*Math.PI*42;return `<svg class="ring" viewBox="0 0 100 100" width="${s}" height="${s}" role="img" aria-label="${pct} %"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="${stroke||11}"/><circle cx="50" cy="50" r="42" fill="none" stroke="#ff4655" stroke-width="${stroke||11}" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" opacity="${pct?1:0}" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" font-family="Chakra Petch,system-ui" font-weight="700" font-size="25" fill="currentColor">${pct}%</text></svg>`};
+const zoneLabel=z=>z==='Other'?'Other':z.length<=1?'Site '+z:z;
+const dayIdx=()=>{const d=new Date();return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)};
+const greet=()=>{const h=new Date().getHours();return h<5?'Good night':h<18?'Good morning':'Good evening'};
+
+/* progression par thème */
+function mastery(){const dk=ks=>{let t=0,k=0;ks.forEach(x=>{const s=deckStats(x);t+=s.t;k+=s.known});return t?k/t:0};
+const qs=pre=>{const ids=Object.keys(S.st).filter(i=>pre.some(p=>i.startsWith(p)));return ids.filter(i=>S.st[i].ok>S.st[i].ko).length};
+const mix=(d,q,n)=>Math.round(100*Math.min(1,.6*d+.4*Math.min(1,q/n)));
+return [['agents','Agents','agents',mix(dk(['role','ult']),qs(['role:','orig:','ult:']),45)],['cap','Abilities','bolt',mix(dk(['cap']),qs(['cap:','desc:','key:']),60)],['maps','Maps','maps',mix(dk(['map','co']),qs(['loc:','mec:','co:','sites3','pool','zone:']),40)],['bases','Basics','book',Math.round(100*Math.min(1,qs(['b:','gl:','w:','wc:','u:'])/40))]]}
+function mixCards(){const now=Date.now();const all=Object.keys(DECKS).flatMap(k=>DECKS[k].cards().map(c=>Object.assign({},c,{dk:k})));
+const due=all.filter(c=>!S.cards[c.id]||S.cards[c.id].due<=now);const seen=due.filter(c=>S.cards[c.id]);const fresh=due.filter(c=>!S.cards[c.id]);
+return {all,due,list:[...shuf(seen),...shuf(fresh)].slice(0,12)}}
+
+/* ---------- Vues ---------- */
+function agentArt(a,big){const g=useImg(a.id)?GC[a.id]:[shade(HUE[a.id],.42),shade(HUE[a.id],1.05)];
+return `<div class="art" style="--g1:${g[0]};--g2:${g[1]}">${emblem(a,big?240:120)}${useImg(a.id)?`<img src="${aImg(a.id,big?'fullportrait':'displayicon')}" alt="" ${big?'':'loading="lazy" width="128" height="128"'} decoding="async">`:''}</div>`}
+const acard=a=>`<a class="acard g" href="#agent-${a.id}">${agentArt(a)}<div class="lab g"><b>${a.n}</b><span class="chip ${a.r}">${R[a.r].n}</span></div></a>`;
+const mcard=m=>`<a class="mcard g" href="#map-${m.id}"><div class="mpic">${mapPic(m,'listviewicon')}${m.pool?'<span class="chip red">Competitive</span>':''}</div><div class="lab g"><span><b>${m.n}</b><span class="tiny mute">${m.loc}</span></span><span class="chip">${m.s} sites</span></div></a>`;
+
+function vHome(){const mc=mixCards();const m=M[dayIdx()%M.length];const ms=mastery();const n=mc.list.length;
+const imgCard=REMOTE&&!S.imgs?`<div class="g pad" style="margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="ib g" style="box-shadow:none">${ic('dl')}</span><div style="flex:1;min-width:200px"><b>Full offline mode</b><div class="small mute">Download portraits and map visuals once (about 30 MB).</div></div><button class="btn p" data-dl>Download</button></div>`:'';
+return `<section class="today g" ><div class="pic">${mapPic(m,'splash')}</div><a class="chip dark" href="#map-${m.id}">${ic('pin',14)} Map of the day: ${m.n}</a>
+<div class="box g"><div class="small mute">${greet()} · ${S.streak.n?`${S.streak.n} jour${S.streak.n>1?'s':''} in a row`:'Ready to review?'}</div><h1>Your daily review</h1><p class="mute" style="margin-bottom:14px">${n} card${n>1?'s':''} · about ${Math.max(1,Math.round(n/4))} min. Cards you miss come back sooner.</p>
+<div class="row"><button class="btn p" data-mix>${ic('play')}Start</button><button class="btn s g" data-start="tout">${ic('quiz')}Quick quiz</button></div></div></section>
+${imgCard}
+<div class="sec"><h2>Your progress</h2><a href="#reviser">Review all</a></div>
+<div class="tiles">${ms.map(([k,n,i,p])=>`<button class="tile g" data-start="${k}" aria-label="Quiz ${n}, mastery ${p} %">${ring(p,58)}<b>${n}</b><span class="tiny mute">Start the quiz</span></button>`).join('')}</div>
+${favBlock()}
+<div class="sec"><h2>Player guide</h2><a href="#bases">See all</a></div><div class="guides" style="margin-top:0">${GUIDES.filter(g=>g[5]).map(gtile).join('')}</div>
+<div class="sec"><h2>New agents</h2><a href="#agents">See all 30</a></div>
+<div class="hscroll">${Object.keys(NEW).reverse().map(id=>acard(byId[id])).join('')}</div>
+<div class="sec"><h2>The 4 roles</h2></div>
+<div class="qgrid">${Object.entries(R).map(([k,r])=>`<a class="qtile g" href="#agents" data-role="${k}" style="--a:var(--${k});--b:${k==='D'?'#b3122a':'#1d2d3b'}"><span class="ic">${rg(k,26)}</span><b>${r.p}</b><span>${A.filter(a=>a.r===k).length} agents</span></a>`).join('')}</div>
+<p class="tiny mute foot">Data up to date as of patch 13.11 (December 2026). ${REMOTE?RIOT:"Fan-made app, not affiliated with the game’s publisher; original illustrations."}</p>`}
+
+function agentList(){const l=A.filter(a=>(flt.r==='all'||a.r===flt.r||(flt.r==='fav'&&favs().includes(a.id)))&&(!flt.q||(a.n+' '+a.ab.map(b=>b[1]).join(' ')).toLowerCase().includes(flt.q.toLowerCase())));
+return l.length?l.map(acard).join(''):`<div class="g empty" style="grid-column:1/-1">No agent matches “${esc(flt.q)}”.</div>`}
+function vAgents(){return `<div class="pagehead"><h1>Agents</h1><span class="mute small">${A.length} agents</span></div>
+<label class="search g">${ic('search')}<input type="search" id="q" placeholder="Agent or ability" value="${esc(flt.q)}" autocomplete="off" aria-label="Search"><button class="ib" data-clear aria-label="Clear" ${flt.q?'':'hidden'}>${ic('close')}</button></label>
+<div class="seg g" role="group" aria-label="Filter by role"><button data-r="all" aria-pressed="${flt.r==='all'}">All</button><button data-r="fav" aria-pressed="${flt.r==='fav'}">${ic('star',16)}Favorites</button>${Object.entries(R).map(([k,r])=>`<button data-r="${k}" aria-pressed="${flt.r===k}">${rg(k,18)}${r.p}</button>`).join('')}</div>
+<div class="agrid" id="list">${agentList()}</div>`}
+
+function vAgent(a){const i=A.indexOf(a),pv=A[(i+A.length-1)%A.length],nx=A[(i+1)%A.length],c=HUE[a.id];
+return `<div class="dgrid"><div class="dhero g">${agentArt(a,true)}<div class="navarrows"><a class="ib" href="#agent-${pv.id}" aria-label="Previous agent: ${pv.n}">${ic('prev')}</a><a class="ib" href="#agent-${nx.id}" aria-label="Next agent: ${nx.n}">${ic('next')}</a></div>
+<div class="lab g"><div class="fh"><h1>${a.n}</h1><button class="ib fav" data-fav="${a.id}" aria-pressed="${favs().includes(a.id)}" aria-label="Favorite agent">${ic('star')}</button></div><div class="row"><span class="chip ${a.r}">${R[a.r].n}</span><span class="chip">${a.o}</span>${NEW[a.id]?`<span class="chip red">Released ${NEW[a.id]}</span>`:''}</div></div></div>
+<div><div class="g pad" style="margin-bottom:14px"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">${roleIcon(a.r)}<p style="margin:0">${R[a.r].d}</p></div></div>
+<div class="stack" style="--c1:${shade(c,1.25)};--c2:${shade(c,.6)}">${a.ab.map(b=>`<div class="abil g"><span class="key ${b[0]}">${useImg(a.id)?`<img src="${aImg(a.id,'abilities/'+SLOT[b[0]]+'/displayicon')}" alt="" loading="lazy">`:''}<em>${b[0]}</em></span><div><h3>${b[1]} <span class="chip">${b[0]==='P'?'Passive':b[0]==='X'?'Ultimate · X · '+(ULT[a.id]||'?')+' pts':'Key '+b[0]}</span></h3><p>${b[2]}</p></div></div>`).join('')}</div>
+${lineupBox(a)}<div class="two"><button class="btn p" data-start="agent:${a.id}">${ic('quiz')}Quiz ${a.n}</button><button class="btn s g" data-deck="cap">${ic('cards')}Cards</button></div></div></div>`}
+
+function vMaps(){const l=M.filter(m=>mapF==='all'||(mapF==='pool'?m.pool:!m.pool));
+return `<div class="pagehead"><h1>Maps</h1><span class="mute small">${M.filter(m=>m.pool).length} in competitive out of 13</span></div>
+<div class="seg g" role="group" aria-label="Filter maps"><button data-m="all" aria-pressed="${mapF==='all'}">All <span class="n">13</span></button><button data-m="pool" aria-pressed="${mapF==='pool'}">Competitive <span class="n">${M.filter(m=>m.pool).length}</span></button><button data-m="out" aria-pressed="${mapF==='out'}">Out of pool <span class="n">${M.filter(m=>!m.pool).length}</span></button></div>
+<div class="mgrid">${l.map(mcard).join('')}</div>`}
+
+function vMap(m){return `<div class="mhero g"><div class="shot">${mapPic(m,'splash')}</div><div class="lab g"><h1>${m.n}</h1><div class="row">${m.pool?'<span class="chip red">Competitive pool</span>':'<span class="chip">Out of pool</span>'}<span class="chip">${m.s} sites</span><span class="chip">${ic('pin',14)} ${m.loc}</span></div></div></div>
+<div class="g pad key-note"><h3>Key point</h3><p style="margin:0">${m.mec}</p></div>
+${plan(m)}${strat(m)}${comp(m)}${mapVids(m)}
+<div class="sec"><h2>Callouts</h2><span class="mute small">${Object.values(m.co).flat().length} callouts</span></div>
+<div class="zones">${Object.entries(m.co).map(([z,l])=>`<div class="zone g"><h3><span class="zl ${z.length<=1?'':z==='Mid'?'m':'o'}">${z.length<=1?z:z==='Mid'?'M':'•'}</span>${zoneLabel(z)}</h3><ul>${l.map(c=>`<li>${c}</li>`).join('')}</ul></div>`).join('')}</div>
+<p class="tiny mute" style="margin-top:12px">Names vary a bit between teams; these are the most common.</p>
+<div class="two" style="max-width:560px"><button class="btn p" data-start="map:${m.id}">${ic('quiz')}Quiz ${m.n}</button><button class="btn s g" data-deck="co">${ic('cards')}Callouts</button></div>`}
+
+const QT=[['tout','Everything','A bit of every topic','play','#ff7480','#c8102e'],['agents','Agents','Roles, origins, ultimates','agents','#7aa7ff','#2a5bd7'],['cap','Abilities','Who does what, which key','bolt','#c39bff','#6b3fd6'],['maps','Maps','Locations, mechanics, callouts','maps','#4fd1c5','#0f8f84'],['bases','Basics','Economy, Spike, vocabulary','book','#ffc46b','#d4801a']];
+function vReviser(){const mc=mixCards();
+return `<div class="pagehead"><h1>Review</h1></div>
+<button class="g pad" data-mix style="width:100%;text-align:start;display:flex;gap:14px;align-items:center"><span class="ib" style="width:56px;height:56px;color:#fff;background:linear-gradient(180deg,#ff7480,#e8283b)">${ic('play')}</span><span style="flex:1"><b style="font-family:var(--head);font-size:21px;display:block">Daily review</b><span class="small mute">${mc.list.length} mixed cards · ${mc.due.length} to review in total</span></span>${ic('next',22)}</button>
+<div class="sec"><h2>Quiz</h2><span class="mute small">10 questions</span></div>
+<div class="qgrid">${QT.map(([k,n,d,i,a,b])=>`<button class="qtile g" data-start="${k}" style="--a:${a};--b:${b}"><span class="ic">${ic(i)}</span><b>${n}</b><span>${d}</span></button>`).join('')}</div>
+<div class="sec"><h2>Flashcards</h2></div>
+<div class="qgrid">${Object.entries(DECKS).map(([k,d])=>{const s=deckStats(k);return `<button class="qtile g" data-deck="${k}" style="--a:#9aa6b2;--b:#3b4754"><span class="ic">${ic('cards')}</span><b>${d.n}</b><span>${s.due} to review · ${s.known}/${s.t} known</span><span class="bar"><i style="width:${100*s.known/s.t}%"></i></span></button>`}).join('')}</div>
+${S.quiz.length?`<div class="sec"><h2>Latest scores</h2></div><div class="g pad steps">${S.quiz.slice(-6).reverse().map(r=>`<div><span>${esc(catName(r.c))}</span><b>${r.s}/${r.n||10}</b><div class="bar"><i style="width:${100*r.s/(r.n||10)}%"></i></div></div>`).join('')}</div>`:''}`}
+
+function catName(c){if(c.startsWith('agent:'))return byId[c.slice(6)]?.n||'Agent';if(c.startsWith('map:'))return mapById[c.slice(4)]?.n||'Map';return QCAT[c]||c}
+function vQuiz(){const total=Q.qs.length;
+if(Q.i>=total){const p=Math.round(100*Q.score/total);return `<div class="sess"><div class="g result">${ring(p,140,10)}<h1 style="margin-top:12px">${Q.score} / ${total}</h1><p class="mute">${p>=90?'Excellent, you’ve mastered it.':p>=60?'Well played, a bit more review.':'Keep going: missed questions will come back more often.'}</p></div>
+${Q.wrong.length?`<div class="sec"><h2>Key point</h2><span class="mute small">${Q.wrong.length} erreur${Q.wrong.length>1?'s':''}</span></div><div class="stack">${Q.wrong.map(w=>`<div class="g mist"><span class="small mute">${esc(w.q)}</span><b>${esc(w.a)}</b><span class="small mute">${esc(w.x)}</span></div>`).join('')}</div>`:''}
+<div class="two"><button class="btn s g" data-share="${Q.score}/${total}">${ic('share')}Share</button><button class="btn p" data-start="${Q.cat}">Play again</button></div><button class="btn s g w" data-close style="margin-top:10px">Finish</button></div>`}
+const q=Q.qs[Q.i],done=Q.ans!==null,ok=done&&q.o[Q.ans]===q.a;
+return `<div class="sess"><div class="dots" style="grid-template-columns:repeat(${total},1fr)">${Q.qs.map((x,i)=>`<i class="${i<Q.i?(Q.res[i]?'ok':'ko'):i===Q.i?'cur':''}"></i>`).join('')}</div>
+<div class="g qcard"><div class="cat">${esc(catName(Q.cat))} · ${Q.i+1}/${total}</div><p class="q">${esc(q.q)}</p></div>
+<div class="opts">${q.o.map((o,i)=>`<button class="opt g ${done?(o===q.a?'good':(i===Q.ans?'bad':'')):''}" data-o="${i}" ${done?'disabled':''}><span class="l">${done&&o===q.a?ic('check',18):done&&i===Q.ans?ic('x',18):'ABCD'[i]}</span>${esc(o)}</button>`).join('')}</div>
+${done?`<div class="g fb ${ok?'ok':'ko'}"><span class="badge">${ic(ok?'check':'x')}</span><div><b>${ok?'Correct':'Not quite'}</b><span class="small">${esc(q.x)}</span></div></div><div class="dock"><button class="btn p w" data-next>${Q.i===total-1?'See my score':'Continue'}${ic('next')}</button></div>`:''}</div>`}
+
+function vCards(){const c=FC.list[FC.i];
+if(!c)return `<div class="sess"><div class="g result">${ring(FC.list.length?Math.round(100*FC.ok/FC.list.length):0,140,10)}<h1 style="margin-top:12px">Session complete</h1><p class="mute">${FC.ok} sue${FC.ok>1?'s':''} sur ${FC.list.length}. The others will come back soon.</p></div><div class="two"><button class="btn s g" data-close>Finish</button><button class="btn p" data-${FC.k==='mix'?'mix':'deck="'+FC.k+'"'}>Again</button></div></div>`;
+return `<div class="sess"><div class="dots" style="grid-template-columns:repeat(${FC.list.length},1fr)">${FC.list.map((x,i)=>`<i class="${i<FC.i?(FC.res[i]?'ok':'ko'):i===FC.i?'cur':''}"></i>`).join('')}</div>
+<div class="deckwrap">${FC.i<FC.list.length-1?'<div class="ghost g"></div>':''}<span class="stamp yes">GOT IT</span><span class="stamp no">AGAIN</span>
+<div class="flip ${FC.flip?'on':''}" id="flip" role="button" tabindex="0" aria-label="Flip the card"><div class="in"><div class="face"><small>${esc(c.fs)}</small><span class="t">${esc(c.f)}</span><span class="hint">Tap to see the answer</span></div><div class="face b"><span class="t">${esc(c.b)}</span><small>${esc(c.bs)}</small></div></div></div></div>
+${FC.flip?`<div class="two"><button class="btn s g" data-k="0">${ic('x')}To review</button><button class="btn p" data-k="1">${ic('check')}Je savais</button></div><p class="tiny mute" style="text-align:center;margin-top:10px">Tip: swipe the card right if you knew it, left if not.</p>`:`<div class="two"><button class="btn s g w" data-flip style="grid-column:1/-1">Show answer</button></div>`}</div>`}
+
+function vBases(){return `<div class="pagehead"><h1>Guide</h1></div><p class="mute">Game modes, ranks, settings and basic rules.</p>
+${['Play','Improve'].map(gr=>`<div class="sec"><h2>${gr}</h2></div><div class="guides" style="margin-top:0">${GUIDES.filter(g=>g[4]===gr).map(gtile).join('')}</div>`).join('')}
+<div class="sec"><h2>Basic rules</h2></div>
+<div class="qgrid">${B.map(([t,d],i)=>`<div class="g pad"><h3>${t}</h3><p style="margin:0" class="small">${d}</p></div>`).join('')}</div>
+<div class="sec"><h2>Credits per round</h2></div><div class="g pad steps">${[['1st loss',1900],['2nd loss in a row',2400],['3rd loss or more',2900],['Win',3000]].map(([l,v])=>`<div><span>${l}</span><b>${v.toLocaleString('en-US').replace(/\s/g,' ')}</b><div class="bar"><i style="width:${v/30}%"></i></div></div>`).join('')}</div>
+<div class="sec"><h2>The roles</h2></div><div class="qgrid">${Object.entries(R).map(([k,r])=>`<div class="g pad"><div class="row">${roleIcon(k)}<h3 style="margin:0">${r.n}</h3></div><p style="margin:10px 0 0" class="small">${r.d}</p></div>`).join('')}</div>
+<div class="sec"><h2>Vocabulary</h2><span class="mute small">${GL.length} terms</span></div><div class="g pad"><dl class="gl">${GL.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl></div>
+<div class="two" style="max-width:560px"><button class="btn p" data-start="bases">${ic('quiz')}Basics quiz</button><a class="btn s g" href="#reviser">Review all</a></div>
+${REMOTE?`<div class="sec"><h2>Offline</h2></div><div class="g pad"><p class="small" style="margin-bottom:12px">${S.imgs?'Images already downloaded. Run again to get new ones.':'Agent portraits and map visuals, about 30 MB.'}</p><button class="btn s g" data-dl>${ic('dl')}${S.imgs?'Update images':'Download images'}</button><p class="tiny mute" style="margin:14px 0 0">${RIOT}</p></div>`:''}
+<div class="sec"><h2>My progress</h2></div><div class="g pad"><p class="small" style="margin-bottom:12px">Your progress stays on this device. To move it from your iPhone to your PC (or the other way), copy your code here and paste it on the other device.</p>
+<div class="row"><button class="btn s g" data-export>${ic('share')}Copy my code</button><button class="btn s g" data-importshow>${ic('swap')}Paste a code</button></div><div id="xfer"></div></div>
+<p class="tiny mute foot"> <button class="chip" data-wipe style="cursor:pointer">Erase my progress</button></p>`}
+
+
+/* ---------- Guides : modes, rangs, paramètres ---------- */
+const modeImg=u=>`${MEDIA}gamemodes/${u}/displayicon.png`;
+const rankImg=t=>`${MEDIA}competitivetiers/${RANKUUID}/${t}/smallicon.png`;
+const ROLEU={D:'dbe8757e-9e92-4ed4-b39f-9dfc589691d4',I:'1b47567f-8f7b-444b-aae3-b0c634622d10',C:'4ee40330-ecdd-4f2f-98a8-eb1243428373',S:'5fc02f99-4091-4486-a531-98459a3e95e9'};
+const roleImg=k=>`${MEDIA}agents/roles/${ROLEU[k]}/displayicon.png`;
+const vi=(fb,url)=>fb+(REMOTE&&url?`<img src="${url}" alt="" loading="lazy" decoding="async">`:'');
+const rankFb=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 9 17 21H7L3 9z" fill="${c}" opacity=".9"/><path d="M12 6 17 10 15 17H9L7 10z" fill="#0f1923" opacity=".35"/></svg>`;
+const rg=(k,s)=>`<span class="rg" style="--c:var(--${k});--z:${s||20}px">${vi(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${R[k].g}"/></svg>`,roleImg(k))}</span>`;
+const GCOL={gun:'#b3122a',mode:'#ff4655',rank:'#2a7f75',gear:'#3b4754',cross:'#6b3fd6',coins:'#c98a12',agents:'#2a5bd7',duo:'#0f8f84',bolt:'#8a3fd6',cal:'#d4801a',patch:'#5b6b7a',chart:'#c8102e',aim:'#7a2f2f'};
+const GUIDES=[
+['armes','Weapons','Prices, damage and what to buy each round','gun','Play',1],
+['economie','Economy calculator','Buy or save? The app tells you','coins','Play',1],
+['roles','Your role in a game','What to do on attack and defense for your role','agents','Play',0],
+['duos','Duos and counters','Agents that work well together, and how to counter the others','duo','Play',0],
+['ultimes','Ult points','How many points each agent’s ultimate needs','bolt','Play',0],
+['suivi','Track your games','Log your games and see your stats by agent and map','chart','Improve',1],
+['recul','Recoil guide','How to shoot each weapon: tap, burst, spray','aim','Play',0],
+['lineups','Lineups','Placing abilities in the right spot, with videos','cross','Improve',0],
+['routine','Training routine','A 7-day program with checkboxes','cal','Improve',1],
+['modes','Game modes','Ranked, unrated, Swiftplay… and how to improve in each','mode','Improve',0],
+['rangs','Ranks and ranked','The 9 ranks, RR and who you can play with','rank','Improve',0],
+['reglages','Game settings','Game settings explained simply: what to set and where','gear','Improve',1],
+['patchs','Latest patches','What changed recently in the game','patch','Improve',0]];
+const gtile=([h,n,d,k])=>`<a class="qtile g" href="#${h}" style="--b:${GCOL[k]}"><span class="ic">${ic(k)}</span><b>${n}</b><span>${d}</span></a>`;
+function vModes(){return `<div class="pagehead"><h1>Game modes</h1></div><p class="mute">What each mode is for, and how to use it to improve.</p>
+<div class="modes">${MODES.map(([id,n,u,dur,who,d,tips,star])=>`<article class="mode g${star?' star':''}" id="mode-${id}"><div class="mh"><span class="vi">${vi(ic('mode'),u&&modeImg(u))}</span><div><h3>${n}</h3><div class="row"><span class="chip">${who}</span><span class="chip">${ic('clock',13)} ${dur}</span>${star?'<span class="chip red">Ranked</span>':''}</div></div></div><p class="small">${d}</p><ul class="tips">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('')}</div>
+<p class="tiny mute foot">Temporary modes (Replication, Retake, seasonal modes…) also show up from time to time.</p>
+<div class="two" style="max-width:560px"><a class="btn p" href="#rangs">${ic('rank')}Understand ranks</a><a class="btn s g" href="#reglages">${ic('gear')}Settings</a></div>`}
+function vRanks(){return `<div class="pagehead"><h1>Ranks and ranked</h1></div><p class="mute">How Competitive works, from Iron up to Radiant.</p>
+<div class="ranks g pad">${RANKS.map(([n,t,c],i)=>`<div class="rk"><span class="vi">${vi(rankFb(c),rankImg(t))}</span><b>${n}</b><span class="tiny mute">${i<8?'1 · 2 · 3':'Regional top'}</span></div>`).join('')}</div>
+<div class="qgrid" style="margin-top:14px">${RANKRULES.map(([t,d])=>`<div class="g pad"><h3>${t}</h3><p style="margin:0" class="small">${d}</p></div>`).join('')}</div>
+<div class="sec"><h2>Play in a group</h2></div><div class="g pad"><p class="small">In a duo or trio, the rank gap is limited:</p>
+<table class="tbl"><thead><tr><th>Lowest rank</th><th>Highest possible rank</th></tr></thead><tbody>${PARTY.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>
+<ul class="tips" style="margin-top:14px"><li>With 4 players, you can’t queue ranked.</li><li>With 5, all ranks are allowed, but RR gains and losses are reduced if the gap is too big (−25%, or −75% with a Radiant).</li><li>From Ascendant up, two-factor authentication is required.</li></ul></div>
+<div class="two" style="max-width:560px"><button class="btn p" data-start="bases">${ic('quiz')}Basics quiz</button><a class="btn s g" href="#modes">${ic('mode')}Game modes</a></div>`}
+const xhair=()=>`<div class="xh" aria-hidden="true"><svg viewBox="0 0 60 60"><g stroke="#000" stroke-opacity=".5" stroke-width="4"><path d="M30 18v8M30 34v8M18 30h8M34 30h8"/></g><g stroke="#00ffff" stroke-width="2"><path d="M30 19v6M30 35v6M19 30h6M35 30h6"/></g></svg><span class="tiny mute">Recommended crosshair preview</span></div>`;
+
+
+/* ---------- Armes, plans, compositions, lineups ---------- */
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent('valorant '+q);
+const vlink=(q,t)=>`<a class="chip vl" href="${yt(q)}" target="_blank" rel="noopener">${ic('play',12)}${t}</a>`;
+const mapOrder=()=>[...M.filter(m=>m.pool),...M.filter(m=>!m.pool)];
+const wImg=u=>`${MEDIA}weapons/${u}/displayicon.png`;
+const nf=n=>n.toLocaleString('en-US').replace(/\s/g,' ');
+function vWeapons(){return `<div class="pagehead"><h1>Weapons</h1><span class="mute small">${WEAP.length} weapons</span></div><p class="mute">Prices, damage and when to buy them. Damage per bullet at short range: head / body / legs. A player has 100 HP, plus their shield.</p>
+<div class="jumps" role="group" aria-label="Jump to">${WCAT.map((c,i)=>`<button class="chip" data-jump="wc-${i}">${c}</button>`).join('')}<button class="chip" data-jump="recul">How to shoot</button><button class="chip" data-jump="buys">What to buy</button></div>
+<div class="sec" id="recul" style="scroll-margin-top:80px"><h2>How to shoot</h2></div><div class="g pad"><div class="buys">${RECOIL.map(([t,d])=>`<div><h3>${t}</h3><p class="small" style="margin:0">${d}</p></div>`).join('')}</div><p class="tiny mute" style="margin:12px 0 0">Practice at the Range: spray 5 bullets at a wall to see each weapon’s recoil pattern.</p></div>
+${WCAT.map((c,i)=>`<div class="sec" id="wc-${i}" style="scroll-margin-top:80px"><h2>${c}</h2></div><div class="weaps">${WEAP.filter(w=>w[3]===c).map(([n,u,p,,h,b,l,fr,mag,pen,adv])=>`<article class="weap g"><div class="wtop"><div><h3>${n}</h3><span class="price">${p?nf(p)+' ¢':'Free'}</span></div><span class="wimg">${REMOTE?`<img src="${wImg(u)}" alt="" loading="lazy" decoding="async">`:''}</span></div>
+<div class="dmg"><span><b>${h}</b>head</span><span><b>${b}</b>body</span><span><b>${l}</b>legs</span></div>
+<div class="row wst"><span class="chip">${String(fr)} shots/s</span><span class="chip">${mag} rounds</span><span class="chip">Walls: ${pen}</span></div><p class="small">${adv}</p><p class="small how"><b>How to shoot:</b> ${WHOW[n]||''}</p></article>`).join('')}</div>`).join('')}
+<div class="sec" id="buys" style="scroll-margin-top:80px"><h2>What to buy</h2></div>
+<div class="g pad"><div class="row" style="margin-bottom:10px">${ARMOR.map(([n,p,v])=>`<span class="chip">${n} · ${nf(p)} ¢ · ${v}</span>`).join('')}</div><div class="buys">${BUYS.map(([t,c,d])=>`<div><h3>${t} <span class="chip">${c}</span></h3><p class="small" style="margin:0">${d}</p></div>`).join('')}</div></div>
+<div class="two" style="max-width:560px"><button class="btn p" data-start="bases">${ic('quiz')}Basics quiz</button><a class="btn s g" href="#bases">${ic('book')}Guide</a></div>`}
+let planHide=false;
+function plan(m){const P=PLAN[m.id];if(!P)return '';
+if(!REMOTE||!MU[m.id])return `<div class="sec"><h2>Plan</h2></div><div class="g pad small mute">The map plan with callouts shows in the installed app (online site).</div>`;
+return `<div class="sec"><h2>Plan</h2><button class="chip tgl" data-plan aria-pressed="${planHide}">${planHide?'Show names':'Training mode'}</button></div>
+<div class="plan${planHide?' hide':''}"><img src="${mImg(m.id,'displayicon')}" alt="Plan of ${m.n}" loading="lazy" decoding="async">${P.map(([n,x,y])=>`<button class="pt${/^Spawn/.test(n)?' sp':''}" style="left:${x}%;top:${y}%" data-pt><span>${n}</span></button>`).join('')}</div>
+<p class="tiny mute" style="margin-top:8px">${planHide?'Tap a point to see its name.':'Training mode hides the names: tap a point to check.'} Defenders and attackers are shown by their spawn.</p>`}
+function mapVids(m){const ag=A.filter(a=>LINEUPS[a.id]);return `<div class="sec"><h2>Lineup videos</h2></div><div class="g pad"><p class="tiny mute" style="margin:0 0 8px">YouTube searches for ${m.n} (internet required).</p><div class="vls">${vlink('lineups '+m.n,'All agents')}${vlink(m.n+' attack defense guide','Map guide')}${ag.map(a=>vlink(a.n+' lineups '+m.n,a.n)).join('')}</div></div>`}
+function comp(m){const c=COMPS[m.id];if(!c)return '';const [ids,why,alt]=c;
+return `<div class="sec"><h2>Recommended comp</h2></div><div class="g pad"><div class="comp">${ids.map(id=>{const a=byId[id];return a?`<a href="#agent-${id}" class="cm">${avatar(a,58)}<b>${a.n}</b><span class="tiny mute">${R[a.r].n}</span></a>`:''}).join('')}</div><p class="small" style="margin:12px 0 4px">${why}</p><p class="tiny mute" style="margin:0">Alternative: ${alt}</p></div>`}
+function lineupBox(a){const L=LINEUPS[a.id];if(!L)return '';const ab=L[0].map(k=>a.ab.find(b=>b[0]===k)).filter(Boolean);
+return `<div class="g pad lu"><h3>${ic('cross',20)}Lineups</h3><div class="row" style="margin:8px 0">${ab.map(b=>`<span class="chip">${b[0]} · ${b[1]}</span>`).join('')}</div><p class="small" style="margin:0">${L[1]}</p><p class="tiny mute" style="margin:12px 0 6px">Lineup videos ${a.n} by map (YouTube, internet required):</p><div class="vls">${vlink(a.n+' lineups','All maps')}${mapOrder().map(m=>vlink(a.n+' lineups '+m.n,m.n+(m.pool?' ★':''))).join('')}</div><a class="tiny" href="#lineups" style="display:inline-block;margin-top:10px;color:var(--redink);font-weight:600">How to learn a lineup</a></div>`}
+function vLineups(){const ag=A.filter(a=>LINEUPS[a.id]);return `<div class="pagehead"><h1>Lineups</h1></div><p class="mute">Throwing an ability to the same spot every time, without exposing yourself.</p>
+<div class="qgrid" style="margin-top:14px">${LINEUP_INTRO.map(([t,d])=>`<div class="g pad"><h3>${t}</h3><p class="small" style="margin:0">${d}</p></div>`).join('')}</div>
+<div class="sec"><h2>Agents with lineups</h2><span class="mute small">${ag.length} agents</span></div>
+<div class="lus">${ag.map(a=>`<a class="g pad lurow" href="#agent-${a.id}">${avatar(a,48)}<div><b>${a.n}</b><div class="row" style="margin:4px 0">${LINEUPS[a.id][0].map(k=>{const b=a.ab.find(x=>x[0]===k);return b?`<span class="chip">${k} · ${b[1]}</span>`:''}).join('')}</div><p class="small" style="margin:0">${LINEUPS[a.id][1]}</p></div></a>`).join('')}</div>
+<div class="sec"><h2>Videos by map</h2></div><div class="g pad"><p class="tiny mute" style="margin:0 0 8px">All lineups for a map on video (YouTube). For a specific agent, open their page.</p><div class="vls">${mapOrder().map(m=>vlink('lineups '+m.n,m.n+(m.pool?' ★':''))).join('')}${vlink('lineups guide beginner','Getting started')}</div><p class="tiny mute" style="margin:8px 0 0">★ = competitive pool map.</p></div>`}
+function vSettings(){return `<div class="pagehead"><h1>Game settings</h1></div>
+<div class="g pad key-note"><h3>What is it?</h3><p style="margin:0" class="small">These are the settings in the <b>Settings</b> menu of Valorant (the gear at the top right, or Esc in game). They don’t change anything in this app: they make the game smoother and easier to read. For each setting: what it is, where to find it and what to set. These are starting tips, adjust them to your feel.</p></div>
+<div class="jumps" role="group" aria-label="Jump to">${SETS.map(([n],i)=>`<button class="chip" data-jump="set-${i}">${n}</button>`).join('')}</div>
+${SETS.map(([n,k,what,where,rows],i)=>`<section class="set g" id="set-${i}"><h2>${ic(k,22)}${n}</h2><p class="small" style="margin:0 0 4px">${what}</p><p class="tiny where">${ic('pin',13)} ${where}</p>${n==='Crosshair'?xhair():''}<dl>${rows.map(([a,v,w])=>`<div><dt>${a}</dt><dd><b>${v}</b><span>${w}</span></dd></div>`).join('')}</dl></section>`).join('')}`}
+
+const ULT={astra:7,breach:8,brimstone:8,chamber:8,clove:8,cypher:7,deadlock:7,fade:8,gekko:8,harbor:7,iso:7,jett:8,kayo:8,killjoy:9,miks:8,neon:8,omen:7,phoenix:7,raze:8,reyna:7,sage:7,skye:8,sova:8,tejo:9,veto:7,viper:9,vyse:8,waylay:8,yoru:8,hush:8};
+const ULTSRC=[['A kill','1 point'],['Your death','1 point'],['Plant the Spike','1 point'],['Defusing the Spike','1 point'],['Picking up an ult orb on the map','1 point']];
+const DUOS=[
+['breach','raze',"Breach stuns through the wall, Raze enters right after and clears the corner with her grenades."],
+['sova','jett',"Sova reveals enemies with his arrow, Jett rushes the ones spotted."],
+['kayo','jett',"KAY/O’s knife cuts enemy abilities: Jett enters a site with no active traps."],
+['fade','neon',"Fade reveals and marks enemies, Neon reaches them very fast before they reposition."],
+['viper','omen',"Double controller: Viper’s wall splits a site in two, Omen’s smokes close the rest."],
+['viper','brimstone',"After the plant, Snake Bite and Incendiary stop the defuse from a hidden spot."],
+['astra','breach',"Astra’s Gravity Well groups enemies, Breach’s Fault Line stuns them all together."],
+['skye','reyna',"Skye’s guided flash blinds the angle, Reyna takes the duel and heals with the kill."],
+['killjoy','sova',"Sova scouts from afar, Killjoy’s Lockdown forces enemies off the site: ideal for retakes."],
+['gekko','raze',"Wingman can plant the Spike while Raze makes space with her Boom Bot and grenades."]];
+const COUNTERS=[
+['cypher',"His wires and camera break when shot. Send Sova’s drone, Raze’s Boom Bot or KAY/O’s knife to spot or cut them."],
+['killjoy',"Her turret and bot break when shot. KAY/O’s knife disables all her gear. Her ultimate breaks if you shoot the device."],
+['jett',"A Jett with an Operator hates flashes and smokes on her line. Don’t challenge her on a long angle: make her play close."],
+['reyna',"She heals with kills: trade fast so she isn’t left alone with a kill. Her eye (Leer) breaks when shot."],
+['raze',"Listen for her Boom Bot and shoot it. Her ultimate kills in one hit: stay in cover when you hear it."],
+['sova',"His recon arrow breaks when shot. Stay out of its line of sight or break it before it reveals you."],
+['viper',"Her wall and cloud use fuel: when they drop, she has to wait. That’s the time to push."],
+['sage',"Her wall breaks when you shoot it. Her slows can be avoided by jumping or waiting for them to fade."],
+['chamber',"Use flashes or abilities to force him to teleport, then push toward his anchor."],
+['clove',"After her ultimate, she must get a kill or assist to survive: back off and don’t give her a duel."],
+['neon',"She is very loud when running. Hold a close angle at head height: she sprints right into it."],
+['brimstone',"After the plant, fake the defuse to bait his Incendiary, then defuse for real."],
+['tejo',"His strikes are visible on the ground before they land: move as soon as you see the area appear."],
+['phoenix',"When you hear his flash, turn away. His ultimate brings him back: don’t rush his starting point."]];
+const ROLEPLAY={
+D:[["Enter the site first with your abilities to create space.","Look for the first kill (opening kill).","Don’t enter alone: wait for your initiators’ flashes and info."],["Take aggressive duels early in the round to disrupt attackers.","Help retake a lost site.","Change position between rounds to surprise."]],
+I:[["Give info before the entry: drone, arrow, dog…","Blind or stun enemies for your duelist.","Call out loud what your abilities reveal."],["Spot where the attack is coming from with your info.","Keep abilities for the retake.","Help the attacked site as soon as info comes in."]],
+C:[["Smoke defensive positions so the team can enter safely.","Cut sightlines at the right time (not too early).","After the plant, block the defenders’ entries."],["Slow the enemy entry with a smoke on their path.","Keep smokes for the retake.","Stay alive: without you, the team has no smokes."]],
+S:[["Watch your flank (behind) with your traps.","Protect the Spike after the plant.","Play slower: your strength is passive info."],["Hold a site alone thanks to your traps and gadgets.","Warn the team as soon as a trap triggers.","Pick up your gadgets if the round goes badly (for the next one)."]]};
+const ROUTINE=[
+['Monday','Aim',['Range: 5 min of bots on Hard','Deathmatch: 1 game, headshots only','Review a map’s callouts in the app']],
+['Tuesday','Agent principal',['Range: test all your agent’s abilities','Unrated or Swiftplay: 1 game with this agent','Your agent’s quiz in the app']],
+['Wednesday','Maps',['Custom game: walk around a map alone','Learn 2 lineups on this map','Map plan training mode in the app']],
+['Thursday','Duels',['Skirmish or Team Deathmatch: 1 game','Work on stopping before you shoot (counter-strafe)','Weapons quiz in the app']],
+['Friday','Ranked',['10 min warm-up (Range + Deathmatch)','2 ranked games max','Write down one mistake to fix next time']],
+['Saturday','Team',['Play with friends: call out every piece of info','Try an agent duo from the app','Daily review in the app']],
+['Sunday','Active rest',['Watch a lineup video or a pro match','Daily review in the app','Review your week']]];
+const PATCHS=[
+['13.11','Dec 1, 2026',["Warden buffed: it fires faster and penetrates walls better.","PC: from Ascendant up, TPM 2.0 and Secure Boot are required (since December 11). This will extend to more ranks in early 2027."]],
+['13.10','10 nov. 2026',["Cypher’s camera, Killjoy’s turret and Vyse’s Arc Rose: cooldown after destruction cut from 60 to 45 s.","Sage’s healing orb is easier to aim.","Replay bookmarks, Gauntlet: Glitched playable with up to 5."]],
+['13.09','27 oct. 2026',["Hush arrives, a new duelist."]],
+['13.08','13 oct. 2026',["Start of Act 6.","Bind and Corrode join the competitive pool, Ascent and Split leave.","New personal map rating (C to S)."]],
+['13.06','22 sept. 2026',["New weapon: the Warden (2,900 credits), a 2× scoped rifle.","Agent mastery, performance score and rank history."]]];
+const PATCH_NEXT="Announced for 2027 (patch 14.00): Competitive Flex and changes for Radiant players.";
+
+/* ---------- Économie, ultimes, duos, rôles, routine, patchs, favoris ---------- */
+const ECO={r:2,t:3000,s:0,m:3000};
+function ecoAdvice(){const {r,t,s,m}=ECO;const pistol=r===1||r===13;const last=r===12||r===24;const bonus=[1900,2400,2900][Math.min(s,2)];
+let k,txt,buy;
+if(pistol){k='Pistol round';txt="Everyone has 800 credits. Classic + light shield, or a Ghost/Sheriff, plus one ability.";buy='Pistol + light shield'}
+else if(t>=3900){k='Full buy';txt="The team can buy everything: rifle, heavy shield and abilities.";buy='Vandal or Phantom + heavy shield'}
+else if(last){k='Force buy';txt="Last round of the half: money is useless after. Buy everything you can.";buy='Spectre, Bulldog or Judge + shield'}
+else if(t<2000){k='Eco';txt=`Save: if you lose, you’ll get ${nf(bonus)} credits${t+bonus>=3900?' and can buy everything next round':', enough to buy better next round'}.`;buy='Classic or Sheriff, nothing else'}
+else if(t+bonus>=3900){k='Eco or half buy';txt=`With ${nf(t)} + ${nf(bonus)} next round, you’ll have a guaranteed full buy. Buy light (Sheriff, Marshal) or nothing.`;buy='Sheriff or Marshal + light shield'}
+else{k='Force buy';txt="Not enough for a full buy even if you save: better to play the round with what you have.";buy='Spectre or Bulldog + light shield'}
+const drop=m>=3900+2900&&!pistol?`<p class="small ok-msg" style="margin:10px 0 0">You have ${nf(m)} credits: you can buy a weapon for a teammate (drop).</p>`:'';
+return `<div class="eco-res"><span class="tiny mute">Tip</span><b>${k}</b><p class="small" style="margin:4px 0">${txt}</p><span class="chip">${buy}</span>${drop}<p class="tiny mute" style="margin:10px 0 0">If you lose this round, each player gets ${nf(bonus)} credits.</p></div>`}
+function vEco(){const f=(id,l,v,min,max,step)=>`<label class="fld"><span>${l}</span><input type="number" inputmode="numeric" id="${id}" value="${v}" min="${min}" max="${max}" step="${step}"></label>`;
+return `<div class="pagehead"><h1>Economy calculator</h1></div><p class="mute">Enter your team’s situation: the app tells you whether to buy or save.</p>
+<div class="g pad eco"><div class="flds">${f('e-r','Round number',ECO.r,1,30,1)}${f('e-t','Team’s average credits',ECO.t,0,9000,100)}${f('e-m','Your credits',ECO.m,0,9000,100)}
+<label class="fld"><span>Losses in a row</span><select id="e-s">${['0','1','2','3 or more'].map((x,i)=>`<option value="${i}"${ECO.s===i?' selected':''}>${x}</option>`).join('')}</select></label></div><div id="eco-out">${ecoAdvice()}</div></div>
+<div class="sec"><h2>Earnings recap</h2></div><div class="g pad steps">${[['Win',3000],['1st loss',1900],['2nd loss in a row',2400],['3rd loss or more',2900],['Kill',200],['Spike plant (attack)',300]].map(([l,v])=>`<div><span>${l}</span><b>${nf(v)}</b><div class="bar"><i style="width:${v/30}%"></i></div></div>`).join('')}</div>
+<div class="two" style="max-width:560px"><a class="btn p" href="#armes">${ic('gun')}Weapon prices</a><a class="btn s g" href="#bases">${ic('book')}Guide</a></div>`}
+function vUlts(){const l=[...A].sort((a,b)=>(ULT[a.id]||0)-(ULT[b.id]||0)||a.n.localeCompare(b.n));
+return `<div class="pagehead"><h1>Ult points</h1></div><p class="mute">How many points each agent needs to cast their ultimate.</p>
+<div class="g pad"><h3>How to earn points</h3><div class="row" style="margin-top:8px">${ULTSRC.map(([a,b])=>`<span class="chip">${a} · ${b}</span>`).join('')}</div></div>
+${[7,8,9].map(n=>`<div class="sec"><h2>${n} points</h2><span class="mute small">${l.filter(a=>ULT[a.id]===n).length} agents</span></div><div class="ults">${l.filter(a=>ULT[a.id]===n).map(a=>{const x=a.ab.find(b=>b[0]==='X');return `<a class="g pad ul" href="#agent-${a.id}">${avatar(a,44)}<div><b>${a.n}</b><span class="tiny mute">${x?x[1]:''}</span></div><span class="pts">${'◆'.repeat(n)}</span></a>`}).join('')}</div>`).join('')}`}
+function vDuos(){const av=id=>byId[id]?avatar(byId[id],48):'';return `<div class="pagehead"><h1>Duos and counters</h1></div><p class="mute">Agents that work well together if you duo, and how to counter enemy agents.</p>
+<div class="sec"><h2>Duos that work</h2></div><div class="duos">${DUOS.map(([a,b,t])=>`<div class="g pad duo"><div class="dh"><a href="#agent-${a}">${av(a)}</a><span class="plus">+</span><a href="#agent-${b}">${av(b)}</a><b>${byId[a].n} + ${byId[b].n}</b></div><p class="small" style="margin:8px 0 0">${t}</p></div>`).join('')}</div>
+<div class="sec"><h2>How to counter</h2></div><div class="duos">${COUNTERS.map(([a,t])=>`<a class="g pad duo" href="#agent-${a}"><div class="dh">${av(a)}<b>Counter ${byId[a].n}</b></div><p class="small" style="margin:8px 0 0">${t}</p></a>`).join('')}</div>
+<p class="tiny mute foot">KAY/O’s knife (ZERO/point) stops any agent hit from using abilities for a few seconds.</p>`}
+function vRolePlay(){return `<div class="pagehead"><h1>Your role in a game</h1></div><p class="mute">What you should actually do for your role, on attack and on defense.</p>
+${Object.entries(R).map(([k,r])=>`<section class="g pad rp"><div class="row">${rg(k,42)}<div><h2 style="margin:0">${r.n}</h2><p class="small mute" style="margin:2px 0 0">${A.filter(a=>a.r===k).map(a=>a.n).join(', ')}</p></div></div><div class="rp2"><div><h3>${ic('play',16)}On attack</h3><ul class="tips">${ROLEPLAY[k][0].map(t=>`<li>${t}</li>`).join('')}</ul></div><div><h3>${ic('rank',16)}On defense</h3><ul class="tips">${ROLEPLAY[k][1].map(t=>`<li>${t}</li>`).join('')}</ul></div></div></section>`).join('')}`}
+function vRoutine(){S.rt=S.rt||{};const all=ROUTINE.flatMap((d,i)=>d[2].map((_,j)=>i+'-'+j));const done=all.filter(k=>S.rt[k]).length;const td=(new Date().getDay()+6)%7;
+return `<div class="pagehead"><h1>Training routine</h1></div><p class="mute">A 7-day program. Check off what you’ve done: your boxes are saved on the device.</p>
+<div class="g pad" style="display:flex;align-items:center;gap:14px">${ring(Math.round(100*done/all.length),64)}<div><b>${done} / ${all.length} done this week</b><div class="small mute">Today: ${ROUTINE[td][0]} · ${ROUTINE[td][1]}</div></div></div>
+<div class="days">${ROUTINE.map(([d,th,ts],i)=>`<section class="g pad day${i===td?' now':''}"><h3>${d} <span class="chip">${th}</span>${i===td?'<span class="chip red">Today</span>':''}</h3>${ts.map((t,j)=>{const k=i+'-'+j;return `<button class="chk" data-rt="${k}" aria-pressed="${!!S.rt[k]}"><span class="bx">${ic('check',14)}</span>${t}</button>`}).join('')}</section>`).join('')}</div>
+<div class="two" style="max-width:560px"><button class="btn s g" data-rtreset>${ic('swap')}Restart the week</button><a class="btn s g" href="#modes">${ic('mode')}Game modes</a></div>`}
+function vPatchs(){return `<div class="pagehead"><h1>Latest patches</h1></div><p class="mute">What changed recently in Valorant, in short. App data up to date as of patch ${PATCHS[0][0]}.</p>
+${PATCHS.map(([v,d,l],i)=>`<section class="g pad patch${i?'':' now'}"><h3>Patch ${v} <span class="chip">${d}</span>${i?'':'<span class="chip red">Current</span>'}</h3><ul class="tips">${l.map(t=>`<li>${t}</li>`).join('')}</ul></section>`).join('')}
+<p class="small mute foot">${PATCH_NEXT}</p>`}
+const favs=()=>(S.fav||[]).filter(id=>byId[id]);
+function favBlock(){const f=favs();return `<div class="sec"><h2>My agents</h2>${f.length?'<a href="#agents">Change</a>':''}</div>${f.length?`<div class="hscroll">${f.map(id=>acard(byId[id])).join('')}</div><div class="row" style="margin-top:4px">${f.map(id=>`<button class="chip vl" data-start="agent:${id}">${ic('quiz',12)}Quiz ${byId[id].n}</button>`).join('')}</div>`:`<div class="g pad small">Pick 2 or 3 agents to learn first: open an agent’s page and tap the star ${ic('star',14)}. They’ll show up here.</div>`}`}
+
+const STRAT={
+abyss:{A:["Take control of Mid Catwalk to threaten A from behind. Smoke A Tower, flash A Main then enter through A Main and A Bridge at the same time.","One player holds A Main from range, another watches A Bridge. A trap in A Vent warns of a flank."],B:["Smoke B Nest and B Tower, an initiator reveals the site, then a fast entry through B Main. Careful not to back into the void.","A sentinel holds B Main with traps, a player in B Nest plays the retake with Mid’s help."],tip:"Controlling Mid opens both sites. Watch the edges: there are no walls."},
+bind:{A:["Smoke A Heaven and the Truck side, flash A Short then enter through A Short and A Bath together. The teleporter lets you fake B and come back.","One player holds A Short from A Lamps, another watches A Bath. Hold the site with two, there is no Mid."],B:["Wall or smoke on B Window and B Elbow, then enter through B Long with a player coming from B Hookah. Plant behind the site wall.","One player holds B Hookah (the most dangerous path), another B Long. A smoke on Hookah early in the round slows everything."],tip:"No Mid: listen for the teleporters, they announce a rotation."},
+corrode:{A:["Take A Yard with an initiator’s help, smoke A Elbow and A Link, then enter through A Main. The thin walls can be shot through.","One player holds A Main, another plays A Pocket. Shoot through the thin walls when you hear steps."],B:["Control Top Mid to cut B Link, smoke B Tower, then enter through B Main.","A sentinel holds B Main with traps, a player watches B Link from Mid."],tip:"The walls are very thin: buy weapons that penetrate (Vandal, Ares, Odin)."},
+haven:{A:["Smoke A Heaven, flash A Long and enter with two through A Long while one player pushes A Sewer.","One player on A Long from range, another watches A Sewer. Hold with two, don’t leave A alone."],B:["B is small: one flash and 2-3 players through B Main are enough. Good site for a fast plant.","One player is enough on B, helped by a camera or a trap. They call for help fast."],C:["Smoke C Cubby and C Garage, then enter through C Long. After the plant, hold C Long.","One player on C Long, another watches C Garage. Mid Doors gives a fast rotation."],tip:"Three sites: the defense is spread out. Fake one site to pull rotations."},
+lotus:{A:["Break the A Rubble wall or go through A Main, smoke A Tree and A Root. The rotating doors are loud: time your entry.","One player holds A Main, another A Tree. Listen for the rotating door to know when they’re coming."],B:["B is central: fast entry through B Main with a smoke on B Upper.","One player at B Pillars who can quickly help A or C."],C:["Go through C Main with a smoke on C Hall and C Bend. The waterfall (C Waterfall) is a silent path to surprise them.","One player holds C Main, another watches C Waterfall for quiet flanks."],tip:"Three sites and noisy doors: sounds give away every rotation."},
+summit:{A:["Take Garden, then smoke CT and enter through A Main. Use the switch at the right time: a closed wall cuts a sightline for the whole round.","One player holds A Main, another watches A Link. Closing A Wall at the right time blocks an entry."],B:["Control Double Box in Mid, smoke B Tower, then enter through B Main toward Plant.","One player at Close Box or Triples, another watches B Link. B Wall can close a path."],tip:"Recent map: reactive walls stay closed all round and kill anyone underneath. Don’t stand under them."},
+sunset:{A:["Take A Lobby then enter through A Main while smoking A Elbow, with a player coming from A Alley through Mid.","One player holds A Main, another A Elbow. Mid helps with the retake."],B:["Take B Market from Mid, smoke B’s defense, then enter through B Main and B Market together.","One player holds B Main, another watches B Market. Losing Mid puts B under pressure."],tip:"Everything goes through Mid: whoever controls it picks the site."},
+ascent:{A:["Smoke A Heaven and A Tree, flash A Main and enter with two. One player takes A Garden or A Wine to cover.","One player on A Heaven, another in A Wine or A Tree. Closing the A door slows pushes."],B:["Smoke B Lane and B Stairs, enter through B Main with a player pushing from Mid Market.","One player holds B Main from B Boathouse, another watches Mid Market. Closing the B door cuts off Market."],tip:"Mid (Market, Catwalk) connects everything: winning Mid opens both sites."},
+breeze:{A:["Smoke A Bridge and A Cave, enter through A Hall and A Shop. The site is big: plant fast behind the pyramids.","The Operator holds A Hall from range. One player watches A Cave."],B:["Viper wall through the middle of B, enter through B Main then go through B Tunnel to surround.","One player holds B Main from range, another watches B Tunnel and B Elbow."],tip:"Very long sightlines: play from range on defense, use walls and smokes on attack."},
+fracture:{A:["Attack from both sides: A Main on one side, A Rope and A Drop on the other. The pincer forces the defense to choose.","One player holds A Main, another watches A Rope. Use A Dish to cover the site."],B:["Take B Arcade and B Main together, smoke B Tower and B Tree.","One player on B Tower, another watches B Arcade. A sentinel holds the flank via B Generator."],tip:"Attackers come from two sides: the defense must watch its back."},
+icebox:{A:["Smoke A Nest and A Rafters, enter through A Belt and A Pipes. The Spike is often planted behind A Screens.","One player at A Nest, another watches A Pipes."],B:["Smoke B Green and B Snowman, enter through B Orange and B Yellow. Plant in the yellow container (Yellow).","One player on the zipline or at B Snowman, another watches B Yellow. Viper’s wall cuts vision."],tip:"Lots of verticality: look up and down, not just ahead."},
+pearl:{A:["Smoke A Flowers and A Secret, enter through A Main or A Art. The site is deep: move up together.","One player holds A Main from range, another watches A Secret for flanks."],B:["Fast entry through B Main or B Hall from Mid, smoke B Tower.","One player on B Tower, another watches B Club and B Link."],tip:"No map gadgets: it’s all about positioning and Mid control."},
+split:{A:["Take A Ramps and Mid Mail, smoke A Heaven and A Rafters, enter through A Main and A Ramps together.","One player at A Heaven, another watches A Ramps and Mid."],B:["Smoke B Heaven and B Garage, fast entry through B Main. Ropes let you climb fast.","One player at B Heaven, another watches B Garage and B Alley."],tip:"Sites are easy to defend: on attack, take Mid first to threaten both sides."}};
+const RECOIL=[
+['Tap (one bullet at a time)','For long range. Fire one bullet, wait for the crosshair to reset, then fire the next. The first bullet is always accurate when you stand still.'],
+['Burst','2 to 4 bullets, then a short pause. The right compromise at mid range with a rifle.'],
+['Spray (continuous fire)','You hold the trigger. The first bullets climb, then shots drift sideways. Pull down to compensate. Keep it for short range.'],
+['Stop before you shoot','Your bullets are only accurate when you stand still. Release the movement key (or briefly tap the opposite direction) right before shooting.'],
+['Crouched','Crouching slightly reduces recoil when bursting or spraying at long range, but makes you slower.']];
+const WHOW={
+Classic:'Left click taps at range, right click (3-round burst) when hugging the enemy.',Shorty:'One or two shots under 5 meters, no farther.',Frenzy:'Spray up close; beyond 10 m, tap in short bursts.',Ghost:'Tap the head, no rush: it stays accurate even fired fast.',Bandit:'Tap the head, one bullet at a time.',Sheriff:'One shot, wait for the crosshair to reset, then the next. Always aim for the head.',
+Stinger:'Spray up close; right click for more accurate bursts at range.',Spectre:'Spray up to about 15 m, 3-round bursts beyond.',Bucky:'Left click at very close range, right click (tighter spread) a bit farther.',Judge:'Spray under 8 m. Perfect for holding a corner.',
+Bulldog:'2-3 round bursts up close, right click (aimed burst) at mid range.',Guardian:'Tap only, one bullet to the head. Excellent at range.',Vandal:'Tap the head at range, 3-4 round bursts at mid range, spray only up close. Damage never drops with distance.',Warden:'Tap with the 2× scope. One headshot is enough.',Phantom:'Spray easier to control than the Vandal, ideal up close and at mid range. Damage drops a little at range.',
+Marshal:'One shot, then the bolt reloads: aim for the head or keep the enemy at range.',Outlaw:'Two quick body shots: the first wounds, the second kills.',Operator:'Stand still, scope in, shoot. Change angle after each kill.',Ares:'Spray through walls and smokes, ideally crouched.',Odin:'Continuous spray: fire rate increases over time. Ideal crouched to block a passage.'};
+const GMODES=['Competitive','Unrated','Swiftplay','Spike Rush','Premier','Other'];
+
+/* ---------- Suivi des parties, stratégies ---------- */
+const GF={a:'',m:'',mo:'Competitive',r:'',k:'',d:'',as:'',sc:'',n:''};
+const games=()=>S.games||(S.games=[]);
+const wr=l=>l.length?Math.round(100*l.filter(g=>g.r==='V').length/l.length):0;
+function statRows(key,name){const by={};games().forEach(g=>{(by[g[key]]=by[g[key]]||[]).push(g)});return Object.entries(by).sort((a,b)=>b[1].length-a[1].length).map(([k,l])=>{const kd=l.filter(g=>g.k!=null&&g.d).reduce((s,g)=>[s[0]+g.k,s[1]+g.d],[0,0]);return `<div><span>${name(k)} <span class="tiny mute">· ${l.length} game${l.length>1?'s':''}${kd[1]?` · K/D ${(kd[0]/kd[1]).toFixed(2)}`:''}</span></span><b>${wr(l)} %</b><div class="bar"><i style="width:${wr(l)}%"></i></div></div>`}).join('')}
+function vTracker(){const G=games();const sel=(id,l,opts,v)=>`<label class="fld"><span>${l}</span><select id="${id}"><option value="">Choose</option>${opts.map(([k,n])=>`<option value="${k}"${v===k?' selected':''}>${n}</option>`).join('')}</select></label>`;
+const num=(id,l,v,ph)=>`<label class="fld"><span>${l}</span><input id="${id}" inputmode="numeric" value="${esc(v)}" placeholder="${ph}"></label>`;
+const last=G.slice(-15).reverse();const st=G.length?`<div class="tiles2"><div class="g pad"><span class="tiny mute">Games</span><b>${G.length}</b></div><div class="g pad"><span class="tiny mute">Wins</span><b>${wr(G)} %</b></div><div class="g pad"><span class="tiny mute">Last 10</span><b>${wr(G.slice(-10))} %</b></div></div>`:'';
+return `<div class="pagehead"><h1>Track your games</h1></div><p class="mute">Log each game in 20 seconds. You’ll then see your best agents and the maps to work on.</p>
+<div class="g pad eco"><div class="flds">${sel('g-a','Agent',[...A].sort((x,y)=>x.n.localeCompare(y.n)).map(a=>[a.id,a.n]),GF.a)}${sel('g-m','Map',M.map(m=>[m.id,m.n]),GF.m)}${sel('g-mo','Mode',GMODES.map(x=>[x,x]),GF.mo)}${num('g-sc','Score (ex. 13-9)',GF.sc,'13-9')}${num('g-k','Kills',GF.k,'0')}${num('g-d','Deaths',GF.d,'0')}${num('g-as','Assists',GF.as,'0')}</div>
+<div class="res" role="group" aria-label="Result">${[['V','Win'],['D','Loss'],['N','Draw']].map(([k,n])=>`<button class="btn s g" data-res="${k}" aria-pressed="${GF.r===k}">${n}</button>`).join('')}</div>
+<label class="fld" style="margin-top:12px"><span>A mistake to fix (optional)</span><input id="g-n" value="${esc(GF.n)}" placeholder="E.g. I went in alone without a flash"></label>
+<button class="btn p" data-addgame style="margin-top:14px;width:100%">${ic('check')}Save game</button><p class="small ko-msg" id="g-err" style="margin:8px 0 0"></p></div>
+${st}${G.length?`<div class="sec"><h2>By agent</h2></div><div class="g pad steps">${statRows('a',k=>byId[k]?byId[k].n:k)}</div><div class="sec"><h2>By map</h2></div><div class="g pad steps">${statRows('m',k=>mapById[k]?mapById[k].n:k)}</div>
+<div class="sec"><h2>Recent games</h2><span class="mute small">${G.length} total</span></div><div class="glist">${last.map(g=>`<div class="g pad gm ${g.r}"><span class="gr">${g.r==='V'?'V':g.r==='D'?'D':'N'}</span><div><b>${byId[g.a]?byId[g.a].n:'?'} · ${mapById[g.m]?mapById[g.m].n:'?'}</b><span class="tiny mute">${esc(g.mo)}${g.sc?' · '+esc(g.sc):''}${g.k!=null?` · ${g.k}/${g.d??0}/${g.as??0}`:''} · ${new Date(g.t).toLocaleDateString('en-US')}</span>${g.n?`<span class="small">${esc(g.n)}</span>`:''}</div><button class="ib" data-delgame="${g.t}" aria-label="Delete this game">${ic('x',16)}</button></div>`).join('')}</div>`:`<div class="g pad small mute" style="margin-top:14px">No games yet. Log your next game here.</div>`}`}
+function strat(m){const st=STRAT[m.id];if(!st)return '';const sites=Object.keys(st).filter(k=>k!=='tip');
+return `<div class="sec"><h2>Strategies</h2></div><div class="g pad key-note" style="margin-bottom:10px"><p class="small" style="margin:0"><b>Map key:</b> ${st.tip}</p></div><div class="strats">${sites.map(z=>`<div class="g pad st"><h3><span class="zl">${z}</span>Site ${z}</h3><div class="st2"><div><h4>${ic('play',14)}Attaque</h4><p class="small">${st[z][0]}</p></div><div><h4>${ic('rank',14)}Defense</h4><p class="small">${st[z][1]}</p></div></div></div>`).join('')}</div>`}
+
+/* ---------- Quiz ciblés ---------- */
+function scoped(cat){if(cat.startsWith('agent:')){const a=byId[cat.slice(6)];const act=a.ab.filter(b=>b[0]!=='P');return [
+()=>{const b=pick(act);return{id:'cap:'+a.id,q:`Which ability of ${a.n} is on ${b[0]}?`,o:shuf(act.map(x=>x[1])),a:b[1],x:`${b[1]} (${b[0]}) : ${b[2]}`}},
+()=>{const b=pick(a.ab);return{id:'desc:'+a.id,q:`${a.n}: “${b[2]}”`,o:opts(b[1],a.ab.map(x=>x[1])),a:b[1],x:`It’s ${b[1]}.`}},
+()=>{const b=pick(act);return{id:'key:'+a.id,q:`Which key is “${b[1]}”?`,o:['C','Q','E','X'],a:b[0],x:`${b[1]} is on ${b[0]}.`}},
+()=>({id:'role:'+a.id,q:`What is the role of ${a.n}?`,o:Object.values(R).map(r=>r.n),a:R[a.r].n,x:R[a.r].d})]}
+const m=mapById[cat.slice(4)];const zs=Object.keys(m.co);const mine=Object.values(m.co).flat();return [
+...(zs.length>1?[()=>{const z=pick(zs);const c=pick(m.co[z]);return{id:'zone:'+m.id,q:`On ${m.n}, where is “${c}”?`,o:zs.map(zoneLabel),a:zoneLabel(z),x:`“${c}”: ${zoneLabel(z)}.`}}]:[]),
+()=>{const c=pick(mine);return{id:'co:'+m.id+':'+c,q:`Which of these callouts exists on ${m.n}?`,o:opts(c,uniqueCallouts.filter(x=>x[1]!==m.id).map(x=>x[0])),a:c,x:`“${c}” is on ${m.n}.`}},
+()=>({id:'loc:'+m.id,q:`Where is ${m.n}?`,o:opts(m.loc,M.map(x=>x.loc)),a:m.loc,x:`${m.n}: ${m.loc}.`}),
+()=>({id:'mec:'+m.id,q:`What is special about ${m.n}?`,o:opts(m.mec,M.map(x=>x.mec)),a:m.mec,x:m.mec}),
+()=>({id:'s:'+m.id,q:`How many sites does ${m.n} have?`,o:['2','3'],a:String(m.s),x:`${m.n} has ${m.s} sites.`})]}
+function newQuiz(cat){const sc=cat.includes(':');const gens=sc?scoped(cat):cat==='tout'?Object.values(GEN).flat():GEN[cat];const N=sc?8:10;const qs=[],seen=new Set();let g=0;
+while(qs.length<N&&g++<300){const q=pick(gens)();if(seen.has(q.q))continue;seen.add(q.q);qs.push(q)}
+Q={cat,qs,i:0,score:0,ans:null,res:[],wrong:[]}}
+function startDeck(k){const now=Date.now();let list;if(k==='mix')list=mixCards().list;else{const cs=DECKS[k].cards();const due=cs.filter(c=>!S.cards[c.id]||S.cards[c.id].due<=now);list=shuf(due.length?due:cs).sort((a,b)=>((S.cards[a.id]||{b:0}).b)-((S.cards[b.id]||{b:0}).b)).slice(0,15);list=shuf(list)}
+FC={k,list,i:0,flip:false,ok:0,res:[]};touch()}
+const GAP=[0,6e4*10,864e5,3*864e5,7*864e5,21*864e5];
+function answerCard(yes){const c=FC.list[FC.i];const s=S.cards[c.id]||{b:0};s.b=yes?Math.min(s.b+1,5):0;s.due=Date.now()+GAP[s.b];S.cards[c.id]=s;if(yes)FC.ok++;FC.res[FC.i]=yes;save();FC.i++;FC.flip=false;render(false)}
+
+/* ---------- Petits plus natifs ---------- */
+document.addEventListener('touchstart',()=>{},{passive:true});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function badge(){try{if(!navigator.setAppBadge)return;const n=mixCards().due.filter(c=>S.cards[c.id]).length;n?navigator.setAppBadge(n).catch(()=>{}):navigator.clearAppBadge().catch(()=>{})}catch(e){}}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.trim()))));
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+async function shareScore(sc){const txt=`I scored ${sc} on the quiz “${catName(Q?Q.cat:'tout')}” on Tactical Notebook.`;const url=REMOTE?location.href.split('#')[0]:'';
+if(navigator.share&&REMOTE){try{await navigator.share({title:'Tactical Notebook',text:txt,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+const ok=await copyText(url?txt+' '+url:txt);toast(ok?'Text copied, paste it anywhere.':txt)}
+function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2600)}
+
+/* ---------- Rendu ---------- */
+function header(sec,h){let left;
+if(sec==='session'){left=`<button class="ib g" data-close aria-label="End session">${ic('close')}</button><span class="hdtitle">${Q&&h==='quiz'?'Quiz · '+esc(catName(Q.cat)):FC?(FC.k==='mix'?'Daily review':DECKS[FC.k].n):''}</span>`}
+else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups|economie|ultimes|duos|roles|routine|patchs|suivi|recul)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Back: ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
+else left=`<a class="brand" href="#accueil"><svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0f1923"/><path d="M0 400 512 330v182H0z" fill="#ff4655" opacity=".08"/><path d="M104 118 190 118 286 356 243 412Z" fill="#ff4655"/><path d="M408 118 322 118 268 252 311 322Z" fill="#ff4655"/><path d="M256 132 284 166 256 200 228 166Z" fill="#ece8e1"/></svg>Tactical Notebook</a>`;
+hd.innerHTML=left+`<nav class="side g" aria-label="Sections">${TABS.map(([t,n])=>`<a href="#${t}" ${t===sec?'aria-current="page"':''}>${n}</a>`).join('')}</nav><a class="lang" href="index.html${location.hash}" hreflang="fr" lang="fr" aria-label="Version française">FR</a>`}
+function render(nav){const h=(location.hash||'#accueil').slice(1);let sec=h,html,aura='transparent';
+if(h.startsWith('agent-')&&byId[h.slice(6)]){sec='agents';const a=byId[h.slice(6)];html=vAgent(a);aura=HUE[a.id]+'70'}
+else if(h.startsWith('map-')&&mapById[h.slice(4)]){sec='maps';html=vMap(mapById[h.slice(4)])}
+else if(h==='quiz'&&Q){sec='session';html=vQuiz()}
+else if(h==='cartes'&&FC){sec='session';html=vCards()}
+else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='economie'){sec='bases';html=vEco()}else if(h==='suivi'){sec='bases';html=vTracker()}else if(h==='recul'){sec='bases';html=vWeapons()}else if(h==='ultimes'){sec='bases';html=vUlts()}else if(h==='duos'){sec='bases';html=vDuos()}else if(h==='roles'){sec='bases';html=vRolePlay()}else if(h==='routine'){sec='bases';html=vRoutine()}else if(h==='patchs'){sec='bases';html=vPatchs()}else if(h==='lineups'){sec='bases';html=vLineups()}
+else if(h==='agents')html=vAgents();else if(h==='maps')html=vMaps();else if(h==='bases')html=vBases();
+else if(h==='reviser'||h==='quiz'||h==='cartes'){sec='reviser';html=vReviser()}
+else{sec='accueil';html=vHome()}
+root.style.setProperty('--aura',aura);document.body.classList.toggle('focus',sec==='session');
+header(sec,h);app.innerHTML=html;
+const ti=TABS.findIndex(t=>t[0]===sec);tabs.querySelectorAll('a').forEach(a=>a.dataset.s===sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+const ind=tabs.querySelector('.ind');ind.style.opacity=ti<0?0:1;if(ti>=0)ind.style.transform=`translateX(${ti*100}%)`;
+if(sec==='session'&&h==='cartes')bindSwipe();if(h==='recul')setTimeout(()=>document.getElementById('recul')?.scrollIntoView(),0)}
+function go(h){if(location.hash==='#'+h)render(true);else location.hash=h}
+
+function bindSwipe(){const el=document.getElementById('flip');if(!el)return;let x0=null,dx=0,moved=false;const yes=app.querySelector('.stamp.yes'),no=app.querySelector('.stamp.no');
+el.addEventListener('pointerdown',e=>{if(!FC.flip)return;x0=e.clientX;dx=0;moved=false;el.style.transition='none';el.setPointerCapture(e.pointerId)});
+el.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;if(Math.abs(dx)>6)moved=true;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;yes.style.opacity=Math.max(0,Math.min(1,dx/90));no.style.opacity=Math.max(0,Math.min(1,-dx/90))});
+const end=()=>{if(x0===null)return;x0=null;el.style.transition='transform .25s';if(Math.abs(dx)>90){el.style.transform=`translateX(${dx>0?600:-600}px) rotate(${dx/8}deg)`;setTimeout(()=>answerCard(dx>0),180)}else{el.style.transform='';yes.style.opacity=0;no.style.opacity=0}};
+el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+el.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;return}FC.flip=!FC.flip;render(false)})}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+if(d.role){flt.r=d.role;flt.q=''}
+if(d.r){flt.r=d.r;app.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b===t));document.getElementById('list').innerHTML=agentList();return}
+if(d.m){mapF=d.m;render(false);return}
+if(d.clear!==undefined){e.preventDefault();flt.q='';const i=document.getElementById('q');i.value='';t.hidden=true;document.getElementById('list').innerHTML=agentList();i.focus();return}
+if(d.start){e.preventDefault();newQuiz(d.start);touch();go('quiz');scrollTo(0,0);return}
+if(d.mix!==undefined){e.preventDefault();startDeck('mix');go('cartes');scrollTo(0,0);return}
+if(d.deck){e.preventDefault();startDeck(d.deck);go('cartes');scrollTo(0,0);return}
+if(d.close!==undefined){Q=null;FC=null;go('reviser');return}
+if(d.o!==undefined&&Q&&Q.ans===null){Q.ans=+d.o;const q=Q.qs[Q.i];const ok=q.o[Q.ans]===q.a;if(ok)Q.score++;else Q.wrong.push({q:q.q,a:q.a,x:q.x});Q.res[Q.i]=ok;const s=S.st[q.id]||{ok:0,ko:0};ok?s.ok++:s.ko++;S.st[q.id]=s;save();render(false);app.querySelector('.dock')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+if(d.next!==undefined){Q.i++;Q.ans=null;if(Q.i>=Q.qs.length){S.quiz.push({c:Q.cat,s:Q.score,n:Q.qs.length,t:Date.now()});S.quiz=S.quiz.slice(-30);save()}render(true);scrollTo(0,0);return}
+if(d.flip!==undefined){FC.flip=!FC.flip;render(false);return}
+if(d.k!==undefined){answerCard(d.k==='1');return}
+if(d.dl!==undefined){cacheImgs(t);return}
+if(d.plan!==undefined){planHide=!planHide;const y=scrollY;render(false);scrollTo(0,y);return}
+if(d.pt!==undefined){t.classList.toggle('on');return}
+if(d.fav){S.fav=favs();const i=S.fav.indexOf(d.fav);i<0?S.fav.push(d.fav):S.fav.splice(i,1);save();t.setAttribute('aria-pressed',i<0);toast(i<0?'Added to My agents':'Removed from My agents');return}
+if(d.rt){S.rt=S.rt||{};S.rt[d.rt]=!S.rt[d.rt];if(!S.rt[d.rt])delete S.rt[d.rt];save();const y=scrollY;render(false);scrollTo(0,y);return}
+if(d.rtreset!==undefined){S.rt={};save();render(false);return}
+if(d.res){GF.r=d.res;app.querySelectorAll('[data-res]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+if(d.addgame!==undefined){const er=document.getElementById('g-err');if(!GF.a||!GF.m||!GF.r){er.textContent='Pick at least the agent, the map and the result.';return}const n=v=>v===''||isNaN(+v)?null:Math.max(0,Math.round(+v));
+games().push({t:Date.now(),a:GF.a,m:GF.m,mo:GF.mo,r:GF.r,sc:GF.sc.slice(0,10),k:n(GF.k),d:n(GF.d),as:n(GF.as),n:GF.n.slice(0,140)});if(S.games.length>500)S.games=S.games.slice(-500);save();Object.assign(GF,{r:'',k:'',d:'',as:'',sc:'',n:''});render(false);toast('Game saved');return}
+if(d.delgame){if(t.dataset.sure){S.games=games().filter(g=>String(g.t)!==d.delgame);save();const y=scrollY;render(false);scrollTo(0,y)}else{t.dataset.sure=1;t.style.color='var(--red)';toast('Tap again to delete')}return}
+if(d.jump){document.getElementById(d.jump)?.scrollIntoView({block:'start'});return}
+if(d.share){shareScore(d.share);return}
+if(d.export!==undefined){const code=enc(S);copyText(code).then(ok=>{document.getElementById('xfer').innerHTML=`<p class="small ${ok?'ok-msg':''}" style="margin:12px 0 0">${ok?'Code copied. Paste it on your other device, in “Paste a code”.':'Copy this code by hand:'}</p>${ok?'':`<textarea class="code" readonly>${esc(code)}</textarea>`}`});return}
+if(d.importshow!==undefined){document.getElementById('xfer').innerHTML=`<textarea class="code" id="code" placeholder="Paste your code here" aria-label="Progress code"></textarea><button class="btn p" data-import>Import and replace my progress</button><p class="small" id="xmsg" style="margin:10px 0 0"></p>`;document.getElementById('code').focus();return}
+if(d.import!==undefined){const m=document.getElementById('xmsg');try{const o=dec(document.getElementById('code').value);if(!o||typeof o!=='object'||!o.cards||!o.st)throw 0;S=Object.assign({st:{},cards:{},quiz:[],streak:{d:'',n:0}},o);save();m.className='small ok-msg';m.textContent='Progress imported.';setTimeout(()=>render(false),900)}catch(e){m.className='small ko-msg';m.textContent='This code doesn’t work. Check that it’s complete.'}return}
+if(d.wipe!==undefined){if(t.dataset.sure){S={st:{},cards:{},quiz:[],streak:{d:'',n:0}};save();render(false)}else{t.dataset.sure=1;t.textContent='Tap again to confirm'}return}
+});
+const ecoUpd=e=>{const t=e.target;if(/^g-/.test(t.id||'')&&t.id!=='g-err'){GF[t.id.slice(2)]=t.value;return}if(!/^e-/.test(t.id||''))return;const v=+t.value||0;const k=t.id.slice(2);ECO[k]=Math.max(0,k==='r'?Math.max(1,v):v);const o=document.getElementById('eco-out');if(o)o.innerHTML=ecoAdvice()};app.addEventListener('change',ecoUpd);
+app.addEventListener('input',e=>{ecoUpd(e);if(e.target.id==='q'){flt.q=e.target.value;app.querySelector('[data-clear]').hidden=!flt.q;document.getElementById('list').innerHTML=agentList()}});
+addEventListener('keydown',e=>{if(e.target.matches&&e.target.matches('input'))return;
+if(location.hash==='#quiz'&&Q&&Q.i<Q.qs.length){if(Q.ans===null&&/^[1-4]$/.test(e.key))app.querySelector(`[data-o="${e.key-1}"]`)?.click();else if(Q.ans!==null&&e.key==='Enter'){e.preventDefault();app.querySelector('[data-next]')?.click()}}
+if(location.hash==='#cartes'&&FC&&FC.list[FC.i]){if(e.key===' '){e.preventDefault();FC.flip=!FC.flip;render(false)}else if(FC.flip&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))answerCard(e.key==='ArrowRight')}
+if(e.key==='Escape'&&document.body.classList.contains('focus')){Q=null;FC=null;go('reviser')}});
+addEventListener('hashchange',()=>{scrollMem[lastHash]=scrollY;const h=location.hash;const back=scrollMem[h];const run=()=>{render(true);scrollTo(0,/^#(agents|maps)$/.test(h)&&back?back:0)};lastHash=h;
+run()});
+lastHash=location.hash;render(false);setTimeout(badge,1500);
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>

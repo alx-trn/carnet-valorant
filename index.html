@@ -68,6 +68,8 @@ a{color:inherit;text-decoration:none}
 .brand{font-family:var(--head);font-weight:700;font-size:19px;display:flex;gap:10px;align-items:center;margin-inline-end:auto}
 .hdtitle{font-family:var(--head);font-weight:700;font-size:18px;margin-inline-end:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side{display:none}
+.lang{flex:none;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.04em;padding:6px 9px;border:1px solid var(--line);color:var(--mute);border-radius:4px}.lang:hover{color:var(--ink);border-color:var(--mute)}
+@media (max-width:360px){.btn{padding:12px;font-size:15px;gap:6px}}
 /* onglets */
 nav.tabs{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--s1);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 nav.tabs.g{clip-path:none;border-radius:0;border-width:1px 0 0}
@@ -1042,7 +1044,7 @@ function header(sec,h){let left;
 if(sec==='session'){left=`<button class="ib g" data-close aria-label="Fermer la session">${ic('close')}</button><span class="hdtitle">${Q&&h==='quiz'?'Quiz · '+esc(catName(Q.cat)):FC?(FC.k==='mix'?'Révision du jour':DECKS[FC.k].n):''}</span>`}
 else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups|economie|ultimes|duos|roles|routine|patchs|suivi|recul)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Retour : ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
 else left=`<a class="brand" href="#accueil"><svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0f1923"/><path d="M0 400 512 330v182H0z" fill="#ff4655" opacity=".08"/><path d="M104 118 190 118 286 356 243 412Z" fill="#ff4655"/><path d="M408 118 322 118 268 252 311 322Z" fill="#ff4655"/><path d="M256 132 284 166 256 200 228 166Z" fill="#ece8e1"/></svg>Carnet tactique</a>`;
-hd.innerHTML=left+`<nav class="side g" aria-label="Sections">${TABS.map(([t,n])=>`<a href="#${t}" ${t===sec?'aria-current="page"':''}>${n}</a>`).join('')}</nav>`}
+hd.innerHTML=left+`<nav class="side g" aria-label="Sections">${TABS.map(([t,n])=>`<a href="#${t}" ${t===sec?'aria-current="page"':''}>${n}</a>`).join('')}</nav><a class="lang" href="en.html${location.hash}" hreflang="en" lang="en" aria-label="English version">EN</a>`}
 function render(nav){const h=(location.hash||'#accueil').slice(1);let sec=h,html,aura='transparent';
 if(h.startsWith('agent-')&&byId[h.slice(6)]){sec='agents';const a=byId[h.slice(6)];html=vAgent(a);aura=HUE[a.id]+'70'}
 else if(h.startsWith('map-')&&mapById[h.slice(4)]){sec='maps';html=vMap(mapById[h.slice(4)])}
