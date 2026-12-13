@@ -1,4 +1,4 @@
-const V='carnet-v19',IMG='carnet-img';
+const V='carnet-v20',IMG='carnet-img';
 const CORE=['./','index.html','en.html','manifest.webmanifest','logo.svg','logo-180.png','logo-192.png','logo-512.png','logo-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==IMG).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -7,7 +7,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);
   if(u.origin===location.origin){
-    if(r.mode==='navigate'){const k=/en\.html$/.test(u.pathname)?'en.html':'index.html';e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(k,cp))}return res}).catch(()=>caches.match(k)));return}
+    if(r.mode==='navigate'){const k=/en\.html$/.test(u.pathname)?'en.html':'index.html';e.respondWith(fetch(r.url,{cache:'no-cache',credentials:'same-origin'}).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(k,cp))}return res}).catch(()=>caches.match(k)));return}
     e.respondWith(caches.match(r).then(m=>m||fetch(r)));return;
   }
   if(u.hostname==='media.valorant-api.com'){e.respondWith(cacheFirst(r,IMG));return}
