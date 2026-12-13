@@ -811,7 +811,6 @@ const rg=(k,s)=>`<span class="rg" style="--c:var(--${k});--z:${s||20}px">${vi(`<
 const GCOL={gun:'#b3122a',mode:'#ff4655',rank:'#2a7f75',gear:'#3b4754',cross:'#6b3fd6',coins:'#c98a12',agents:'#2a5bd7',duo:'#0f8f84',bolt:'#8a3fd6',cal:'#d4801a',patch:'#5b6b7a',chart:'#c8102e',aim:'#7a2f2f'};
 const GUIDES=[
 ['armes','Weapons','Prices, damage and what to buy each round','gun','Play',1],
-['economie','Economy calculator','Buy or save? The app tells you','coins','Play',1],
 ['roles','Your role in a game','What to do on attack and defense for your role','agents','Play',0],
 ['duos','Duos and counters','Agents that work well together, and how to counter the others','duo','Play',0],
 ['ultimes','Ult points','How many points each agent’s ultimate needs','bolt','Play',0],
@@ -924,24 +923,7 @@ const PATCHS=[
 ['13.06','22 sept. 2026',["New weapon: the Warden (2,900 credits), a 2× scoped rifle.","Agent mastery, performance score and rank history."]]];
 const PATCH_NEXT="Announced for 2027 (patch 14.00): Competitive Flex and changes for Radiant players.";
 
-/* ---------- Économie, ultimes, duos, rôles, routine, patchs, favoris ---------- */
-const ECO={r:2,t:3000,s:0,m:3000};
-function ecoAdvice(){const {r,t,s,m}=ECO;const pistol=r===1||r===13;const last=r===12||r===24;const bonus=[1900,2400,2900][Math.min(s,2)];
-let k,txt,buy;
-if(pistol){k='Pistol round';txt="Everyone has 800 credits. Classic + light shield, or a Ghost/Sheriff, plus one ability.";buy='Pistol + light shield'}
-else if(t>=3900){k='Full buy';txt="The team can buy everything: rifle, heavy shield and abilities.";buy='Vandal or Phantom + heavy shield'}
-else if(last){k='Force buy';txt="Last round of the half: money is useless after. Buy everything you can.";buy='Spectre, Bulldog or Judge + shield'}
-else if(t<2000){k='Eco';txt=`Save: if you lose, you’ll get ${nf(bonus)} credits${t+bonus>=3900?' and can buy everything next round':', enough to buy better next round'}.`;buy='Classic or Sheriff, nothing else'}
-else if(t+bonus>=3900){k='Eco or half buy';txt=`With ${nf(t)} + ${nf(bonus)} next round, you’ll have a guaranteed full buy. Buy light (Sheriff, Marshal) or nothing.`;buy='Sheriff or Marshal + light shield'}
-else{k='Force buy';txt="Not enough for a full buy even if you save: better to play the round with what you have.";buy='Spectre or Bulldog + light shield'}
-const drop=m>=3900+2900&&!pistol?`<p class="small ok-msg" style="margin:10px 0 0">You have ${nf(m)} credits: you can buy a weapon for a teammate (drop).</p>`:'';
-return `<div class="eco-res"><span class="tiny mute">Tip</span><b>${k}</b><p class="small" style="margin:4px 0">${txt}</p><span class="chip">${buy}</span>${drop}<p class="tiny mute" style="margin:10px 0 0">If you lose this round, each player gets ${nf(bonus)} credits.</p></div>`}
-function vEco(){const f=(id,l,v,min,max,step)=>`<label class="fld"><span>${l}</span><input type="number" inputmode="numeric" id="${id}" value="${v}" min="${min}" max="${max}" step="${step}"></label>`;
-return `<div class="pagehead"><h1>Economy calculator</h1></div><p class="mute">Enter your team’s situation: the app tells you whether to buy or save.</p>
-<div class="g pad eco"><div class="flds">${f('e-r','Round number',ECO.r,1,30,1)}${f('e-t','Team’s average credits',ECO.t,0,9000,100)}${f('e-m','Your credits',ECO.m,0,9000,100)}
-<label class="fld"><span>Losses in a row</span><select id="e-s">${['0','1','2','3 or more'].map((x,i)=>`<option value="${i}"${ECO.s===i?' selected':''}>${x}</option>`).join('')}</select></label></div><div id="eco-out">${ecoAdvice()}</div></div>
-<div class="sec"><h2>Earnings recap</h2></div><div class="g pad steps">${[['Win',3000],['1st loss',1900],['2nd loss in a row',2400],['3rd loss or more',2900],['Kill',200],['Spike plant (attack)',300]].map(([l,v])=>`<div><span>${l}</span><b>${nf(v)}</b><div class="bar"><i style="width:${v/30}%"></i></div></div>`).join('')}</div>
-<div class="two" style="max-width:560px"><a class="btn p" href="#armes">${ic('gun')}Weapon prices</a><a class="btn s g" href="#bases">${ic('book')}Guide</a></div>`}
+/* ---------- Ultimes, duos, rôles, routine, patchs, favoris ---------- */
 function vUlts(){const l=[...A].sort((a,b)=>(ULT[a.id]||0)-(ULT[b.id]||0)||a.n.localeCompare(b.n));
 return `<div class="pagehead"><h1>Ult points</h1></div><p class="mute">How many points each agent needs to cast their ultimate.</p>
 <div class="g pad"><h3>How to earn points</h3><div class="row" style="margin-top:8px">${ULTSRC.map(([a,b])=>`<span class="chip">${a} · ${b}</span>`).join('')}</div></div>
@@ -1066,7 +1048,7 @@ function toast(m){let t=document.getElementById('toast');if(!t){t=document.creat
 /* ---------- Rendu ---------- */
 function header(sec,h){let left;
 if(sec==='session'){left=`<button class="ib g" data-close aria-label="End session">${ic('close')}</button><span class="hdtitle">${Q&&h==='quiz'?'Quiz · '+esc(catName(Q.cat)):FC?(FC.k==='mix'?'Daily review':DECKS[FC.k].n):''}</span>`}
-else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups|economie|ultimes|duos|roles|routine|patchs|suivi|recul|objectif)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Back: ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
+else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups|ultimes|duos|roles|routine|patchs|suivi|recul|objectif)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Back: ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
 else left=`<a class="brand" href="#accueil"><svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0f1923"/><path d="M0 400 512 330v182H0z" fill="#ff4655" opacity=".08"/><path d="M104 118 190 118 286 356 243 412Z" fill="#ff4655"/><path d="M408 118 322 118 268 252 311 322Z" fill="#ff4655"/><path d="M256 132 284 166 256 200 228 166Z" fill="#ece8e1"/></svg>Tactical Notebook</a>`;
 hd.innerHTML=left+`<nav class="side g" aria-label="Sections">${TABS.map(([t,n])=>`<a href="#${t}" ${t===sec?'aria-current="page"':''}>${n}</a>`).join('')}</nav><a class="lang" href="index.html${location.hash}" hreflang="fr" lang="fr" aria-label="Version française">FR</a>`}
 function render(nav){const h=(location.hash||'#accueil').slice(1);let sec=h,html,aura='transparent';
@@ -1074,7 +1056,7 @@ if(h.startsWith('agent-')&&byId[h.slice(6)]){sec='agents';const a=byId[h.slice(6
 else if(h.startsWith('map-')&&mapById[h.slice(4)]){sec='maps';html=vMap(mapById[h.slice(4)])}
 else if(h==='quiz'&&Q){sec='session';html=vQuiz()}
 else if(h==='cartes'&&FC){sec='session';html=vCards()}
-else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='economie'){sec='bases';html=vEco()}else if(h==='suivi'){sec='bases';html=vTracker()}else if(h==='recul'){sec='bases';html=vWeapons()}else if(h==='objectif'){sec='bases';html=vGoal()}else if(h==='ultimes'){sec='bases';html=vUlts()}else if(h==='duos'){sec='bases';html=vDuos()}else if(h==='roles'){sec='bases';html=vRolePlay()}else if(h==='routine'){sec='bases';html=vRoutine()}else if(h==='patchs'){sec='bases';html=vPatchs()}else if(h==='lineups'){sec='bases';html=vLineups()}
+else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='suivi'){sec='bases';html=vTracker()}else if(h==='recul'){sec='bases';html=vWeapons()}else if(h==='objectif'){sec='bases';html=vGoal()}else if(h==='ultimes'){sec='bases';html=vUlts()}else if(h==='duos'){sec='bases';html=vDuos()}else if(h==='roles'){sec='bases';html=vRolePlay()}else if(h==='routine'){sec='bases';html=vRoutine()}else if(h==='patchs'){sec='bases';html=vPatchs()}else if(h==='lineups'){sec='bases';html=vLineups()}
 else if(h==='agents')html=vAgents();else if(h==='maps')html=vMaps();else if(h==='bases')html=vBases();
 else if(h==='reviser'||h==='quiz'||h==='cartes'){sec='reviser';html=vReviser()}
 else{sec='accueil';html=vHome()}
@@ -1125,7 +1107,7 @@ if(d.importshow!==undefined){document.getElementById('xfer').innerHTML=`<textare
 if(d.import!==undefined){const m=document.getElementById('xmsg');try{const o=dec(document.getElementById('code').value);if(!o||typeof o!=='object'||!o.cards||!o.st)throw 0;S=Object.assign({st:{},cards:{},quiz:[],streak:{d:'',n:0}},o);save();m.className='small ok-msg';m.textContent='Progress imported.';setTimeout(()=>render(false),900)}catch(e){m.className='small ko-msg';m.textContent='This code doesn’t work. Check that it’s complete.'}return}
 if(d.wipe!==undefined){if(t.dataset.sure){S={st:{},cards:{},quiz:[],streak:{d:'',n:0}};save();render(false)}else{t.dataset.sure=1;t.textContent='Tap again to confirm'}return}
 });
-const ecoUpd=e=>{const t=e.target;if(/^g-/.test(t.id||'')&&t.id!=='g-err'){GF[t.id.slice(2)]=t.value;return}if(!/^e-/.test(t.id||''))return;const v=+t.value||0;const k=t.id.slice(2);ECO[k]=Math.max(0,k==='r'?Math.max(1,v):v);const o=document.getElementById('eco-out');if(o)o.innerHTML=ecoAdvice()};app.addEventListener('change',ecoUpd);
+const ecoUpd=e=>{const t=e.target;if(/^g-/.test(t.id||'')&&t.id!=='g-err')GF[t.id.slice(2)]=t.value};
 app.addEventListener('input',e=>{ecoUpd(e);if(e.target.id==='q'){flt.q=e.target.value;app.querySelector('[data-clear]').hidden=!flt.q;document.getElementById('list').innerHTML=agentList()}});
 addEventListener('keydown',e=>{if(e.target.matches&&e.target.matches('input'))return;
 if(location.hash==='#quiz'&&Q&&Q.i<Q.qs.length){if(Q.ans===null&&/^[1-4]$/.test(e.key))app.querySelector(`[data-o="${e.key-1}"]`)?.click();else if(Q.ans!==null&&e.key==='Enter'){e.preventDefault();app.querySelector('[data-next]')?.click()}}

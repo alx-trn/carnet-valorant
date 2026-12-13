@@ -811,7 +811,6 @@ const rg=(k,s)=>`<span class="rg" style="--c:var(--${k});--z:${s||20}px">${vi(`<
 const GCOL={gun:'#b3122a',mode:'#ff4655',rank:'#2a7f75',gear:'#3b4754',cross:'#6b3fd6',coins:'#c98a12',agents:'#2a5bd7',duo:'#0f8f84',bolt:'#8a3fd6',cal:'#d4801a',patch:'#5b6b7a',chart:'#c8102e',aim:'#7a2f2f'};
 const GUIDES=[
 ['armes','Armes','Prix, dégâts et quoi acheter à chaque round','gun','Jouer',1],
-['economie','Calculateur d\'économie','Acheter ou économiser ? L\'app te le dit','coins','Jouer',1],
 ['roles','Ton rôle en partie','Quoi faire en attaque et en défense selon ton rôle','agents','Jouer',0],
 ['duos','Duos et contres','Les agents qui vont bien ensemble, et comment gêner les autres','duo','Jouer',0],
 ['ultimes','Points d\'ultime','Combien de points pour l\'ultime de chaque agent','bolt','Jouer',0],
@@ -924,24 +923,7 @@ const PATCHS=[
 ['13.06','22 sept. 2026',["Nouvelle arme : le Warden (2 900 crédits), fusil avec lunette ×2.","Maîtrise d'agent, score de performance et historique des rangs atteints."]]];
 const PATCH_NEXT="Annoncé pour 2027 (patch 14.00) : Competitive Flex et des changements pour les joueurs Radiant.";
 
-/* ---------- Économie, ultimes, duos, rôles, routine, patchs, favoris ---------- */
-const ECO={r:2,t:3000,s:0,m:3000};
-function ecoAdvice(){const {r,t,s,m}=ECO;const pistol=r===1||r===13;const last=r===12||r===24;const bonus=[1900,2400,2900][Math.min(s,2)];
-let k,txt,buy;
-if(pistol){k='Round pistolet';txt="Tout le monde a 800 crédits. Classic + bouclier léger, ou un Ghost/Sheriff, plus une capacité.";buy='Pistolet + bouclier léger'}
-else if(t>=3900){k='Full buy';txt="L'équipe peut tout acheter : fusil, bouclier lourd et capacités.";buy='Vandal ou Phantom + bouclier lourd'}
-else if(last){k='Force buy';txt="Dernier round de la mi-temps : l'argent ne sert plus après. Achète tout ce que tu peux.";buy='Spectre, Bulldog ou Judge + bouclier'}
-else if(t<2000){k='Éco';txt=`Économise : si vous perdez, vous toucherez ${nf(bonus)} crédits${t+bonus>=3900?' et pourrez tout acheter au round suivant':', de quoi mieux acheter au round suivant'}.`;buy='Classic ou Sheriff, rien d\'autre'}
-else if(t+bonus>=3900){k='Éco ou demi-achat';txt=`Avec ${nf(t)} + ${nf(bonus)} au prochain round, vous aurez un full buy garanti. Achète léger (Sheriff, Marshal) ou rien.`;buy='Sheriff ou Marshal + bouclier léger'}
-else{k='Force buy';txt="Pas assez pour un full buy même en économisant : mieux vaut jouer le round avec ce que vous avez.";buy='Spectre ou Bulldog + bouclier léger'}
-const drop=m>=3900+2900&&!pistol?`<p class="small ok-msg" style="margin:10px 0 0">Tu as ${nf(m)} crédits : tu peux acheter une arme à un coéquipier (drop).</p>`:'';
-return `<div class="eco-res"><span class="tiny mute">Conseil</span><b>${k}</b><p class="small" style="margin:4px 0">${txt}</p><span class="chip">${buy}</span>${drop}<p class="tiny mute" style="margin:10px 0 0">Si vous perdez ce round, chaque joueur touche ${nf(bonus)} crédits.</p></div>`}
-function vEco(){const f=(id,l,v,min,max,step)=>`<label class="fld"><span>${l}</span><input type="number" inputmode="numeric" id="${id}" value="${v}" min="${min}" max="${max}" step="${step}"></label>`;
-return `<div class="pagehead"><h1>Calculateur d'économie</h1></div><p class="mute">Entre la situation de ton équipe : l'app te dit s'il faut acheter ou économiser.</p>
-<div class="g pad eco"><div class="flds">${f('e-r','Numéro du round',ECO.r,1,30,1)}${f('e-t','Crédits moyens de l\'équipe',ECO.t,0,9000,100)}${f('e-m','Tes crédits',ECO.m,0,9000,100)}
-<label class="fld"><span>Défaites d'affilée</span><select id="e-s">${['0','1','2','3 ou plus'].map((x,i)=>`<option value="${i}"${ECO.s===i?' selected':''}>${x}</option>`).join('')}</select></label></div><div id="eco-out">${ecoAdvice()}</div></div>
-<div class="sec"><h2>Rappel des gains</h2></div><div class="g pad steps">${[['Victoire',3000],['1re défaite',1900],['2e défaite d\'affilée',2400],['3e défaite et plus',2900],['Kill',200],['Plant du Spike (attaque)',300]].map(([l,v])=>`<div><span>${l}</span><b>${nf(v)}</b><div class="bar"><i style="width:${v/30}%"></i></div></div>`).join('')}</div>
-<div class="two" style="max-width:560px"><a class="btn p" href="#armes">${ic('gun')}Prix des armes</a><a class="btn s g" href="#bases">${ic('book')}Guide</a></div>`}
+/* ---------- Ultimes, duos, rôles, routine, patchs, favoris ---------- */
 function vUlts(){const l=[...A].sort((a,b)=>(ULT[a.id]||0)-(ULT[b.id]||0)||a.n.localeCompare(b.n));
 return `<div class="pagehead"><h1>Points d'ultime</h1></div><p class="mute">Combien de points il faut pour lancer l'ultime de chaque agent.</p>
 <div class="g pad"><h3>Comment gagner des points</h3><div class="row" style="margin-top:8px">${ULTSRC.map(([a,b])=>`<span class="chip">${a} · ${b}</span>`).join('')}</div></div>
@@ -1066,7 +1048,7 @@ function toast(m){let t=document.getElementById('toast');if(!t){t=document.creat
 /* ---------- Rendu ---------- */
 function header(sec,h){let left;
 if(sec==='session'){left=`<button class="ib g" data-close aria-label="Fermer la session">${ic('close')}</button><span class="hdtitle">${Q&&h==='quiz'?'Quiz · '+esc(catName(Q.cat)):FC?(FC.k==='mix'?'Révision du jour':DECKS[FC.k].n):''}</span>`}
-else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups|economie|ultimes|duos|roles|routine|patchs|suivi|recul|objectif)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Retour : ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
+else if(h.startsWith('agent-')||h.startsWith('map-')||/^(modes|rangs|reglages|armes|lineups|ultimes|duos|roles|routine|patchs|suivi|recul|objectif)$/.test(h)){const back=h.startsWith('agent-')?['agents','Agents']:h.startsWith('map-')?['maps','Maps']:['bases','Guide'];left=`<a class="ib g" href="#${back[0]}" aria-label="Retour : ${back[1]}">${ic('back')}</a><span class="hdtitle">${back[1]}</span>`}
 else left=`<a class="brand" href="#accueil"><svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0f1923"/><path d="M0 400 512 330v182H0z" fill="#ff4655" opacity=".08"/><path d="M104 118 190 118 286 356 243 412Z" fill="#ff4655"/><path d="M408 118 322 118 268 252 311 322Z" fill="#ff4655"/><path d="M256 132 284 166 256 200 228 166Z" fill="#ece8e1"/></svg>Carnet tactique</a>`;
 hd.innerHTML=left+`<nav class="side g" aria-label="Sections">${TABS.map(([t,n])=>`<a href="#${t}" ${t===sec?'aria-current="page"':''}>${n}</a>`).join('')}</nav><a class="lang" href="en.html${location.hash}" hreflang="en" lang="en" aria-label="English version">EN</a>`}
 function render(nav){const h=(location.hash||'#accueil').slice(1);let sec=h,html,aura='transparent';
@@ -1074,7 +1056,7 @@ if(h.startsWith('agent-')&&byId[h.slice(6)]){sec='agents';const a=byId[h.slice(6
 else if(h.startsWith('map-')&&mapById[h.slice(4)]){sec='maps';html=vMap(mapById[h.slice(4)])}
 else if(h==='quiz'&&Q){sec='session';html=vQuiz()}
 else if(h==='cartes'&&FC){sec='session';html=vCards()}
-else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='economie'){sec='bases';html=vEco()}else if(h==='suivi'){sec='bases';html=vTracker()}else if(h==='recul'){sec='bases';html=vWeapons()}else if(h==='objectif'){sec='bases';html=vGoal()}else if(h==='ultimes'){sec='bases';html=vUlts()}else if(h==='duos'){sec='bases';html=vDuos()}else if(h==='roles'){sec='bases';html=vRolePlay()}else if(h==='routine'){sec='bases';html=vRoutine()}else if(h==='patchs'){sec='bases';html=vPatchs()}else if(h==='lineups'){sec='bases';html=vLineups()}
+else if(h==='modes'){sec='bases';html=vModes()}else if(h==='rangs'){sec='bases';html=vRanks()}else if(h==='reglages'){sec='bases';html=vSettings()}else if(h==='armes'){sec='bases';html=vWeapons()}else if(h==='suivi'){sec='bases';html=vTracker()}else if(h==='recul'){sec='bases';html=vWeapons()}else if(h==='objectif'){sec='bases';html=vGoal()}else if(h==='ultimes'){sec='bases';html=vUlts()}else if(h==='duos'){sec='bases';html=vDuos()}else if(h==='roles'){sec='bases';html=vRolePlay()}else if(h==='routine'){sec='bases';html=vRoutine()}else if(h==='patchs'){sec='bases';html=vPatchs()}else if(h==='lineups'){sec='bases';html=vLineups()}
 else if(h==='agents')html=vAgents();else if(h==='maps')html=vMaps();else if(h==='bases')html=vBases();
 else if(h==='reviser'||h==='quiz'||h==='cartes'){sec='reviser';html=vReviser()}
 else{sec='accueil';html=vHome()}
@@ -1125,7 +1107,7 @@ if(d.importshow!==undefined){document.getElementById('xfer').innerHTML=`<textare
 if(d.import!==undefined){const m=document.getElementById('xmsg');try{const o=dec(document.getElementById('code').value);if(!o||typeof o!=='object'||!o.cards||!o.st)throw 0;S=Object.assign({st:{},cards:{},quiz:[],streak:{d:'',n:0}},o);save();m.className='small ok-msg';m.textContent='Progrès importés.';setTimeout(()=>render(false),900)}catch(e){m.className='small ko-msg';m.textContent='Ce code ne fonctionne pas. Vérifie qu\'il est complet.'}return}
 if(d.wipe!==undefined){if(t.dataset.sure){S={st:{},cards:{},quiz:[],streak:{d:'',n:0}};save();render(false)}else{t.dataset.sure=1;t.textContent='Toucher encore pour confirmer'}return}
 });
-const ecoUpd=e=>{const t=e.target;if(/^g-/.test(t.id||'')&&t.id!=='g-err'){GF[t.id.slice(2)]=t.value;return}if(!/^e-/.test(t.id||''))return;const v=+t.value||0;const k=t.id.slice(2);ECO[k]=Math.max(0,k==='r'?Math.max(1,v):v);const o=document.getElementById('eco-out');if(o)o.innerHTML=ecoAdvice()};app.addEventListener('change',ecoUpd);
+const ecoUpd=e=>{const t=e.target;if(/^g-/.test(t.id||'')&&t.id!=='g-err')GF[t.id.slice(2)]=t.value};
 app.addEventListener('input',e=>{ecoUpd(e);if(e.target.id==='q'){flt.q=e.target.value;app.querySelector('[data-clear]').hidden=!flt.q;document.getElementById('list').innerHTML=agentList()}});
 addEventListener('keydown',e=>{if(e.target.matches&&e.target.matches('input'))return;
 if(location.hash==='#quiz'&&Q&&Q.i<Q.qs.length){if(Q.ans===null&&/^[1-4]$/.test(e.key))app.querySelector(`[data-o="${e.key-1}"]`)?.click();else if(Q.ans!==null&&e.key==='Enter'){e.preventDefault();app.querySelector('[data-next]')?.click()}}
